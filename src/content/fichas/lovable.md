@@ -27,7 +27,7 @@ beforePaying:
   - "Confirma que el código se sincroniza con tu repositorio, para que no dependa de una sola plataforma."
 sources:
   - name: la documentación de Lovable
-    url: https://docs.lovable.dev/introduction
+    url: https://docs.lovable.dev/introduction/welcome
   - name: los precios de Lovable
     url: https://lovable.dev/es/pricing
   - name: la integración con Supabase

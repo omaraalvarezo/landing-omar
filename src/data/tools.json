@@ -562,5 +562,41 @@
     "sponsor": false,
     "sponsorUntil": null,
     "added": "2026-11-23"
+  },
+  {
+    "slug": "metricool",
+    "nombre": "Metricool",
+    "url": "https://metricool.com",
+    "categoria": "productividad",
+    "desc": "Metricool es el calendario para publicar y medir las redes de un negocio, con asistente de IA. El 30 nov 2026 el plan gratis cuesta 0 dólares al mes.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-11-30"
+  },
+  {
+    "slug": "kommo",
+    "nombre": "Kommo",
+    "url": "https://www.kommo.com",
+    "categoria": "ventas-y-crm",
+    "desc": "CRM con IA para WhatsApp, Instagram y TikTok. El 30 nov 2026 Base sale a 25 dólares por usuario al mes, con un mínimo de 6 meses. No hay pago mes a mes.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-11-30"
+  },
+  {
+    "slug": "brevo",
+    "nombre": "Brevo",
+    "url": "https://www.brevo.com",
+    "categoria": "atencion-al-cliente",
+    "desc": "Correo, SMS y automatización con IA. El 30 nov 2026 el plan gratis no pide tarjeta y, tras aprobar la cuenta, permite hasta 300 correos al día. El texto leído no dejó un precio en euros.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-11-30"
   }
 ]
