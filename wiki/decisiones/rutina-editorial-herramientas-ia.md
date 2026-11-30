@@ -6,7 +6,7 @@ tags: [directorio, contenido, newsletter, seo]
 fuentes:
   - "[[wiki/decisiones/directorio-herramientas-ia]]"
 creado: 2026-10-16
-actualizado: 2026-11-25
+actualizado: 2026-11-30
 ---
 
 # Rutina editorial del directorio de IA
@@ -38,6 +38,25 @@ el cuerpo y pasar `npm run content:check`.
 - Una noticia enlaza la guía “para” que le corresponde. La ficha de la herramienta muestra esas notas al revés.
 - Precios de un tercero se fechan. Si la fuente no trae el precio, el campo dice que no está publicado.
 - No se publica en TikTok, Instagram, X ni LinkedIn de Omar sin un pedido explícito de esa pieza.
+
+## Fuentes de la edición del 30 nov 2026
+
+Esas notas están en el repositorio. La siguiente edición vuelve a abrir la página, no el resumen:
+
+- OpenAI, notas de lanzamiento abiertas el 30 nov 2026, entrada del 23 nov: `https://help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- Google, 23 nov 2026: `https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks/`
+- Google, 23 nov 2026: `https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/`
+- WhatsApp, 25 nov 2026: `https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages`
+- Meta, página fechada el 23 y el 24 nov 2026: `https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/`
+- Metricool, portada y precios abiertos el 30 nov 2026: `https://metricool.com/` y `https://metricool.com/pricing/`
+- Kommo, portada y precios abiertos el 30 nov 2026: `https://www.kommo.com/` y `https://www.kommo.com/pricing/`
+- Brevo, portada y precios abiertos el 30 nov 2026: `https://www.brevo.com/` y `https://www.brevo.com/pricing/`
+
+`https://www.kommo.com/buy/` respondió 500. Los dólares salen de `https://www.kommo.com/pricing/`, que sí abrió: Base 25, Advanced 35 y Pro 45 dólares por usuario al mes, con un mínimo de 6 meses. La página de precios de Brevo no dejó un monto en euros ni en dólares en el texto leído. Metricool muestra dólares y euros, y dos pestañas: Annual (ahorro de hasta el 24 por ciento, precio por mes) y Monthly. Los dólares de la ficha salen de esas dos pestañas.
+
+Se abrieron y no se usaron como nota de pyme: Shirudo, de OpenAI y Cisco, el 23 nov 2026 (`https://openai.com/index/introducing-shirudo/`), porque protege Linux y no cambia el chat de un local; los posts de ejemplos con Hydrogen y Neon (23 y 24 nov), porque no anuncian un acceso nuevo; y el cierre bursátil de Anthropic, que la sala de prensa seguida el 30 nov no actualiza con un producto de chat posterior al 9 nov. La eSIM de viaje de WhatsApp, del 26 nov (`https://blog.whatsapp.com/stay-connected-on-whatsapp-when-you-travel`), no cambia el mensaje del negocio.
+
+Enlaces revisados el 30 nov 2026: 169 URL https de `tools.json` y de `src/content`. Ninguna respondió 404. Los 403 de Claude.ai, Perplexity, Midjourney, Canva, ManyChat, Lovable.dev, Gamma, LanguageTool (ayuda), DeepL (ayuda), Adobe, Make, Otter, Shopify (ayuda) y la portada de Acelera Pyme se trataron como bloqueo de bot, no como enlace roto. `https://docs.lovable.dev/introduction` redirige a `https://docs.lovable.dev/introduction/welcome` y la ficha quedó en esa URL. `https://www.deepl.com` sigue abriendo y cae en `/en` según el idioma. `https://business.google.com` sigue abriendo el perfil.
 
 ## Fuentes de la edición del 23 nov 2026
 

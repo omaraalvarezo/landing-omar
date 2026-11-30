@@ -775,3 +775,9 @@ Edición semanal de `/herramientas-ia`. Cinco noticias (historial de Gemini del 
 ## 2026-11-26 — El punto final ya no entra en el enlace
 
 La FAQ de Kit Digital (índice y automatización) y la de contabilidad pegaban el punto de la frase a la URL. `answerParts` la convertía en `href`. El texto entró en la pasada SEO del 25 nov (`1c5be5c`), no en la tanda del 23. Ahora el enlace lleva etiqueta, el punto queda fuera y una URL suelta no arrastra `. , ; :` ni un paréntesis de cierre sin pareja. El schema y `llms.txt` siguen en prosa, con la URL entre paréntesis.
+
+---
+
+## 2026-11-30 — Tanda editorial del directorio
+
+Edición semanal de `/herramientas-ia`. Cinco noticias (GPT-6.2 en el chat del 23 nov, Gemini Canvas del 23 nov, mensajes programados de WhatsApp del 25 nov, Muse en Reino Unido del 23 nov, recorte de archivos en la API de Gemini del 23 nov), cinco guías (sonido automotriz, conversión a gas, baterías, alarmas y GPS, lavanderías), herramienta de la semana ChatGPT, comparativa ChatGPT frente a WhatsApp, alternativas si WhatsApp no programa y prompts del 30 nov. Entran Metricool, Kommo y Brevo, con ficha. La página de precios de Brevo no dejó un monto. Los dólares de Kommo salen de su página de precios: el mínimo es de 6 meses. Los de Metricool salen de las pestañas Annual y Monthly, leídas el 30 nov 2026. La ayuda de Lovable pasa de `/introduction` a `/introduction/welcome`. De 169 enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.

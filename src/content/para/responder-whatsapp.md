@@ -2,7 +2,7 @@
 title: "IA para responder el WhatsApp de una pyme"
 description: Responder WhatsApp con IA exige la API de WhatsApp Business y a una persona para lo que el bot no cierra. En este directorio, ManyChat y Respond.io cubren ese canal; Tidio e Intercom Fin entran si el cliente también escribe en la web.
 published: 2026-10-16
-updated: 2026-11-18
+updated: 2026-11-30
 tools:
   - manychat
   - respond-io
@@ -32,3 +32,5 @@ related:
 El dueño contesta el mismo “¿siguen abiertos?” entre un pedido y una queja. El bot sirve para lo primero. Lo segundo, si sale solo, cobra mal o promete algo que la empresa no da.
 
 WhatsApp no es un chat pegado al sitio. Meta cobra el uso de la plataforma. Antes de elegir herramienta, mira el volumen del número. La [nota del 16 oct](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio) resume el cambio del 1 oct 2026 y enlaza la FAQ oficial.
+
+Programar un mensaje, el 25 nov 2026, es otro anuncio: está en la [nota de mensajes programados](/herramientas-ia/noticias/whatsapp-mensajes-programados). El post no nombra esta app ni la API. Si el gesto no está, el texto lo envía una persona. [Kommo](/herramientas-ia/kommo) es un CRM de pago para la bandeja, con un mínimo de 6 meses leído el 30 nov 2026. No sustituye la app gratis. [Brevo](/herramientas-ia/brevo) entra si el canal es un correo a una lista, no el «¿siguen abiertos?».
