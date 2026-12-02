@@ -87,4 +87,4 @@ El mensaje de listo sale cuando Notion dice listo. La reseña va en otro mensaje
 
 ## Lo que no hace esta página
 
-No lava, no promete una mancha y no lleva la caja. Si el negocio es una panadería, sigue en la [guía de panaderías](/herramientas-ia/para/panaderias). Si es una barbería, sigue en la [guía de barberías](/herramientas-ia/para/barberias). Si el cuello de botella es el WhatsApp repetido, sigue en la [guía para responder](/herramientas-ia/para/responder-whatsapp).
+No lava, no promete una mancha y no lleva la caja. Si el negocio es una panadería, sigue en la [guía de panaderías](/herramientas-ia/para/panaderias). Si es una barbería, sigue en la [guía de barberías](/herramientas-ia/para/barberias). Si el cuello de botella es el WhatsApp repetido, sigue en la [guía para responder](/herramientas-ia/para/responder-whatsapp). Los textos para copiar están en el [PDF de prompts](/herramientas-ia/prompts-gratis).

@@ -10,7 +10,7 @@ const pack = prompts as PromptPack;
 const count = promptCount(pack);
 const title = 'Prompts de IA para talleres, detailing y pymes — PDF gratis';
 const description =
-  'Cuarenta prompts para agenda, cotización, WhatsApp, mantenimiento, reseñas y redes. Dejas el correo y descargas el PDF. Los corchetes se llenan con datos tuyos.';
+  'Cuarenta prompts para agenda, cotización, WhatsApp, mantenimiento, reseñas y redes. Dejas el correo y descargas el PDF. Llena tú los corchetes.';
 const url = `${SITE}/herramientas-ia/prompts-gratis`;
 const faqs = [
   {
@@ -24,6 +24,10 @@ const faqs = [
   {
     q: '¿Los prompts traen precios o tiempos de un taller real?',
     a: 'No. Cada prompt deja en corchetes el precio, la hora y el kilometraje para que los escribas tú. Si el modelo inventa uno, no lo uses.',
+  },
+  {
+    q: '¿Estos prompts atienden solos el WhatsApp del taller?',
+    a: 'No. Son textos para copiar y llenar con datos tuyos. El mensaje lo envías tú, o un flujo que ya aprobaste. No contestan el teléfono.',
   },
 ];
 const jsonLd = {
@@ -104,8 +108,9 @@ const jsonLd = {
     <nav class="offer-links" aria-label="Sigue por aquí">
       <a href="/herramientas-ia/para/talleres-de-carros">IA para talleres</a>
       <a href="/herramientas-ia/para/detailing">IA para detailing</a>
-      <a href="/herramientas-ia/prompts">Prompts por rol</a>
+      <a href="/herramientas-ia/para/responder-whatsapp">Responder WhatsApp</a>
       <a href="/herramientas-ia/kit">Kit de pago</a>
+      <a href="/sistemas/detailing">Sistema de detailing</a>
     </nav>
     <JsonLd data={jsonLd} />
   </DirectoryChrome>

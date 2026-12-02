@@ -87,4 +87,4 @@ El mensaje de listo sale cuando Notion dice listo. La reseña va en otro mensaje
 
 ## Lo que no hace esta página
 
-No mide vatios, no calibra un escenario y no elige una pantalla. Si el cuello de botella es la bahía del taller, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si el trabajo es la alarma o el GPS, sigue en la [guía de alarmas](/herramientas-ia/para/alarmas-y-gps).
+No mide vatios, no calibra un escenario y no elige una pantalla. Si el cuello de botella es la bahía del taller, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si el trabajo es la alarma o el GPS, sigue en la [guía de alarmas](/herramientas-ia/para/alarmas-y-gps). El aviso de listo, si lo quieres ya escrito, está en el [kit de IA para talleres](/herramientas-ia/kit).

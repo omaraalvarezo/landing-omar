@@ -70,6 +70,8 @@ faqs:
     a: "Por dos piezas: la lista de paquetes en ChatGPT y el flujo de cita en ManyChat. CapCut, Canva, Notion y n8n entran cuando la cita y la cotización ya no se pierden."
   - q: ¿Esto también le sirve a un taller mecánico?
     a: "El seguimiento y la cotización sí. El antes y después pesa más en detailing. La guía de talleres de carros está armada para bahía, repuesto y mantenimiento, no para estética."
+  - q: ¿Un agente de WhatsApp entrega el carro?
+    a: "No. Puede pedir el vehículo, el paquete y el día. La hora, la foto del antes y la salida del carro las confirma una persona."
 related:
   - talleres-de-carros
   - lavaderos-de-carros
@@ -111,4 +113,4 @@ La lista es el producto, cuántas unidades hay y el mínimo para comprar. Notion
 
 ## Lo que no hace esta página
 
-No elige química, no mide pintura y no llena la agenda por arte de magia. Si el trabajo es desarmar y volver a tapizar, sigue en la [guía de tapicería](/herramientas-ia/para/tapiceria-automotriz). Si el negocio es un taller mecánico y el cuello de botella es el repuesto o la bahía, sigue en la [guía de talleres de carros](/herramientas-ia/para/talleres-de-carros). Si es un lavadero y el cuello de botella es la fila, sigue en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros). Si el trabajo es la llanta, sigue en la [guía de llanterías](/herramientas-ia/para/llanterias).
+No elige química, no mide pintura y no llena la agenda por arte de magia. Si el trabajo es desarmar y volver a tapizar, sigue en la [guía de tapicería](/herramientas-ia/para/tapiceria-automotriz). Si el negocio es un taller mecánico y el cuello de botella es el repuesto o la bahía, sigue en la [guía de talleres de carros](/herramientas-ia/para/talleres-de-carros). Si es un lavadero y el cuello de botella es la fila, sigue en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros). Si el trabajo es la llanta, sigue en la [guía de llanterías](/herramientas-ia/para/llanterias). Los textos para copiar están en el [PDF de prompts](/herramientas-ia/prompts-gratis) y los mensajes de WhatsApp, en el [kit](/herramientas-ia/kit). Las cuatro piezas de la entrega están en [el sistema de Enzo · detailing](/sistemas/detailing).

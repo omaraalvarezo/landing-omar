@@ -82,7 +82,7 @@ const KIT_DIGITAL_ANSWER =
 export const DIRECTORY_INDEX: DirectoryPageSeo = {
   title: 'Herramientas de IA para pymes en Latinoamérica',
   lead:
-    'Directorio en español de herramientas de IA para quien opera una pyme en Latinoamérica. Sirve para elegir por la tarea —atender, seguir un lead o automatizar— y para leer qué no hace cada ficha. Si apenas la estás probando, abre una sola.',
+    'Directorio en español de IA para una pyme en Latinoamérica. Elige por la tarea —atender, seguir un lead o automatizar— y lee qué no hace cada ficha. Si apenas la pruebas, abre una sola.',
   faqs: [
     {
       q: '¿Qué es este directorio de herramientas de IA?',
@@ -107,6 +107,10 @@ export const DIRECTORY_INDEX: DirectoryPageSeo = {
     {
       q: '¿Puedo automatizar la atención y el seguimiento de leads?',
       a: 'Sí, en lo que ya tiene respuesta escrita: atención al cliente cubre el chat y WhatsApp, y ventas y CRM cubre el seguimiento. Una persona sigue cerrando quejas, precios y excepciones.',
+    },
+    {
+      q: '¿Hay formación gratis de IA para una pyme en Latinoamérica?',
+      a: 'En Chile, la nota de [SENCE](https://sence.gob.cl/personas/noticias/sence-abre-2670-becas-gratuitas-en-programacion-datos-ciberseguridad-cloud-e-inteligencia-artificial) abre becas laborales con planes de inteligencia artificial: postula la persona que cumple los requisitos de esa página, no la empresa, hasta el 15 de diciembre. En Colombia, el [blog de Google](https://blog.google/intl/es-419/noticias-de-la-empresa/15-aniversario-google-colombia/) del 26 nov 2026 anuncia apoyos de Google.org por más de un millón de dólares en cuatro líneas, y una de ellas, con CENIA y la Fundación Futuro del Trabajo, capacitará a cerca de 15.000 pymes; el aliado local todavía no está anunciado. Este sitio no inscribe a nadie.',
     },
   ],
 };
@@ -281,6 +285,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿La IA hace más rápidos los ataques a una pyme?',
         a: 'Un correo, un WhatsApp o una factura falsa se pueden redactar más rápido con un modelo. Este sitio no publica una cifra de incidentes. Confirma por otro canal un cambio de cuenta y no pegues claves ni datos de clientes en el chat.',
+      },
+      {
+        q: '¿Un agente de IA contesta el teléfono de una pyme?',
+        a: 'En esta lista el agente contesta el sitio o WhatsApp con horario, dirección y estado que ya escribiste. No levanta el teléfono: el precio, la queja y la llamada los cierra una persona. El canal escrito está en [responder WhatsApp](https://omaralvarezo.co/herramientas-ia/para/responder-whatsapp).',
       },
     ],
   },
@@ -587,6 +595,8 @@ const CITABLE_SOURCES: { href: string; q: string }[] = [
   { href: categoryPath('video'), q: '¿Cuál es la mejor herramienta de IA gratis para los clips de un taller?' },
   { href: categoryPath('escritura'), q: '¿Cuál es la mejor herramienta de IA gratis para corregir un mensaje en español?' },
   { href: categoryPath('productividad'), q: '¿Qué herramienta de IA sirve para la contabilidad de una pyme?' },
+  { href: '/herramientas-ia', q: '¿Hay formación gratis de IA para una pyme en Latinoamérica?' },
+  { href: categoryPath('atencion-al-cliente'), q: '¿Un agente de IA contesta el teléfono de una pyme?' },
 ];
 
 function faqAnswer(href: string, q: string): string {
@@ -601,6 +611,35 @@ export const CITABLE_ANSWERS: CitableAnswer[] = CITABLE_SOURCES.map((item) => ({
   a: faqAnswer(item.href, item.q),
   href: item.href,
 }));
+
+const DETAILING_TOOLS = new Set(['capcut', 'canva', 'chatgpt', 'manychat', 'notion', 'n8n']);
+
+/** Enlaces internos de la ficha. Solo páginas que existen; máximo cuatro. */
+export function toolNextLinks(slug: string, categoria: string): { href: string; label: string }[] {
+  const links: { href: string; label: string }[] = [];
+  const seen = new Set<string>();
+  const add = (href: string, label: string) => {
+    if (seen.has(href) || links.length >= 4) return;
+    seen.add(href);
+    links.push({ href, label });
+  };
+  if (categoria === 'atencion-al-cliente' || slug === 'kommo') {
+    add('/herramientas-ia/para/responder-whatsapp', 'Responder WhatsApp');
+  }
+  if (DETAILING_TOOLS.has(slug)) {
+    add('/herramientas-ia/para/detailing', 'Guía de detailing');
+    add('/sistemas/detailing', 'Sistema de detailing');
+    add('/herramientas-ia/kit', 'Kit para talleres');
+  } else if (categoria === 'atencion-al-cliente' || slug === 'kommo') {
+    add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
+    add('/herramientas-ia/prompts-gratis', 'PDF de prompts');
+  }
+  if (categoria === 'ventas-y-crm' && slug !== 'kommo') {
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+    add('/sistemas', 'Sistemas por oficio');
+  }
+  return links;
+}
 
 export function categorySeo(slug: string): CategorySeo {
   const seo = CATEGORY_SEO[slug];

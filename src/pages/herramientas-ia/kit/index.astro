@@ -9,7 +9,7 @@ import { KIT } from '../../../lib/kit';
 
 const title = 'Kit de IA para talleres y detailing';
 const description =
-  'Prompts, mensajes de WhatsApp, flujos con herramientas reales y una plantilla CSV de seguimiento. Pago único de $81.000 COP, equivalente redondeado a USD 25.';
+  'Prompts, mensajes de WhatsApp, flujos con herramientas reales y una plantilla CSV de seguimiento. Pago único de $81.000 COP (USD 25).';
 const url = `${SITE}/herramientas-ia/kit`;
 const faqs = [
   {
@@ -106,6 +106,13 @@ const jsonLd = {
       <button type="submit">Pagar {formatCop(KIT.amountCop)} con Wompi</button>
     </form>
 
+    <nav class="offer-links" aria-label="Sigue por aquí">
+      <a href="/herramientas-ia/para/detailing">Guía de detailing</a>
+      <a href="/herramientas-ia/para/talleres-de-carros">Guía de talleres</a>
+      <a href="/herramientas-ia/para/responder-whatsapp">Responder WhatsApp</a>
+      <a href="/sistemas/detailing">Sistema de detailing</a>
+      <a href="/herramientas-ia/prompts-gratis">PDF de prompts</a>
+    </nav>
     <h2 class="block-title">Preguntas frecuentes</h2>
     <div class="faq">
       {faqs.map((faq) => (

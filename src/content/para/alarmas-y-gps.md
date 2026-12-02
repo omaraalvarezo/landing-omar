@@ -87,4 +87,4 @@ El mensaje de listo sale cuando Notion dice que el equipo se probó. La reseña 
 
 ## Lo que no hace esta página
 
-No monitorea un carro, no cobra una mensualidad de un tercero y no elige un sensor. Si el trabajo es el sonido, sigue en la [guía de sonido](/herramientas-ia/para/sonido-automotriz). Si vendes el carro, sigue en la [guía de usados](/herramientas-ia/para/venta-de-carros-usados). Si el cuello de botella es la bahía, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros).
+No monitorea un carro, no cobra una mensualidad de un tercero y no elige un sensor. Si el trabajo es el sonido, sigue en la [guía de sonido](/herramientas-ia/para/sonido-automotriz). Si vendes el carro, sigue en la [guía de usados](/herramientas-ia/para/venta-de-carros-usados). Si el cuello de botella es la bahía, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Para no improvisar el mensaje, los textos están en el [PDF de prompts](/herramientas-ia/prompts-gratis).

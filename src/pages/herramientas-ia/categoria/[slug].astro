@@ -79,6 +79,14 @@ const jsonLd = {
     <p class="dir-kicker">Categoría · {tools.length}</p>
     <h1>IA para {category.label.toLowerCase()}.</h1>
     <p class="dir-lead">{seo.lead}</p>
+    {(category.slug === 'atencion-al-cliente' || category.slug === 'ventas-y-crm') && (
+      <nav class="offer-links" aria-label="Para llevar">
+        <a href="/herramientas-ia/para/responder-whatsapp">Responder WhatsApp</a>
+        <a href="/herramientas-ia/para/atender-clientes">Atender clientes</a>
+        <a href="/herramientas-ia/kit">Kit para talleres</a>
+        <a href="/sistemas/detailing">Sistema de detailing</a>
+      </nav>
+    )}
     {guides.length > 0 && (
       <nav aria-label="Guías de esta categoría">
         <div class="tool-group">

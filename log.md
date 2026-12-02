@@ -781,3 +781,9 @@ La FAQ de Kit Digital (índice y automatización) y la de contabilidad pegaban e
 ## 2026-11-30 — Tanda editorial del directorio
 
 Edición semanal de `/herramientas-ia`. Cinco noticias (GPT-6.2 en el chat del 23 nov, Gemini Canvas del 23 nov, mensajes programados de WhatsApp del 25 nov, Muse en Reino Unido del 23 nov, recorte de archivos en la API de Gemini del 23 nov), cinco guías (sonido automotriz, conversión a gas, baterías, alarmas y GPS, lavanderías), herramienta de la semana ChatGPT, comparativa ChatGPT frente a WhatsApp, alternativas si WhatsApp no programa y prompts del 30 nov. Entran Metricool, Kommo y Brevo, con ficha. La página de precios de Brevo no dejó un monto. Los dólares de Kommo salen de su página de precios: el mínimo es de 6 meses. Los de Metricool salen de las pestañas Annual y Monthly, leídas el 30 nov 2026. La ayuda de Lovable pasa de `/introduction` a `/introduction/welcome`. De 169 enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
+
+---
+
+## 2026-12-02 — SEO y respuestas citables del directorio
+
+Títulos de cuatro herramientas de la semana que perdían el sufijo quedan en 60 caracteres. La meta del índice cabe en 155 con la tarea de elección. Las del PDF y del kit también, sin cambiar el monto. Preguntas nuevas: formación gratis en Chile y Colombia (nota de SENCE y blog de Google del 26 nov 2026; la beca chilena la pide la persona, no la empresa, y el millón de dólares de Google.org cubre cuatro líneas), y que un agente de esta lista no levanta el teléfono. Enlaces desde fichas, categorías de atención y ventas, guías de taller y detailing, el kit y el PDF hacia WhatsApp, el kit, los prompts y `/sistemas/detailing`. `llms.txt` lista la tanda del 30 nov y esas respuestas. No se tocó Wompi, `/pedido`, Upstash ni la consultoría.
