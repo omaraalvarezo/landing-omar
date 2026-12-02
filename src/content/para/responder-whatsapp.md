@@ -22,6 +22,8 @@ faqs:
     a: La FAQ oficial de WhatsApp Business, consultada el 16 oct 2026, dice que desde el 1 oct 2026 los mensajes de servicio se cobran por mensaje. Cada número de negocio tiene 1.000 gratis al mes. Del 1.001 en adelante aplica la tarifa publicada. Esta página no copia esa tarifa por país.
   - q: ¿Qué herramienta elijo si también me escriben en Instagram y en la web?
     a: ManyChat está en el directorio para Instagram, WhatsApp y Messenger. Respond.io está como bandeja omnicanal con API de WhatsApp. Tidio es el chat de la web. No hace falta prender las cuatro el mismo día.
+  - q: ¿El flujo atiende si el cliente llama y nadie contesta?
+    a: No. Esta página es para el mensaje escrito. La llamada la toma una persona. Si nadie abre la bandeja, la pregunta de WhatsApp sigue esperando.
 related:
   - atender-clientes
   - talleres-de-carros
@@ -33,4 +35,4 @@ El dueño contesta el mismo “¿siguen abiertos?” entre un pedido y una queja
 
 WhatsApp no es un chat pegado al sitio. Meta cobra el uso de la plataforma. Antes de elegir herramienta, mira el volumen del número. La [nota del 16 oct](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio) resume el cambio del 1 oct 2026 y enlaza la FAQ oficial.
 
-Programar un mensaje, el 25 nov 2026, es otro anuncio: está en la [nota de mensajes programados](/herramientas-ia/noticias/whatsapp-mensajes-programados). El post no nombra esta app ni la API. Si el gesto no está, el texto lo envía una persona. [Kommo](/herramientas-ia/kommo) es un CRM de pago para la bandeja, con un mínimo de 6 meses leído el 30 nov 2026. No sustituye la app gratis. [Brevo](/herramientas-ia/brevo) entra si el canal es un correo a una lista, no el «¿siguen abiertos?».
+Programar un mensaje, el 25 nov 2026, es otro anuncio: está en la [nota de mensajes programados](/herramientas-ia/noticias/whatsapp-mensajes-programados). El post no nombra esta app ni la API. Si el gesto no está, el texto lo envía una persona. [Kommo](/herramientas-ia/kommo) es un CRM de pago para la bandeja, con un mínimo de 6 meses leído el 30 nov 2026. No sustituye la app gratis. [Brevo](/herramientas-ia/brevo) entra si el canal es un correo a una lista, no el «¿siguen abiertos?». Si el negocio es un taller o un detailing, los mensajes ya escritos están en el [kit](/herramientas-ia/kit) y el PDF está en [prompts gratis](/herramientas-ia/prompts-gratis). La entrega con firma, para detailing, está en [el sistema de Enzo](/sistemas/detailing).

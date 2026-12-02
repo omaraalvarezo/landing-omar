@@ -15,7 +15,7 @@ import {
   type Tool,
 } from '../../lib/directory';
 import { piecesForTool } from '../../lib/editorial';
-import { toolMeta } from '../../lib/directory-seo';
+import { toolMeta, toolNextLinks } from '../../lib/directory-seo';
 
 export function getStaticPaths() {
   return getTools().map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -40,6 +40,7 @@ const site = 'https://omaralvarezo.co';
 const pageUrl = `${site}/herramientas-ia/${tool.slug}`;
 const title = `${tool.nombre}: IA para ${label.toLowerCase()} en pymes`;
 const description = toolMeta(tool.desc, label);
+const nextLinks = toolNextLinks(tool.slug, tool.categoria);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -151,6 +152,13 @@ const jsonLd = {
           ))}. Los planes y precios cambian: confirma en el sitio antes de pagar.
         </p>
       </div>
+    )}
+    {nextLinks.length > 0 && (
+      <nav class="offer-links" aria-label="Para esta tarea">
+        {nextLinks.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
     )}
     {mentions.length > 0 && (
       <section>

@@ -83,4 +83,4 @@ El mensaje de listo sale cuando Notion dice listo. La reseña va en otro mensaje
 
 ## Lo que no hace esta página
 
-No instala el kit, no calcula un ahorro y no dice qué papel pide tu ciudad. Si el cuello de botella es la bahía, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si el trabajo es el clima del carro, sigue en la [guía de aire acondicionado](/herramientas-ia/para/aire-acondicionado). Si es la parte eléctrica, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz).
+No instala el kit, no calcula un ahorro y no dice qué papel pide tu ciudad. Si el cuello de botella es la bahía, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si el trabajo es el clima del carro, sigue en la [guía de aire acondicionado](/herramientas-ia/para/aire-acondicionado). Si es la parte eléctrica, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz). Los mensajes de WhatsApp, distintos del kit de gas, están en el [kit de IA para talleres](/herramientas-ia/kit).

@@ -87,4 +87,4 @@ El mensaje de listo sale cuando Notion dice que la pieza está entregada o insta
 
 ## Lo que no hace esta página
 
-No mide un arranque, no da meses de garantía que tú no escribiste y no lleva el inventario contable. Si el trabajo es la parte eléctrica, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz). Si es la bahía del taller, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros).
+No mide un arranque, no da meses de garantía que tú no escribiste y no lleva el inventario contable. Si el trabajo es la parte eléctrica, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz). Si es la bahía del taller, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). El mensaje de la pieza lista está en el [kit de IA para talleres](/herramientas-ia/kit).

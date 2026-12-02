@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { categoryLabel, getCategories, getTools } from '../src/lib/directory';
@@ -15,6 +15,7 @@ import {
   pageTitle,
   sentences,
   toolMeta,
+  toolNextLinks,
 } from '../src/lib/directory-seo';
 
 function frontmatter(text: string): Record<string, string> {
@@ -64,7 +65,7 @@ describe('SEO del directorio', () => {
     for (const page of withFaqs) {
       const faqs = page.faqs ?? [];
       expect(faqs.length).toBeGreaterThanOrEqual(3);
-      expect(faqs.length).toBeLessThanOrEqual(6);
+      expect(faqs.length).toBeLessThanOrEqual(7);
       expect(new Set(faqs.map((faq) => faq.q)).size).toBe(faqs.length);
       for (const faq of faqs) {
         expect(faq.q.endsWith('?'), faq.q).toBe(true);
@@ -93,6 +94,57 @@ describe('SEO del directorio', () => {
         expect(related).not.toBe(category.slug);
         expect(slugs.has(related)).toBe(true);
       }
+    }
+  });
+
+  it('el título visible conserva el sufijo de la sección', () => {
+    const suffixes: Record<string, string> = {
+      para: ' — guía para pymes',
+      noticias: ' — noticia',
+      prompts: ' — prompts para pymes',
+      semana: ' — herramienta de la semana',
+      comparar: ' — comparativa',
+      alternativas: ' — alternativas',
+      casos: ' — caso de uso',
+      tendencias: ' — tendencias',
+    };
+    for (const [column, suffix] of Object.entries(suffixes)) {
+      for (const file of readdirSync(join('src/content', column)).filter((name) => name.endsWith('.md'))) {
+        const data = frontmatter(readFileSync(join('src/content', column, file), 'utf8'));
+        const documentTitle = pageTitle(data.title, suffix);
+        expect(documentTitle, `${column}/${file}`).toBe(`${data.title}${suffix}`);
+        expect(documentTitle.length, `${column}/${file}: ${documentTitle}`).toBeLessThanOrEqual(60);
+      }
+    }
+  });
+
+  it('la ficha enlaza solo páginas internas que existen', () => {
+    const seen = new Set<string>();
+    for (const tool of getTools()) {
+      const links = toolNextLinks(tool.slug, tool.categoria);
+      expect(links.length).toBeLessThanOrEqual(4);
+      for (const link of links) {
+        expect(link.href.startsWith('/')).toBe(true);
+        expect(link.label.length).toBeGreaterThan(8);
+        seen.add(link.href);
+      }
+    }
+    expect(seen.has('/herramientas-ia/para/responder-whatsapp')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/detailing')).toBe(true);
+    expect(seen.has('/sistemas/detailing')).toBe(true);
+    expect(seen.has('/herramientas-ia/kit')).toBe(true);
+    for (const href of seen) {
+      if (href === '/sistemas' || href === '/sistemas/detailing') {
+        expect(readFileSync(href === '/sistemas' ? 'src/pages/sistemas/index.astro' : 'src/content/sistemas/detailing.md', 'utf8').length).toBeGreaterThan(0);
+        continue;
+      }
+      if (href.startsWith('/herramientas-ia/para/')) {
+        expect(readFileSync(join('src/content/para', `${href.replace('/herramientas-ia/para/', '')}.md`), 'utf8').length).toBeGreaterThan(0);
+        continue;
+      }
+      const page = href.replace('/herramientas-ia', 'src/pages/herramientas-ia');
+      const file = existsSync(`${page}/index.astro`) ? `${page}/index.astro` : `${page}.astro`;
+      expect(readFileSync(file, 'utf8').length).toBeGreaterThan(0);
     }
   });
 
@@ -169,6 +221,9 @@ describe('SEO del directorio', () => {
     }
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.acelerapyme.gob.es/'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.kitdigital.red.es/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://sence.gob.cl/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://blog.google/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.href === '/herramientas-ia/para/responder-whatsapp' || item.a.includes('/herramientas-ia/para/responder-whatsapp'))).toBe(true);
     expect(CITABLE_ANSWERS.filter((item) => item.a.startsWith('La mejor herramienta de IA gratis')).length).toBeGreaterThanOrEqual(3);
   });
 

@@ -28,6 +28,13 @@ function line(title: string, path: string, description: string) {
   return `- [${title}](${SITE}${path}): ${description.replace(/\s+/g, ' ').trim()}`;
 }
 
+function datedTools(date: string) {
+  return getTools()
+    .filter((tool) => tool.added === date)
+    .map((tool) => line(tool.nombre, `/herramientas-ia/${tool.slug}`, clipMeta(tool.desc)))
+    .join('\n');
+}
+
 export const GET: APIRoute = async () => {
   const [sections, paras, news, prompts, weeks, comparisons, alternatives, cases, trends, sistemas] = await Promise.all([
     guideSections(),
@@ -44,6 +51,15 @@ export const GET: APIRoute = async () => {
 
   const categories = getCategories();
   const tools = getTools();
+  const datedPages = (date: string) =>
+    [
+      ...paras.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, paraPath(entry.id), clipMeta(entry.data.description))),
+      ...news.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, newsPath(entry.id), clipMeta(entry.data.description))),
+      ...prompts.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, promptsPath(entry.id), clipMeta(entry.data.description))),
+      ...weeks.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, weekPath(entry.id), clipMeta(entry.data.description))),
+      ...comparisons.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, comparePath(entry.id), clipMeta(entry.data.description))),
+      ...alternatives.filter((entry) => entry.data.published === date).map((entry) => line(entry.data.title, alternativesPath(entry.id), clipMeta(entry.data.description))),
+    ].join('\n');
   const hubLead = new Map<string, string>([
     [paraPath(), hubSeo('para').lead],
     [newsPath(), hubSeo('noticias').lead],
@@ -56,36 +72,31 @@ export const GET: APIRoute = async () => {
   ]);
   const body = `# Omar Álvarez — herramientas de IA para pymes
 
-> ${DIRECTORY_INDEX.lead} El primer párrafo de cada guía es la respuesta directa, en 40 a 60 palabras. Las cifras citan la fuente y la fecha. No hay llamada gratuita ni paquetes de consultoría en estas páginas; hoy no se ofrecen sesiones ni instalaciones, solo una lista de espera. Las fichas de LanguageTool, VEED y Recraft se revisaron el 16 nov 2026. Las de Ideogram, OpusClip y Runway, el 23 nov 2026.
+> ${DIRECTORY_INDEX.lead} El primer párrafo de cada guía es la respuesta directa, en 40 a 60 palabras. Las cifras citan la fuente y la fecha. No hay llamada gratuita ni paquetes de consultoría en estas páginas; hoy no se ofrecen sesiones ni instalaciones, solo una lista de espera. Las fichas de LanguageTool, VEED y Recraft se revisaron el 16 nov 2026. Las de Ideogram, OpusClip y Runway, el 23 nov 2026. Las de Metricool, Kommo y Brevo, el 30 nov 2026.
 
 ## Respuestas directas
 
 ${CITABLE_ANSWERS.map((item) => `- **${item.q}** ${answerPlain(item.a)} Página: ${SITE}${item.href}.`).join('\n')}
 
+## Fichas revisadas el 30 nov 2026
+
+${datedTools('2026-11-30')}
+
+## Páginas del 30 nov 2026
+
+${datedPages('2026-11-30')}
+
 ## Fichas revisadas el 23 nov 2026
 
-${tools
-  .filter((tool) => tool.added === '2026-11-23')
-  .map((tool) => line(tool.nombre, `/herramientas-ia/${tool.slug}`, clipMeta(tool.desc)))
-  .join('\n')}
+${datedTools('2026-11-23')}
 
 ## Páginas del 23 nov 2026
 
-${[
-  ...paras.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, paraPath(entry.id), clipMeta(entry.data.description))),
-  ...news.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, newsPath(entry.id), clipMeta(entry.data.description))),
-  ...prompts.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, promptsPath(entry.id), clipMeta(entry.data.description))),
-  ...weeks.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, weekPath(entry.id), clipMeta(entry.data.description))),
-  ...comparisons.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, comparePath(entry.id), clipMeta(entry.data.description))),
-  ...alternatives.filter((entry) => entry.data.published === '2026-11-23').map((entry) => line(entry.data.title, alternativesPath(entry.id), clipMeta(entry.data.description))),
-].join('\n')}
+${datedPages('2026-11-23')}
 
 ## Fichas revisadas el 16 nov 2026
 
-${tools
-  .filter((tool) => tool.added === '2026-11-16')
-  .map((tool) => line(tool.nombre, `/herramientas-ia/${tool.slug}`, clipMeta(tool.desc)))
-  .join('\n')}
+${datedTools('2026-11-16')}
 
 ## Para elegir
 
