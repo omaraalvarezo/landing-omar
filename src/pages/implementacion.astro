@@ -1,0 +1,1325 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { breadcrumbList, personRef, SITE, WEBSITE_ID } from '../lib/schema';
+
+const year = new Date().getFullYear();
+const pageUrl = `${SITE}/implementacion`;
+const title = 'Implementación 1:1 de IA Agéntica — omar.alvarez';
+const description =
+  'Deja 3 flujos agénticos de IA instalados y operando sobre archivos reales de tu negocio en 3 semanas. Implementación 1:1 con Omar Álvarez en Cúcuta (Arkhē) o virtual.';
+
+// Configuración opcional vía variable de entorno (ej. PUBLIC_WHATSAPP_NUMBER=573001234567).
+// Si queda vacío, abre WhatsApp Web / App con el mensaje listo para elegir el contacto.
+const whatsappNumber = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER || '').replace(/\D+/g, '');
+
+const FAQS = [
+  {
+    id: 'faq-programar',
+    question: '¿Necesito saber programar?',
+    answer:
+      'No. Trabajamos sobre los entornos agénticos de ChatGPT, Claude o Gemini con lenguaje natural y flujos prácticos que puedas mantener tú mismo sin escribir código.',
+  },
+  {
+    id: 'faq-herramienta',
+    question: '¿Qué herramienta vamos a usar?',
+    answer:
+      'La que mejor encaje con tus archivos y rutina diaria entre ChatGPT, Claude y Gemini. Lo definimos juntos en la llamada de diagnóstico de 15 minutos antes de iniciar.',
+  },
+  {
+    id: 'faq-confidencialidad',
+    question: '¿Qué pasa con la confidencialidad de los datos de mi negocio?',
+    answer:
+      'Todo queda montado dentro de tu propia cuenta paga y en tu computador. Yo no me quedo con tus bases de datos ni con tus accesos.',
+  },
+  {
+    id: 'faq-modalidad',
+    question: '¿Las sesiones son presenciales o virtuales?',
+    answer:
+      'Ambas opciones están disponibles: presencial en Arkhē Coworking Café en Cúcuta (con café incluido) o virtual por videollamada desde cualquier ciudad.',
+  },
+  {
+    id: 'faq-diferencia-taller',
+    question: '¿Cuál es la diferencia frente al taller presencial de Arkhē?',
+    answer:
+      'El taller de 2 horas es una entrada práctica en grupo para entender el uso agéntico. El Sprint 1:1 es implementación privada durante 3 semanas sobre tus procesos y archivos reales.',
+  },
+  {
+    id: 'faq-facturacion',
+    question: '¿Quién factura el servicio?',
+    answer:
+      'Se factura directamente a través de Omar Álvarez como consultoría de implementación personalizada.',
+  },
+] as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'es',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': `${pageUrl}#service` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: 'Sprint de Implementación 1:1 de IA Agéntica',
+      description,
+      url: pageUrl,
+      provider: personRef(),
+      areaServed: ['CO', 'LATAM'],
+      offers: {
+        '@type': 'Offer',
+        price: '2900000',
+        priceCurrency: 'COP',
+        availability: 'https://schema.org/InStock',
+        url: `${pageUrl}#inversion`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+    breadcrumbList([
+      { name: 'Inicio', url: `${SITE}/` },
+      { name: 'Implementación 1:1', url: pageUrl },
+    ]),
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  showNav={false}
+  minimal
+  themeColor="#FAFAF9"
+  jsonLd={jsonLd}
+>
+  <div class="impl-page bg-[#FAFAF9] text-[#111111] font-sans selection:bg-[#EEF4FB] selection:text-[#1E5FA8]">
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#FAFAF9]/90 backdrop-blur-md border-b border-[#E5E5E0]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand Wordmark + Breadcrumb -->
+        <div class="flex items-center gap-2 min-w-0">
+          <a
+            href="/"
+            class="font-mono font-medium text-[15px] tracking-[-0.02em] text-[#111111] hover:opacity-80 transition-opacity whitespace-nowrap"
+          >
+            omar<span class="text-[#1E5FA8]">.</span>alvarez
+          </a>
+          <span class="font-mono text-xs text-[#52525B]/60 hidden sm:inline">/</span>
+          <span class="font-mono text-xs text-[#52525B] hidden sm:inline truncate">implementacion</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm text-[#52525B]" aria-label="Navegación principal">
+          <a href="#proceso" class="hover:text-[#111111] transition-colors">Proceso</a>
+          <a href="#resultados" class="hover:text-[#111111] transition-colors">Resultados</a>
+          <a href="#inversion" class="hover:text-[#111111] transition-colors">Inversión</a>
+          <a href="#preguntas" class="hover:text-[#111111] transition-colors">Preguntas</a>
+        </nav>
+
+        <!-- Primary Header CTA -->
+        <a
+          href="#agendar"
+          class="inline-flex items-center justify-center gap-1.5 bg-[#1E5FA8] hover:bg-[#174B86] text-white text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+        >
+          <span>Diagnóstico 15 min</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION                                                     -->
+    <!-- =================================================================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-[#E5E5E0]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <!-- Availability Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E5E5E0] mb-7">
+          <span class="w-2 h-2 rounded-full bg-[#1F4D36] dot-pulse" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] sm:text-xs font-medium tracking-wide text-[#52525B] uppercase">
+            Implementación 1:1 · IA Agéntica · Cupos limitados
+          </span>
+        </div>
+
+        <!-- H1 Headline -->
+        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] leading-[1.08] text-[#111111] max-w-4xl">
+          Deja la IA agéntica trabajando en tu operación en 3 semanas.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="mt-6 text-base sm:text-lg lg:text-[19px] leading-relaxed text-[#52525B] max-w-2xl">
+          No son clases teóricas ni listas de prompts. Configuramos tu entorno y montamos en vivo
+          <strong class="font-medium text-[#111111]">3 flujos reales sobre archivos de tu negocio</strong>,
+          para que dejes de quemar horas cada semana en tareas operativas que ya se pueden delegar.
+        </p>
+
+        <!-- Hero CTA Row -->
+        <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
+          <a
+            href="#agendar"
+            class="inline-flex items-center justify-center gap-2 bg-[#1E5FA8] hover:bg-[#174B86] text-white text-sm sm:text-base font-medium px-6 py-3.5 rounded-lg transition-colors"
+          >
+            <span>Agendar diagnóstico de 15 min (sin costo)</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#inversion"
+            class="inline-flex items-center justify-center gap-1.5 text-sm sm:text-base font-medium text-[#52525B] hover:text-[#111111] px-4 py-3.5 rounded-lg border border-transparent hover:border-[#E5E5E0] hover:bg-[#FFFFFF] transition-all"
+          >
+            <span>Ver inversión y alcance</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <!-- 4-Column Monospace Metadata Strip -->
+        <div class="mt-14 pt-8 border-t border-[#E5E5E0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#E5E5E0]">
+          <div class="lg:pr-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Duración</p>
+            <p class="mt-1.5 font-mono text-sm font-medium text-[#111111]">3 semanas</p>
+            <p class="mt-0.5 text-xs text-[#52525B]">3 bloques de montaje en vivo</p>
+          </div>
+          <div class="lg:px-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Entregable</p>
+            <p class="mt-1.5 font-mono text-sm font-medium text-[#111111]">3 flujos reales</p>
+            <p class="mt-0.5 text-xs text-[#52525B]">Corriendo con tus archivos</p>
+          </div>
+          <div class="lg:px-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Inversión</p>
+            <p class="mt-1.5 font-mono text-sm font-medium text-[#111111]">$2.900.000 COP</p>
+            <p class="mt-0.5 text-xs text-[#52525B]">Pago único · 50 / 50</p>
+          </div>
+          <div class="lg:pl-6">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Modalidad</p>
+            <p class="mt-1.5 font-mono text-sm font-medium text-[#111111]">Presencial en Arkhē</p>
+            <p class="mt-0.5 text-xs text-[#52525B]">Cúcuta o virtual</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SECTION 01 — EL CAMBIO DE ENFOQUE                                -->
+    <!-- =================================================================== -->
+    <section class="py-16 sm:py-24 border-b border-[#E5E5E0]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">01. El enfoque</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          De preguntar en un chat a delegar trabajo real.
+        </h2>
+        <p class="mt-3 text-base text-[#52525B] max-w-2xl">
+          La diferencia no está en pagar la suscripción, sino en cómo estructures el entorno donde trabaja la IA.
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left Card: Muted (Chat) -->
+          <div class="bg-[#F4F4F0] border border-[#E5E5E0] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-[#52525B] uppercase tracking-wider mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B]/50"></span>
+                Modo habitual
+              </div>
+              <h3 class="text-lg font-semibold text-[#111111]">
+                Cómo usa IA la mayoría (Chat)
+              </h3>
+              <p class="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Abres un chat en blanco cada vez, explicas el contexto desde cero, copias y pegas respuestas genéricas, y al final sigues haciendo el trabajo manual.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#E5E5E0]/80 font-mono text-xs text-[#52525B]">
+              Resultado: respuestas rápidas, pero la carga operativa sigue siendo tuya.
+            </div>
+          </div>
+
+          <!-- Right Card: Highlighted Signal Blue (Agentes) -->
+          <div class="bg-[#FFFFFF] border border-[#1E5FA8]/40 rounded-xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-[#1E5FA8] uppercase tracking-wider mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1E5FA8]"></span>
+                Implementación 1:1
+              </div>
+              <h3 class="text-lg font-semibold text-[#111111]">
+                Cómo la dejamos instalada (Agentes)
+              </h3>
+              <p class="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Entorno configurado con tu contexto, instrucciones y estructura. Le das una tarea
+                <span class="font-mono text-[#1E5FA8]">→</span> el agente ejecuta sobre tus archivos
+                <span class="font-mono text-[#1E5FA8]">→</span> tú revisas el resultado final.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#E5E5E0] font-mono text-xs text-[#1E5FA8] font-medium">
+              Resultado: sistema repetible que te devuelve horas todas las semanas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SECTION 02 — INTERACTIVE ROI & COST OF INACTION CALCULATOR       -->
+    <!-- =================================================================== -->
+    <section class="py-16 sm:py-24 border-b border-[#E5E5E0] bg-[#FFFFFF]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">02. Retorno real</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          ¿Cuánto te cuesta seguir haciéndolo a mano?
+        </h2>
+        <p class="mt-3 text-base text-[#52525B] max-w-2xl">
+          Ajusta las variables según tu rutina actual para calcular cuánto tiempo productivo se te escapa cada mes y en cuánto tiempo se paga sola la implementación.
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Sliders Panel -->
+          <div class="lg:col-span-6 bg-[#FAFAF9] border border-[#E5E5E0] rounded-xl p-6 sm:p-8 space-y-8">
+            <!-- Slider 1 -->
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <label for="hoursSlider" class="text-sm font-medium text-[#111111]">
+                  Horas a la semana en tareas repetitivas
+                </label>
+                <span id="hoursDisplay" class="font-mono text-lg font-semibold text-[#1E5FA8] whitespace-nowrap">
+                  6 h/sem
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-[#52525B]">
+                Cotizaciones, reportes, correos, cruces de datos, seguimiento operativo.
+              </p>
+              <div class="mt-4">
+                <input
+                  id="hoursSlider"
+                  type="range"
+                  min="2"
+                  max="25"
+                  step="1"
+                  value="6"
+                  class="editorial-slider"
+                  aria-label="Horas a la semana en tareas repetitivas"
+                />
+                <div class="flex justify-between font-mono text-[11px] text-[#52525B] mt-2">
+                  <span>2 h</span>
+                  <span>12 h</span>
+                  <span>25 h</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slider 2 -->
+            <div class="pt-6 border-t border-[#E5E5E0]">
+              <div class="flex items-baseline justify-between gap-4">
+                <label for="rateSlider" class="text-sm font-medium text-[#111111]">
+                  Valor estimado de tu hora (COP)
+                </label>
+                <span id="rateDisplay" class="font-mono text-lg font-semibold text-[#1E5FA8] whitespace-nowrap">
+                  $100.000
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-[#52525B]">
+                Lo que vale tu tiempo dirigiendo, vendiendo o tomando decisiones.
+              </p>
+              <div class="mt-4">
+                <input
+                  id="rateSlider"
+                  type="range"
+                  min="50000"
+                  max="350000"
+                  step="10000"
+                  value="100000"
+                  class="editorial-slider"
+                  aria-label="Valor estimado de tu hora en pesos colombianos"
+                />
+                <div class="flex justify-between font-mono text-[11px] text-[#52525B] mt-2">
+                  <span>$50.000</span>
+                  <span>$200.000</span>
+                  <span>$350.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Calculated Outputs -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Output 1: Hours lost / month -->
+            <div class="bg-[#FAFAF9] border border-[#E5E5E0] rounded-xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Horas perdidas al mes</p>
+              <p id="monthlyHoursOut" class="mt-2 font-mono text-2xl font-semibold text-[#111111]">24 h</p>
+              <p id="workdaysOut" class="mt-1 text-xs text-[#52525B]">3 jornadas laborales completas</p>
+            </div>
+
+            <!-- Output 2: Monthly leak -->
+            <div class="bg-[#FAFAF9] border border-[#E5E5E0] rounded-xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Fuga mensual estimada</p>
+              <p id="monthlyLeakOut" class="mt-2 font-mono text-2xl font-semibold text-[#111111]">$2.400.000</p>
+              <p class="mt-1 text-xs text-[#52525B]">En tiempo productivo / mes</p>
+            </div>
+
+            <!-- Output 3: Annual leak -->
+            <div class="bg-[#FAFAF9] border border-[#E5E5E0] rounded-xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">Fuga anual estimada</p>
+              <p id="annualLeakOut" class="mt-2 font-mono text-2xl font-semibold text-[#111111]">$28.800.000</p>
+              <p class="mt-1 text-xs text-[#52525B]">Cada año sin delegarlo</p>
+            </div>
+
+            <!-- Output 4: Payback period (Deep Forest Green highlight) -->
+            <div class="bg-[#ECF5F0] border border-[#1F4D36]/25 rounded-xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#1F4D36]">Recuperación ($2.9M)</p>
+              <p id="paybackOut" class="mt-2 font-mono text-xl sm:text-2xl font-semibold text-[#1F4D36]">~1.2 meses</p>
+              <p class="mt-1 text-xs text-[#1F4D36]/80">Se paga sola con tu propio tiempo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anchor Footnote -->
+        <p class="mt-8 pt-6 border-t border-[#E5E5E0] text-xs sm:text-sm text-[#52525B] leading-relaxed">
+          <span class="font-mono font-medium text-[#111111]">Referencia:</span>
+          Un asistente operativo en Colombia cuesta más de <strong class="font-medium text-[#111111]">$2.500.000 todos los meses</strong> con prestaciones. Aquí haces un pago único y los flujos te quedan operando de forma permanente.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SECTION 03 — CÓMO FUNCIONAN LAS 3 SEMANAS                        -->
+    <!-- =================================================================== -->
+    <section id="proceso" class="py-16 sm:py-24 border-b border-[#E5E5E0] scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">03. El proceso</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Cómo funcionan las 3 semanas.
+        </h2>
+        <p class="mt-3 text-base text-[#52525B] max-w-2xl">
+          Cada bloque tiene un entregable concreto. No avanzamos con diapositivas, sino con tus archivos reales sobre la mesa.
+        </p>
+
+        <div class="mt-10 border-t border-[#E5E5E0] divide-y divide-[#E5E5E0]">
+          <!-- Step 00 -->
+          <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-3">
+              <span class="font-mono text-sm font-semibold text-[#1E5FA8]">00</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#52525B]">Antes de empezar</span>
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="text-base sm:text-lg font-semibold text-[#111111]">
+                Diagnóstico previo
+                <span class="font-mono text-xs font-normal text-[#1F4D36] bg-[#ECF5F0] px-2 py-0.5 rounded ml-1.5">15 min · sin costo</span>
+              </h3>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Respondes 4 preguntas breves antes de vernos y revisamos tu operación en una llamada corta para definir los 3 cuellos de botella y confirmar que puedo ayudarte antes de que pagues un peso.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 01 -->
+          <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-3">
+              <span class="font-mono text-sm font-semibold text-[#1E5FA8]">01</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#52525B]">Semana 1 · 2 h</span>
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="text-base sm:text-lg font-semibold text-[#111111]">
+                Entorno y victoria rápida
+              </h3>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Llego con la arquitectura previa lista en ChatGPT, Claude o Gemini. Configuramos proyectos, memoria e instrucciones base y dejamos operando tu primer flujo real ese mismo día.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-3">
+              <span class="font-mono text-sm font-semibold text-[#1E5FA8]">02</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#52525B]">Semana 2 · 2 h</span>
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="text-base sm:text-lg font-semibold text-[#111111]">
+                Tu cuello de botella principal
+              </h3>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Montaje en vivo del flujo más pesado de tu semana trabajando directamente sobre archivos reales de tu negocio (reportes, propuestas, seguimiento o análisis).
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-3">
+              <span class="font-mono text-sm font-semibold text-[#1E5FA8]">03</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#52525B]">Semana 3 · 2 h</span>
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="text-base sm:text-lg font-semibold text-[#111111]">
+                Tercer flujo, auditoría y manual
+              </h3>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Revisamos dónde se trabó al usarlo solo durante la semana, afinamos instrucciones, montamos el tercer flujo y recibes tu guía operativa personal para operar con autonomía total.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-3 flex items-center gap-3">
+              <span class="font-mono text-sm font-semibold text-[#1F4D36]">04</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#52525B]">Post-montaje · 30 días</span>
+            </div>
+            <div class="md:col-span-9">
+              <h3 class="text-base sm:text-lg font-semibold text-[#111111]">
+                Respaldo directo por WhatsApp
+              </h3>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#52525B]">
+                Soporte acotado por WhatsApp (lunes a viernes, horario laboral) durante un mes completo para destrabar ajustes mientras los agentes se integran a tu rutina.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SECTION 04 — QUIÉN IMPLEMENTA CONTIGO (CREDIBILIDAD)             -->
+    <!-- =================================================================== -->
+    <section id="resultados" class="py-16 sm:py-24 border-b border-[#E5E5E0] bg-[#FFFFFF] scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">04. Quién soy</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Implemento lo que ya probé operando mis propios negocios.
+        </h2>
+
+        <p class="mt-5 text-base sm:text-[17px] leading-relaxed text-[#52525B] max-w-3xl">
+          Soy <strong class="font-medium text-[#111111]">Omar Álvarez</strong>. Vivo en Cúcuta y dirijo
+          <strong class="font-medium text-[#111111]">Grupo Empresarial Enzo</strong>, detrás de dos negocios físicos:
+          Enzo Motorsport (detailing automotriz) y Arkhē (coworking café). No vengo de una agencia ni vendo teoría:
+          primero me cansé de cotizar en Excel, perseguir reportes y reconstruir cierres a mano. Los sistemas y la IA
+          vinieron después, porque mis propias empresas los necesitaban para operar mejor.
+        </p>
+
+        <!-- 2x2 Hairline Grid of Operational Results -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 border border-[#E5E5E0] rounded-xl overflow-hidden bg-[#E5E5E0] gap-px">
+          <!-- Item 1 -->
+          <div class="bg-[#FAFAF9] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-[#111111]">Enzo Motorsport</h3>
+              <p class="mt-1.5 text-sm text-[#52525B]">
+                Caja, taller, cotización, garantías y reportes operativos.
+              </p>
+            </div>
+            <p class="mt-5 font-mono text-xs sm:text-sm font-medium text-[#1E5FA8]">
+              → Cotización: de 20 a 2 min
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="bg-[#FAFAF9] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-[#111111]">Arkhē Coworking Café</h3>
+              <p class="mt-1.5 text-sm text-[#52525B]">
+                Checkout, reservas, validación de pagos y uso del espacio.
+              </p>
+            </div>
+            <p class="mt-5 font-mono text-xs sm:text-sm font-medium text-[#1E5FA8]">
+              → Ver el P&amp;L: de 1.5 h a 10 min
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="bg-[#FAFAF9] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-[#111111]">Grupo Enzo</h3>
+              <p class="mt-1.5 text-sm text-[#52525B]">
+                Indicadores, alertas y reportes separados por negocio.
+              </p>
+            </div>
+            <p class="mt-5 font-mono text-xs sm:text-sm font-medium text-[#1E5FA8]">
+              → Reporte operativo: -10 h / semana
+            </p>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="bg-[#FAFAF9] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-semibold text-[#111111]">Adjudika</h3>
+              <p class="mt-1.5 text-sm text-[#52525B]">
+                Lectura y análisis de contratación pública en SECOP II sin perder criterio humano.
+              </p>
+            </div>
+            <p class="mt-5 font-mono text-xs sm:text-sm font-medium text-[#1E5FA8]">
+              → Sistema propio en producción
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. SECTION 05 — INVERSIÓN CLARA (UN SOLO NÚMERO SOBRE LA MESA)      -->
+    <!-- =================================================================== -->
+    <section id="inversion" class="py-16 sm:py-24 border-b border-[#E5E5E0] scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">05. Inversión</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Una sola oferta, un solo número sobre la mesa.
+        </h2>
+
+        <!-- Main Pricing Card -->
+        <div class="mt-10 bg-[#FFFFFF] border border-[#E5E5E0] rounded-2xl p-6 sm:p-10 shadow-sm">
+          <!-- Card Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-[#E5E5E0]">
+            <div>
+              <div class="inline-flex items-center gap-2 mb-2">
+                <span class="font-mono text-[11px] font-medium uppercase tracking-wider px-2.5 py-1 rounded bg-[#F4F4F0] text-[#111111] border border-[#E5E5E0]">
+                  Pago único
+                </span>
+                <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#52525B]">
+                  3 semanas · 1:1
+                </span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-semibold text-[#111111]">
+                Sprint de Implementación 1:1
+              </h3>
+            </div>
+
+            <div class="sm:text-right">
+              <p class="font-mono text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#111111]">
+                $2.900.000 <span class="text-base font-normal text-[#52525B]">COP</span>
+              </p>
+              <p class="mt-1 font-mono text-xs text-[#52525B]">
+                50 % al separar ($1.450.000) · 50 % en semana 2 ($1.450.000)
+              </p>
+            </div>
+          </div>
+
+          <!-- Two-Column Checklist -->
+          <div class="py-8 border-b border-[#E5E5E0]">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#52525B] mb-5">Qué incluye</p>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5 text-sm sm:text-[15px] text-[#111111]">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>Diagnóstico previo de 15 minutos sin costo</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>Arquitectura previa del entorno diseñada para tu caso</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>3 sesiones privadas de montaje en vivo (2 h c/u, presencial en Arkhē o virtual)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>3 flujos agénticos operando con archivos reales tuyos</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>Guía operativa personal (prompts, estructura e instrucciones)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1E5FA8] font-semibold mt-0.5" aria-hidden="true">✓</span>
+                <span>30 días de soporte directo por WhatsApp (L–V, horario laboral)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Guarantee & Workshop Credit Boxes -->
+          <div class="py-7 space-y-4">
+            <!-- Deep Forest Green Guarantee -->
+            <div class="bg-[#ECF5F0] border border-[#1F4D36]/20 rounded-xl p-4 sm:p-5 flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold text-[#1F4D36] uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-[#1F4D36]/15 shrink-0 mt-0.5">
+                Garantía
+              </span>
+              <p class="text-sm text-[#1F4D36] leading-relaxed">
+                <strong>Garantía de implementación:</strong> No cerramos el proceso hasta que tus 3 flujos queden funcionando con información real de tu negocio.
+              </p>
+            </div>
+
+            <!-- Signal Blue Workshop Credit -->
+            <div class="bg-[#EEF4FB] border border-[#1E5FA8]/20 rounded-xl p-4 sm:p-5 flex items-start gap-3">
+              <span class="font-mono text-xs font-semibold text-[#1E5FA8] uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 border border-[#1E5FA8]/15 shrink-0 mt-0.5">
+                Arkhē
+              </span>
+              <p class="text-sm text-[#111111] leading-relaxed">
+                <strong>¿Asististe al taller de IA en Arkhē?</strong> Tus <strong>$250.000</strong> quedan abonados automáticamente si reservas dentro de los 7 días siguientes al taller
+                <span class="font-mono text-[#1E5FA8] font-medium">(tu saldo queda en $2.650.000 COP)</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Transparent Requirements & CTA -->
+          <div class="pt-6 border-t border-[#E5E5E0] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <p class="text-xs sm:text-sm text-[#52525B] max-w-xl leading-relaxed">
+              <strong class="font-medium text-[#111111]">Qué necesitas aparte:</strong> Tu computador y una suscripción paga (US$20/mes) de ChatGPT, Claude o Gemini. Esa suscripción la pagas directo a la plataforma, no a mí.
+            </p>
+            <a
+              href="#agendar"
+              class="inline-flex items-center justify-center gap-2 bg-[#1E5FA8] hover:bg-[#174B86] text-white text-sm sm:text-base font-medium px-6 py-3.5 rounded-lg transition-colors shrink-0"
+            >
+              <span>Solicitar diagnóstico de 15 min</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Restrained Corporate Contrast Anchor -->
+        <div class="mt-5 px-5 py-4 rounded-xl border border-[#E5E5E0] bg-[#F4F4F0]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <p class="text-[#52525B]">
+            <strong class="font-medium text-[#111111]">¿Equipos de trabajo?</strong>
+            Si necesitas implementar estos flujos para un equipo de hasta 3 personas de una misma empresa, la modalidad corporativa tiene un valor de
+            <span class="font-mono font-medium text-[#111111]">$4.800.000 COP</span>.
+          </p>
+          <a href="#agendar" class="font-mono text-xs text-[#1E5FA8] hover:underline shrink-0">
+            Consultar equipo →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. SECTION 06 — PARA QUIÉN ES (Y PARA QUIÉN NO)                     -->
+    <!-- =================================================================== -->
+    <section class="py-16 sm:py-24 border-b border-[#E5E5E0] bg-[#FFFFFF]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">06. Filtro</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Para quién es (y para quién no).
+        </h2>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Yes Column -->
+          <div class="border-t-2 border-[#1F4D36] pt-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-[#1F4D36] font-semibold mb-4">
+              Sí es para ti si
+            </h3>
+            <ul class="space-y-3.5 text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1F4D36] font-semibold mt-0.5" aria-hidden="true">+</span>
+                <span>Diriges un negocio, área o práctica independiente con carga operativa recurrente.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1F4D36] font-semibold mt-0.5" aria-hidden="true">+</span>
+                <span>Tienes tareas semanales repetitivas sobre archivos, correos, reportes o datos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#1F4D36] font-semibold mt-0.5" aria-hidden="true">+</span>
+                <span>Quieres salir con algo instalado y funcionando, no con diapositivas.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- No Column -->
+          <div class="border-t-2 border-[#E5E5E0] pt-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-[#52525B] font-semibold mb-4">
+              No es para ti si
+            </h3>
+            <ul class="space-y-3.5 text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#52525B]/70 font-semibold mt-0.5" aria-hidden="true">−</span>
+                <span>Buscas un curso teórico general o un certificado académico.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#52525B]/70 font-semibold mt-0.5" aria-hidden="true">−</span>
+                <span>No tienes disposición para traer archivos reales y probar entre sesiones.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[#52525B]/70 font-semibold mt-0.5" aria-hidden="true">−</span>
+                <span>Esperas magia automática sin revisar los resultados con tu propio criterio.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. SECTION 07 — PREGUNTAS FRECUENTES (ACCESSIBLE ACCORDION)         -->
+    <!-- =================================================================== -->
+    <section id="preguntas" class="py-16 sm:py-24 border-b border-[#E5E5E0] scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">07. Preguntas frecuentes</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Dudas habituales antes de agendar.
+        </h2>
+
+        <div class="mt-10 border-t border-[#E5E5E0] divide-y divide-[#E5E5E0]" id="faqList">
+          {FAQS.map((item) => (
+            <div class="faq-item" data-open="false">
+              <button
+                type="button"
+                class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left"
+                aria-expanded="false"
+                aria-controls={item.id}
+              >
+                <span class="text-base font-medium text-[#111111]">{item.question}</span>
+                <span class="faq-icon font-mono text-xl text-[#52525B] shrink-0" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-content" id={item.id}>
+                <div class="faq-inner">
+                  <p class="pb-5 text-sm sm:text-[15px] leading-relaxed text-[#52525B] max-w-3xl">
+                    {item.answer}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. SECTION 08 — AGENDA TU DIAGNÓSTICO DE 15 MIN (#agendar)         -->
+    <!-- =================================================================== -->
+    <section id="agendar" class="py-16 sm:py-24 bg-[#FFFFFF] scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <p class="font-mono text-xs font-medium tracking-wider text-[#1E5FA8] uppercase">08. Siguiente paso</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111111]">
+          Revisemos tu operación en 15 minutos antes de decidir.
+        </h2>
+        <p class="mt-3 text-base text-[#52525B]">
+          Completa estos 4 datos rápidos. La llamada no tiene costo y sirve para confirmar que realmente puedo ahorrarte horas con IA agéntica.
+        </p>
+
+        <!-- Form Container -->
+        <form
+          id="diagnosticForm"
+          data-whatsapp={whatsappNumber}
+          class="mt-9 bg-[#FAFAF9] border border-[#E5E5E0] rounded-2xl p-6 sm:p-8 space-y-6"
+          novalidate
+        >
+          <!-- Row 1: Name & Business -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="clientName" class="block text-sm font-medium text-[#111111] mb-1.5">
+                Nombre completo <span class="text-[#1E5FA8]">*</span>
+              </label>
+              <input
+                id="clientName"
+                name="clientName"
+                type="text"
+                required
+                placeholder="Ej. Andrés Mendoza"
+                class="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E5E5E0] rounded-lg text-[#111111] placeholder:text-[#52525B]/50 focus:outline-none focus:border-[#1E5FA8] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="clientCompany" class="block text-sm font-medium text-[#111111] mb-1.5">
+                Empresa o actividad principal <span class="text-[#1E5FA8]">*</span>
+              </label>
+              <input
+                id="clientCompany"
+                name="clientCompany"
+                type="text"
+                required
+                placeholder="Ej. Constructora / Consultorio / Comercio"
+                class="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E5E5E0] rounded-lg text-[#111111] placeholder:text-[#52525B]/50 focus:outline-none focus:border-[#1E5FA8] transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Row 2: Tasks -->
+          <div>
+            <label for="clientTasks" class="block text-sm font-medium text-[#111111] mb-1.5">
+              ¿Qué 2 o 3 tareas te quitan más tiempo cada semana? <span class="text-[#1E5FA8]">*</span>
+            </label>
+            <textarea
+              id="clientTasks"
+              name="clientTasks"
+              rows="3"
+              required
+              placeholder="Ej. Armar cotizaciones en Excel, consolidar reportes de ventas semanales, responder correos repetitivos..."
+              class="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E5E5E0] rounded-lg text-[#111111] placeholder:text-[#52525B]/50 focus:outline-none focus:border-[#1E5FA8] transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Row 3: Tool -->
+          <div>
+            <label for="clientTool" class="block text-sm font-medium text-[#111111] mb-1.5">
+              Herramienta que usas hoy
+            </label>
+            <select
+              id="clientTool"
+              name="clientTool"
+              class="w-full px-3.5 py-2.5 text-sm bg-[#FFFFFF] border border-[#E5E5E0] rounded-lg text-[#111111] focus:outline-none focus:border-[#1E5FA8] transition-colors"
+            >
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Claude">Claude</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Ninguna paga todavía">Ninguna paga todavía</option>
+            </select>
+          </div>
+
+          <!-- Row 4: Modality Radio Pills -->
+          <div>
+            <span class="block text-sm font-medium text-[#111111] mb-2">Modalidad preferida</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="modality" value="Presencial en Arkhē, Cúcuta" checked class="peer sr-only" />
+                <div class="px-3.5 py-2.5 rounded-lg border border-[#E5E5E0] bg-[#FFFFFF] text-xs sm:text-sm text-[#52525B] text-center peer-checked:border-[#1E5FA8] peer-checked:bg-[#EEF4FB] peer-checked:text-[#1E5FA8] peer-checked:font-medium peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#1E5FA8] transition-all">
+                  Presencial en Arkhē
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="modality" value="Virtual" class="peer sr-only" />
+                <div class="px-3.5 py-2.5 rounded-lg border border-[#E5E5E0] bg-[#FFFFFF] text-xs sm:text-sm text-[#52525B] text-center peer-checked:border-[#1E5FA8] peer-checked:bg-[#EEF4FB] peer-checked:text-[#1E5FA8] peer-checked:font-medium peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#1E5FA8] transition-all">
+                  Virtual
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="modality" value="Equipo hasta 3 personas ($4.800.000)" class="peer sr-only" />
+                <div class="px-3.5 py-2.5 rounded-lg border border-[#E5E5E0] bg-[#FFFFFF] text-xs sm:text-sm text-[#52525B] text-center peer-checked:border-[#1E5FA8] peer-checked:bg-[#EEF4FB] peer-checked:text-[#1E5FA8] peer-checked:font-medium peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#1E5FA8] transition-all">
+                  Equipo (hasta 3)
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Row 5: Workshop Checkbox -->
+          <label class="flex items-start gap-3 p-3.5 rounded-lg bg-[#FFFFFF] border border-[#E5E5E0] cursor-pointer">
+            <input
+              id="workshopCredit"
+              type="checkbox"
+              class="mt-0.5 h-4 w-4 rounded border-[#E5E5E0] accent-[#1E5FA8] focus:ring-[#1E5FA8]"
+            />
+            <span class="text-xs sm:text-sm text-[#52525B] leading-snug">
+              Asistí al taller presencial en Arkhē <strong class="font-medium text-[#111111]">(aplicar abono de $250.000)</strong>
+            </span>
+          </label>
+
+          <!-- Inline Validation Message -->
+          <div
+            id="formError"
+            role="alert"
+            class="hidden text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3"
+          >
+            Por favor completa tu nombre, empresa/actividad y las tareas que te quitan más tiempo.
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 bg-[#1E5FA8] hover:bg-[#174B86] text-white text-sm sm:text-base font-medium px-6 py-3.5 rounded-lg transition-colors"
+          >
+            <span>Generar resumen y enviar diagnóstico</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <!-- Confirmation & Ready-to-Send Panel (Hidden until submit) -->
+        <div
+          id="confirmationBox"
+          class="hidden mt-9 bg-[#FAFAF9] border border-[#1F4D36]/30 rounded-2xl p-6 sm:p-8 space-y-6"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <div class="inline-flex items-center gap-2 text-[#1F4D36] font-mono text-xs uppercase tracking-wider font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#1F4D36]"></span>
+              Resumen listo para enviar
+            </div>
+            <button id="editFormBtn" type="button" class="font-mono text-xs text-[#52525B] hover:text-[#111111] underline">
+              Editar datos
+            </button>
+          </div>
+
+          <pre
+            id="summaryPreview"
+            class="bg-[#FFFFFF] border border-[#E5E5E0] rounded-xl p-4 font-mono text-xs sm:text-[13px] text-[#111111] whitespace-pre-wrap leading-relaxed overflow-x-auto"
+          ></pre>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              id="whatsappBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-[#1F4D36] hover:opacity-90 text-white text-sm font-medium px-5 py-3 rounded-lg transition-opacity"
+            >
+              <span>Enviar por WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              id="emailBtn"
+              href="#"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-[#1E5FA8] hover:bg-[#174B86] text-white text-sm font-medium px-5 py-3 rounded-lg transition-colors"
+            >
+              <span>Enviar por correo</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <button
+              id="copyBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F4F4F0] text-[#111111] border border-[#E5E5E0] text-sm font-medium px-5 py-3 rounded-lg transition-colors"
+            >
+              <span id="copyBtnText">Copiar resumen</span>
+            </button>
+          </div>
+
+          <p class="text-xs text-[#52525B]">
+            Correo directo: <span class="font-mono text-[#111111]">omaraalvarezo@gmail.com</span> · Te responderé con horarios disponibles para los 15 minutos de diagnóstico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 11. FOOTER                                                            -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-[#E5E5E0] bg-[#FAFAF9] py-10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <a href="/" class="font-mono font-medium text-sm text-[#111111]">
+            omar<span class="text-[#1E5FA8]">.</span>alvarez
+          </a>
+          <p class="font-mono text-xs text-[#52525B]">
+            © {year} omar.alvarez · Cúcuta, Norte de Santander, Colombia
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#52525B]" aria-label="Enlaces del pie de página">
+          <a href="/" class="hover:text-[#111111] transition-colors">Inicio</a>
+          <a href="/herramientas-ia" class="hover:text-[#111111] transition-colors">Herramientas IA</a>
+          <a href="/recursos" class="hover:text-[#111111] transition-colors">Recursos</a>
+          <a href="/sistemas/detailing" class="hover:text-[#111111] transition-colors">Sistema de Enzo</a>
+          <a href="/sobre-mi" class="hover:text-[#111111] transition-colors">Sobre mí</a>
+          <a href="/privacidad" class="hover:text-[#111111] transition-colors">Privacidad</a>
+          <a href="/terminos" class="hover:text-[#111111] transition-colors">Términos</a>
+          <a href="mailto:omaraalvarezo@gmail.com" class="text-[#1E5FA8] hover:underline">omaraalvarezo@gmail.com</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  /* Mantener paleta editorial clara independientemente de [data-theme="dark"] del resto del sitio */
+  :global(html),
+  :global(body) {
+    background-color: #FAFAF9 !important;
+    color: #111111 !important;
+    scroll-behavior: smooth;
+  }
+
+  .impl-page {
+    min-height: 100vh;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom minimalist range sliders for the ROI calculator */
+  input[type='range'].editorial-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #E5E5E0;
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type='range'].editorial-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #1E5FA8;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 4px rgba(17, 17, 17, 0.25);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    background: #174B86;
+  }
+
+  input[type='range'].editorial-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #1E5FA8;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 4px rgba(17, 17, 17, 0.25);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  input[type='range'].editorial-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #1E5FA8;
+    outline-offset: 2px;
+  }
+
+  /* Subtle pulse animation for availability dot */
+  @keyframes subtlePulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.85);
+    }
+  }
+  .dot-pulse {
+    animation: subtlePulse 2.2s ease-in-out infinite;
+  }
+
+  /* Smooth accordion transition */
+  .faq-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease-out;
+  }
+  .faq-item[data-open='true'] .faq-content {
+    grid-template-rows: 1fr;
+  }
+  .faq-inner {
+    overflow: hidden;
+  }
+  .faq-icon {
+    transition: transform 0.2s ease;
+  }
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot-pulse {
+      animation: none;
+    }
+    .faq-content,
+    .faq-icon {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const CONTACT_EMAIL = 'omaraalvarezo@gmail.com';
+  const IMPLEMENTATION_PRICE = 2900000;
+
+  function formatCOP(amount: number): string {
+    return '$' + Math.round(amount).toLocaleString('es-CO');
+  }
+
+  // -------------------------------------------------------------------
+  // 1. INTERACTIVE ROI CALCULATOR
+  // -------------------------------------------------------------------
+  const hoursSlider = document.getElementById('hoursSlider') as HTMLInputElement | null;
+  const rateSlider = document.getElementById('rateSlider') as HTMLInputElement | null;
+  const hoursDisplay = document.getElementById('hoursDisplay');
+  const rateDisplay = document.getElementById('rateDisplay');
+  const monthlyHoursOut = document.getElementById('monthlyHoursOut');
+  const workdaysOut = document.getElementById('workdaysOut');
+  const monthlyLeakOut = document.getElementById('monthlyLeakOut');
+  const annualLeakOut = document.getElementById('annualLeakOut');
+  const paybackOut = document.getElementById('paybackOut');
+
+  function updateROI(): void {
+    if (
+      !hoursSlider ||
+      !rateSlider ||
+      !hoursDisplay ||
+      !rateDisplay ||
+      !monthlyHoursOut ||
+      !monthlyLeakOut ||
+      !annualLeakOut ||
+      !paybackOut
+    ) {
+      return;
+    }
+
+    const weeklyHours = Number(hoursSlider.value);
+    const hourlyRate = Number(rateSlider.value);
+
+    const monthlyHours = weeklyHours * 4;
+    const workdays = monthlyHours / 8;
+    const monthlyLeak = monthlyHours * hourlyRate;
+    const annualLeak = monthlyLeak * 12;
+    const paybackMonths = IMPLEMENTATION_PRICE / monthlyLeak;
+
+    hoursDisplay.textContent = `${weeklyHours} h/sem`;
+    rateDisplay.textContent = formatCOP(hourlyRate);
+    monthlyHoursOut.textContent = `${monthlyHours} h`;
+    if (workdaysOut) {
+      const daysLabel = Number.isInteger(workdays) ? String(workdays) : workdays.toFixed(1);
+      workdaysOut.textContent =
+        workdays === 1 ? '1 jornada laboral completa' : `${daysLabel} jornadas laborales completas`;
+    }
+    monthlyLeakOut.textContent = formatCOP(monthlyLeak);
+    annualLeakOut.textContent = formatCOP(annualLeak);
+
+    if (paybackMonths < 1) {
+      const weeks = Math.max(1, Math.round(paybackMonths * 4));
+      paybackOut.textContent = `~${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
+    } else {
+      paybackOut.textContent = `~${paybackMonths.toFixed(1)} meses`;
+    }
+  }
+
+  if (hoursSlider && rateSlider) {
+    hoursSlider.addEventListener('input', updateROI);
+    rateSlider.addEventListener('input', updateROI);
+    updateROI();
+  }
+
+  // -------------------------------------------------------------------
+  // 2. ACCESSIBLE FAQ ACCORDION
+  // -------------------------------------------------------------------
+  const faqItems = document.querySelectorAll<HTMLElement>('.faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.getAttribute('data-open') === 'true';
+
+      faqItems.forEach((other) => {
+        other.setAttribute('data-open', 'false');
+        const otherBtn = other.querySelector<HTMLButtonElement>('.faq-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.setAttribute('data-open', 'true');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // -------------------------------------------------------------------
+  // 3. DIAGNOSTIC FORM & SUMMARY GENERATOR
+  // -------------------------------------------------------------------
+  const form = document.getElementById('diagnosticForm') as HTMLFormElement | null;
+  const formError = document.getElementById('formError');
+  const confirmationBox = document.getElementById('confirmationBox');
+  const summaryPreview = document.getElementById('summaryPreview');
+  const whatsappBtn = document.getElementById('whatsappBtn') as HTMLAnchorElement | null;
+  const emailBtn = document.getElementById('emailBtn') as HTMLAnchorElement | null;
+  const copyBtn = document.getElementById('copyBtn') as HTMLButtonElement | null;
+  const copyBtnText = document.getElementById('copyBtnText');
+  const editFormBtn = document.getElementById('editFormBtn') as HTMLButtonElement | null;
+
+  const whatsappNumber = form?.dataset.whatsapp || '';
+  let currentSummaryText = '';
+
+  if (form && formError && confirmationBox && summaryPreview && whatsappBtn && emailBtn) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('clientName') as HTMLInputElement | null;
+      const companyInput = document.getElementById('clientCompany') as HTMLInputElement | null;
+      const tasksInput = document.getElementById('clientTasks') as HTMLTextAreaElement | null;
+      const toolSelect = document.getElementById('clientTool') as HTMLSelectElement | null;
+      const modalityEl = form.querySelector<HTMLInputElement>('input[name="modality"]:checked');
+      const workshopCheckbox = document.getElementById('workshopCredit') as HTMLInputElement | null;
+
+      const name = nameInput?.value.trim() || '';
+      const company = companyInput?.value.trim() || '';
+      const tasks = tasksInput?.value.trim() || '';
+      const tool = toolSelect?.value || 'ChatGPT';
+      const modality = modalityEl ? modalityEl.value : 'Presencial en Arkhē, Cúcuta';
+      const hasWorkshopCredit = Boolean(workshopCheckbox?.checked);
+
+      if (!name || !company || !tasks) {
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      const isTeam = modality.includes('Equipo');
+      const priceNote = isTeam
+        ? '$4.800.000 COP (Modalidad equipo hasta 3 personas)'
+        : hasWorkshopCredit
+          ? '$2.650.000 COP (con abono de $250.000 por taller en Arkhē)'
+          : '$2.900.000 COP (pago único · 50/50)';
+
+      currentSummaryText = [
+        'Hola Omar, quiero agendar el diagnóstico de 15 min para la Implementación 1:1 de IA Agéntica.',
+        '',
+        `• Nombre: ${name}`,
+        `• Empresa / Actividad: ${company}`,
+        `• Tareas que más tiempo me quitan: ${tasks}`,
+        `• Herramienta actual: ${tool}`,
+        `• Modalidad preferida: ${modality}`,
+        `• Referencia de inversión: ${priceNote}`,
+      ].join('\n');
+
+      summaryPreview.textContent = currentSummaryText;
+
+      const encodedText = encodeURIComponent(currentSummaryText);
+      whatsappBtn.href = whatsappNumber
+        ? `https://wa.me/${whatsappNumber}?text=${encodedText}`
+        : `https://wa.me/?text=${encodedText}`;
+
+      const mailSubject = encodeURIComponent(`Diagnóstico 15 min — Implementación 1:1 IA (${name})`);
+      emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${encodedText}`;
+
+      form.classList.add('hidden');
+      confirmationBox.classList.remove('hidden');
+      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  if (editFormBtn && form && confirmationBox) {
+    editFormBtn.addEventListener('click', () => {
+      confirmationBox.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+
+  if (copyBtn && copyBtnText) {
+    copyBtn.addEventListener('click', async () => {
+      if (!currentSummaryText) return;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(currentSummaryText);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = currentSummaryText;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'absolute';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+
+        copyBtnText.textContent = '¡Resumen copiado!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copiar resumen';
+        }, 2200);
+      } catch {
+        const textarea = document.createElement('textarea');
+        textarea.value = currentSummaryText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'absolute';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        copyBtnText.textContent = '¡Resumen copiado!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copiar resumen';
+        }, 2200);
+      }
+    });
+  }
+</script>

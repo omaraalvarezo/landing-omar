@@ -136,6 +136,7 @@ ${trends.map((entry) => line(entry.data.title, trendPath(entry.id), entry.data.d
 ## Opcional
 
 - [RSS](${SITE}/herramientas-ia/rss.xml): novedades de las guías.
+- [Implementación 1:1 de IA Agéntica](${SITE}/implementacion): sprint privado de 3 semanas para dejar 3 flujos agénticos operando sobre archivos reales del negocio.
 - [Lista de espera](${SITE}/#contacto): instalaciones y sesiones no están abiertas hoy; anotarse no tiene costo ni compromiso.
 `;
 
