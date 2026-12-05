@@ -284,10 +284,19 @@ Invariantes del formulario `#solicitud-curso` → `POST /api/implementacion` →
    hora por IP (`rl:implementacion`), 503 sin `RESEND_API_KEY` y 502 si Resend falla, los dos con
    `fallbackEmail`. Remitente, destino y `reply_to` iguales a la lista de espera.
 3. El envío normal va por `fetch`: los navegadores internos de TikTok e Instagram no siempre abren
-   `mailto:`. El `mailto:` ya escrito solo aparece si el servidor no pudo enviar, y el formulario no
-   borra lo escrito.
+   `mailto:`. Si el servidor no pudo enviar (503, 502, red o 429), aparece el respaldo con el mensaje
+   ya escrito en un cuadro visible y dos botones, "Abrir mi correo" y "Copiar el mensaje". El
+   formulario no borra lo escrito. La llave de correo se revisa antes del rate limit: sin llave no
+   se gasta el cupo de la conexión.
 4. La oferta va en la primera pantalla del celular (promesa, precio y botón). No vuelven la historia
    con scroll, la calculadora, "cupos limitados" ni cifras sin fuente.
+5. El error de validación se muestra junto al campo que falla (en celular el botón queda lejos) y
+   los campos van a 16 px para que iOS no haga zoom al enfocar.
+
+**Pendiente de Omar (2026-12-04):** producción no tiene `RESEND_API_KEY` (`vercel env ls`). Mientras
+falte, este endpoint y `/api/contacto` responden 503 y todo visitante ve el respaldo. Al ponerla hay
+que redesplegar y hacer un envío real de prueba. También falta sumar este formulario a la tabla de
+`/privacidad` (texto legal: lo decide Omar).
 
 ---
 

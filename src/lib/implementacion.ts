@@ -116,18 +116,18 @@ export function implementacionPriceNote(
   return `${formatCop(IMPL_PRICE.individual)} COP (pago único, 50/50)`;
 }
 
-/** Filas de la solicitud: las usan el correo a Omar y el `mailto:` de respaldo. */
+/** Filas de la solicitud, con etiquetas neutras: sirven en el correo a Omar y en el mensaje que copia el visitante. */
 export function implementacionRows(value: ImplementacionInput): Array<[string, string]> {
   return [
     ['Nombre', value.name],
     ['Correo', value.email],
     ['WhatsApp', value.phone || '—'],
     ['Empresa o actividad', value.business],
-    ['Tareas que más tiempo le quitan', value.tasks],
-    ['Herramienta que usa hoy', IMPL_TOOL_LABELS[value.tool]],
+    ['Tareas que más tiempo quitan', value.tasks],
+    ['Herramienta de IA', IMPL_TOOL_LABELS[value.tool]],
     ['Modalidad', IMPL_MODALITY_LABELS[value.modality]],
-    ['Asistió al taller de Arkhē', value.workshop ? 'Sí' : 'No'],
-    ['Referencia de precio', implementacionPriceNote(value)],
+    ['Taller de IA en Arkhē', value.workshop ? 'Sí' : 'No'],
+    ['Precio que aplica', implementacionPriceNote(value)],
   ];
 }
 

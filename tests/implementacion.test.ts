@@ -8,8 +8,22 @@ import {
   validateImplementacion,
 } from '../src/lib/implementacion';
 
-const secrets: Record<string, string | undefined> = {};
+// Con Upstash "configurado" al importar el endpoint, el rate limit existe y se puede observar.
+const secrets: Record<string, string | undefined> = {
+  UPSTASH_REDIS_REST_URL: 'https://upstash.test',
+  UPSTASH_REDIS_REST_TOKEN: 'token-de-prueba',
+};
+const limitMock = vi.fn();
 vi.mock('astro:env/server', () => ({ getSecret: (key: string) => secrets[key] }));
+vi.mock('@upstash/redis', () => ({ Redis: class {} }));
+vi.mock('@upstash/ratelimit', () => ({
+  Ratelimit: class {
+    static fixedWindow() {
+      return {};
+    }
+    limit = (...args: unknown[]) => limitMock(...args);
+  },
+}));
 
 const { POST } = await import('../src/pages/api/implementacion');
 
@@ -108,11 +122,11 @@ describe('nota de precio, filas y asunto', () => {
       Correo: 'ana@example.com',
       WhatsApp: '3001234567',
       'Empresa o actividad': 'Constructora Pérez',
-      'Herramienta que usa hoy': 'Claude',
+      'Herramienta de IA': 'Claude',
       Modalidad: 'Virtual',
     });
-    expect(rows['Tareas que más tiempo le quitan']).toContain('cotizaciones');
-    expect(rows['Referencia de precio']).toContain('$2.900.000');
+    expect(rows['Tareas que más tiempo quitan']).toContain('cotizaciones');
+    expect(rows['Precio que aplica']).toContain('$2.900.000');
   });
 
   it('el mensaje de respaldo saluda y lleva todas las filas, listo para pegar en un correo', () => {
@@ -122,7 +136,7 @@ describe('nota de precio, filas y asunto', () => {
     expect(message.startsWith('Hola Omar, quiero pedir la llamada de 15 minutos del curso uno a uno.')).toBe(true);
     expect(message).toContain('Nombre: Ana Pérez');
     expect(message).toContain('Correo: ana@example.com');
-    expect(message).toContain('Tareas que más tiempo le quitan: Armar cotizaciones en Excel');
+    expect(message).toContain('Tareas que más tiempo quitan: Armar cotizaciones en Excel');
     expect(message).toContain('$2.650.000');
   });
 
@@ -151,6 +165,8 @@ describe('POST /api/implementacion', () => {
   beforeEach(() => {
     for (const key of Object.keys(secrets)) delete secrets[key];
     fetchMock.mockReset();
+    limitMock.mockReset();
+    limitMock.mockResolvedValue({ success: true });
     vi.stubGlobal('fetch', fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -159,6 +175,20 @@ describe('POST /api/implementacion', () => {
     const response = await call(valid);
     expect(response.status).toBe(503);
     expect(await response.json()).toMatchObject({ fallbackEmail: 'omaraalvarezo@gmail.com' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('sin la llave de correo no gasta el cupo de envíos de esa conexión', async () => {
+    await call(valid);
+    expect(limitMock).not.toHaveBeenCalled();
+  });
+
+  it('pasado el cupo de la hora responde 429 y no envía', async () => {
+    secrets.RESEND_API_KEY = 're_test';
+    limitMock.mockResolvedValue({ success: false });
+    const response = await call(valid);
+    expect(response.status).toBe(429);
+    expect(limitMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -201,7 +231,7 @@ describe('POST /api/implementacion', () => {
     expect(sent.reply_to).toBe('ana@example.com');
     expect(sent.subject).toBe('Curso uno a uno · Virtual · Constructora Pérez');
     expect(sent.text).toContain('Nueva solicitud del curso uno a uno');
-    expect(sent.text).toContain('Tareas que más tiempo le quitan: Cotizar en Excel & perseguir reportes cada semana.');
+    expect(sent.text).toContain('Tareas que más tiempo quitan: Cotizar en Excel & perseguir reportes cada semana.');
     expect(sent.text).toContain('WhatsApp: +57 300 123 4567');
     expect(sent.text).toContain('$2.650.000');
     expect(sent.html).toContain('Cotizar en Excel &amp; perseguir');

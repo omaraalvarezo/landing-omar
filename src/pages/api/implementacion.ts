@@ -105,6 +105,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!result.ok) return json(400, { error: result.error, field: result.field });
   const value = result.value;
 
+  // La llave se revisa antes de contar el envío: sin correo configurado no hay nada que proteger, y
+  // un reintento no debe gastar el cupo de una conexión compartida (los operadores móviles comparten IP).
+  const apiKey = getSecret('RESEND_API_KEY');
+  if (!apiKey) {
+    return json(503, { error: 'EMAIL_NOT_CONFIGURED', fallbackEmail: CONTACT_EMAIL });
+  }
+
   if (ratelimit) {
     try {
       const { success } = await ratelimit.limit(clientAddress || 'unknown');
@@ -114,11 +121,6 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     } catch {
       // Si Upstash falla no bloqueamos una solicitud legítima.
     }
-  }
-
-  const apiKey = getSecret('RESEND_API_KEY');
-  if (!apiKey) {
-    return json(503, { error: 'EMAIL_NOT_CONFIGURED', fallbackEmail: CONTACT_EMAIL });
   }
 
   const to = getSecret('CONTACT_TO_EMAIL') || CONTACT_EMAIL;

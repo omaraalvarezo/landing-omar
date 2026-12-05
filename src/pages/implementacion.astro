@@ -248,7 +248,7 @@ const jsonLd = {
         <ul class="hero__facts" aria-label="Lo básico del curso">
           <li>3 semanas</li>
           <li>3 sesiones de 2 h</li>
-          <li class="is-price">{price}</li>
+          <li class="is-price">{price} COP</li>
           <li>Llamada de 15 min sin costo</li>
         </ul>
         <div class="hero__actions">
@@ -429,7 +429,7 @@ const jsonLd = {
         </p>
       </div>
 
-      <div class="book__panel" data-reveal-card style="--delay: 80ms">
+      <div class="book__panel">
         <form id="solicitud-curso" class="diag-form" novalidate>
           <div class="diag-form__row">
             <label class="field">
@@ -465,6 +465,7 @@ const jsonLd = {
               maxlength={IMPL_TASKS_MAX}
               placeholder="Ej. Armar cotizaciones en Excel, consolidar el reporte semanal de ventas, responder los mismos correos…"
             ></textarea>
+            <small>Mínimo {IMPL_TASKS_MIN} caracteres.</small>
           </label>
 
           <label class="field">
@@ -494,7 +495,7 @@ const jsonLd = {
 
           <label class="check-box">
             <input name="workshop" type="checkbox" />
-            <span>Fui al taller de IA en Arkhē <strong>(aplica el abono de {workshopCredit})</strong></span>
+            <span>Fui al taller de IA en Arkhē <strong>(si reservas en los 7 días siguientes, te abono {workshopCredit})</strong></span>
           </label>
 
           <div class="diag-form__honeypot" aria-hidden="true">
@@ -518,6 +519,7 @@ const jsonLd = {
               <strong>No pude enviarlo desde aquí.</strong> Tu mensaje ya está escrito: mándamelo
               desde tu correo a <span>{CONTACT_EMAIL}</span>. Lo que pusiste sigue en el formulario.
             </p>
+            <textarea class="fallback__text" data-respaldo-texto readonly rows="6" aria-label="Tu mensaje, listo para copiar"></textarea>
             <div class="fallback__actions">
               <a class="act act--ink" data-respaldo-mailto href={`mailto:${CONTACT_EMAIL}`}>Abrir mi correo →</a>
               <button type="button" class="act act--ghost" data-respaldo-copiar>Copiar el mensaje</button>
@@ -1162,7 +1164,7 @@ const jsonLd = {
   .field { display: grid; gap: 6px; }
   .field > span, .field-group legend { font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
   .field em { font-style: normal; color: var(--coral); }
-  .field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 11px 14px; color: var(--ink); background: #ffffff; font: inherit; font-size: 15px; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; }
+  .field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 11px 14px; color: var(--ink); background: #ffffff; font: inherit; font-size: 16px; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; }
   .field textarea { min-height: 92px; resize: vertical; }
   .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
 
@@ -1205,6 +1207,8 @@ const jsonLd = {
   .fallback[hidden] { display: none; }
   .fallback:focus { outline: none; }
   .fallback p span { font-family: var(--data); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .fallback__text { width: 100%; min-height: 132px; padding: 10px 12px; color: var(--ink); background: var(--bone); font: inherit; font-size: 16px; line-height: 1.45; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; resize: vertical; }
+  .field small { font-size: 12px; color: rgba(19, 17, 24, 0.72); }
   .fallback__actions { display: grid; gap: 10px; }
   @media (min-width: 520px) { .fallback__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 14px; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
@@ -1237,7 +1241,15 @@ const jsonLd = {
   /* ===================================================================== */
   /* CELULAR: MÁS COMPACTO                                                 */
   /* ===================================================================== */
-  .step__body .step__when { display: none; }
+  .step__body .step__when {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   @media (max-width: 859px) {
     .step { grid-template-columns: 58px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; }
     .step__index { align-self: start; justify-content: center; padding: 12px 6px; }
@@ -1245,7 +1257,13 @@ const jsonLd = {
     .step__index small { display: none; }
     .step__body { padding: 0; gap: 8px; }
     .step__body .step__when {
-      display: block;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
       color: rgba(255, 248, 234, 0.72);
       font-family: var(--data);
       font-size: 10px;
@@ -1345,6 +1363,10 @@ const jsonLd = {
   const fallbackNode = document.querySelector<HTMLElement>('[data-solicitud-respaldo]');
   const fallbackMailto = fallbackNode?.querySelector<HTMLAnchorElement>('[data-respaldo-mailto]');
   const fallbackCopy = fallbackNode?.querySelector<HTMLButtonElement>('[data-respaldo-copiar]');
+  const fallbackArea = fallbackNode?.querySelector<HTMLTextAreaElement>('[data-respaldo-texto]');
+  // Marca el sitio del mensaje de error: al mostrarlo se mueve junto al campo y luego vuelve aquí.
+  const errorHome = document.createComment('solicitud-error');
+  errorNode?.before(errorHome);
   const COPY_LABEL = 'Copiar el mensaje';
   let fallbackText = '';
   const submitButton = form?.querySelector<HTMLButtonElement>('.diag-submit');
@@ -1380,6 +1402,7 @@ const jsonLd = {
     if (!form || !errorNode) return;
     errorNode.hidden = true;
     errorNode.textContent = '';
+    errorHome.after(errorNode);
     if (fallbackNode) fallbackNode.hidden = true;
     form.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((node) => {
       node.removeAttribute('aria-invalid');
@@ -1392,6 +1415,12 @@ const jsonLd = {
     errorNode.textContent = message;
     errorNode.hidden = false;
     const control = field ? form.querySelector<Control>(`[name="${field}"]`) : null;
+    // En celular el botón queda lejos del campo: el mensaje se pone justo debajo de lo que falla.
+    const host = control
+      ? (control.closest('.diag-form__row') ?? control.closest('.field, .field-group, .check-box'))
+      : null;
+    if (host) host.after(errorNode);
+    else errorHome.after(errorNode);
     if (control) {
       control.setAttribute('aria-invalid', 'true');
       control.setAttribute('aria-describedby', ERROR_ID);
@@ -1418,6 +1447,7 @@ const jsonLd = {
     if (!fallbackNode) return;
     fallbackText = `Para: ${CONTACT_EMAIL}\nAsunto: ${implementacionSubject(value)}\n\n${implementacionMessage(value)}`;
     if (fallbackMailto) fallbackMailto.href = mailtoFor(value);
+    if (fallbackArea) fallbackArea.value = fallbackText;
     if (fallbackCopy) fallbackCopy.textContent = COPY_LABEL;
     fallbackNode.hidden = false;
     fallbackNode.focus();
@@ -1430,29 +1460,23 @@ const jsonLd = {
         return true;
       }
     } catch {
-      // Sin permiso de portapapeles: se intenta el método antiguo.
+      // Sin permiso de portapapeles: se copia desde el cuadro visible.
     }
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    let copied = false;
+    if (!fallbackArea) return false;
+    // setSelectionRange sí selecciona en iOS; si aun así no copia, el texto queda marcado para copiarlo a mano.
+    fallbackArea.focus();
+    fallbackArea.setSelectionRange(0, fallbackArea.value.length);
     try {
-      copied = document.execCommand('copy');
+      return document.execCommand('copy');
     } catch {
-      copied = false;
+      return false;
     }
-    area.remove();
-    return copied;
   }
 
   fallbackCopy?.addEventListener('click', async () => {
     if (!fallbackText) return;
     const copied = await copyText(fallbackText);
-    fallbackCopy.textContent = copied ? 'Copiado: pégalo en tu correo' : 'No se pudo copiar';
+    fallbackCopy.textContent = copied ? 'Copiado: pégalo en tu correo' : 'Quedó marcado: cópialo a mano';
     window.setTimeout(() => {
       fallbackCopy.textContent = COPY_LABEL;
     }, 2600);
@@ -1492,12 +1516,13 @@ const jsonLd = {
         signal: controller.signal,
       });
       const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
         error?: string;
         field?: FieldName;
         fallbackEmail?: string;
       };
 
-      if (response.ok) {
+      if (response.ok && data.ok === true) {
         form.hidden = true;
         if (successNode) {
           successNode.hidden = false;
@@ -1507,7 +1532,9 @@ const jsonLd = {
       } else if (response.status === 400 && data.field && data.error) {
         showError(data.error, data.field);
       } else if (response.status === 429 && data.error) {
+        // Demasiados envíos desde esa conexión: se explica y se deja la salida por correo.
         showError(data.error);
+        showFallback(result.value);
       } else {
         showFallback(result.value);
       }
