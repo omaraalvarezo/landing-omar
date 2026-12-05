@@ -5,75 +5,52 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 
 import Layout from '../layouts/Layout.astro';
+import { CONTACT_EMAIL, CONTACT_LIMITS } from '../lib/consulting';
+import {
+  IMPL_MODALITIES,
+  IMPL_PRICE,
+  IMPL_TASKS_MAX,
+  IMPL_TASKS_MIN,
+  IMPL_TOOLS,
+  IMPL_TOOL_LABELS,
+} from '../lib/implementacion';
+import { formatCop } from '../lib/money';
+import { publicRecibo } from '../lib/recibos';
 import { breadcrumbList, personRef, SITE, WEBSITE_ID } from '../lib/schema';
 
+// Curso uno a uno (`/implementacion`). La oferta vive en CLAUDE.md → «/implementacion»; los montos
+// salen de IMPL_PRICE y las cifras de recibos.json. Nada de WhatsApp como canal: el formulario
+// llega al correo de Omar por POST /api/implementacion.
 const year = new Date().getFullYear();
 const pageUrl = `${SITE}/implementacion`;
-const title = 'Implementación 1:1 de IA Agéntica — Omar Álvarez';
+const title = 'Curso uno a uno de IA para tu negocio — Omar Álvarez';
 const description =
-  'Deja 3 flujos agénticos de IA instalados y operando sobre archivos reales de tu negocio en 3 semanas. Implementación 1:1 con Omar Álvarez en Cúcuta (Arkhē) o virtual.';
+  'En 3 semanas dejas la IA haciendo 3 tareas de tu negocio, sobre tus archivos reales. Curso uno a uno con Omar Álvarez, presencial en Cúcuta (Arkhē) o virtual.';
 
-// Configuración opcional vía variable de entorno (ej. PUBLIC_WHATSAPP_NUMBER=573001234567).
-// Si queda vacío, abre WhatsApp Web / App con el mensaje listo para elegir el contacto.
-const whatsappNumber = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER || '').replace(/\D+/g, '');
+const price = formatCop(IMPL_PRICE.individual);
+const half = formatCop(IMPL_PRICE.individual / 2);
+const teamPrice = formatCop(IMPL_PRICE.equipo);
+const workshopCredit = formatCop(IMPL_PRICE.abonoTaller);
+const priceWithCredit = formatCop(IMPL_PRICE.individual - IMPL_PRICE.abonoTaller);
 
-const DELEGATION_EXAMPLES = [
+const EXAMPLES = [
   {
     tag: 'COMERCIAL',
-    before: '20 min armando cada cotización en Excel y ajustando textos a mano',
-    after: 'Le pasas los datos → el agente arma la propuesta con tu formato y tarifas reales',
+    before: 'Armar cada cotización en Excel y ajustar el texto a mano',
+    after: 'Le pasas los datos y la IA arma la propuesta con tu formato y tus tarifas.',
     color: 'var(--coral)',
   },
   {
     tag: 'OPERACIÓN',
-    before: 'Horas cada semana cruzando tablas, cierres y reportes de varios archivos',
-    after: 'Subes tus exportaciones → el agente cruza cifras y entrega alertas claras en minutos',
+    before: 'Cruzar tablas, cierres y reportes de varios archivos cada semana',
+    after: 'Subes tus exportaciones y la IA cruza las cifras y te marca lo raro.',
     color: 'var(--purple)',
   },
   {
     tag: 'SEGUIMIENTO',
-    before: 'Correos repetitivos, minutas y pendientes que se quedan en tu cabeza',
-    after: 'Contexto cargado una vez → borradores, resúmenes y próximos pasos listos para aprobar',
+    before: 'Correos repetidos, minutas y pendientes que se quedan en tu cabeza',
+    after: 'Cargas el contexto una vez y te deja borradores y próximos pasos listos para aprobar.',
     color: 'var(--lime)',
-  },
-] as const;
-
-const RECEIPTS = [
-  {
-    eyebrow: 'COTIZACIÓN / ENZO MOTORSPORT',
-    value: '20 → 2',
-    unit: 'minutos',
-    body: 'Caja, taller, cotización, garantías y reportes operativos corriendo sin reconstruir desde Excel.',
-    color: 'var(--lime)',
-    light: false,
-    tilt: '-1.4deg',
-  },
-  {
-    eyebrow: 'P&L / ARKHĒ COWORKING CAFÉ',
-    value: '1.5 h → 10m',
-    unit: 'para ver el negocio',
-    body: 'Checkout, reservas, validación de pagos y uso del espacio listos sin reconstrucciones manuales.',
-    color: 'var(--coral)',
-    light: false,
-    tilt: '1.2deg',
-  },
-  {
-    eyebrow: 'REPORTE / GRUPO ENZO',
-    value: '-10 h',
-    unit: 'cada semana',
-    body: 'Indicadores, alertas y reportes separados por negocio sin comerse una jornada laboral.',
-    color: 'var(--purple)',
-    light: false,
-    tilt: '-1.1deg',
-  },
-  {
-    eyebrow: 'SOFTWARE PROPIO / ADJUDIKA',
-    value: 'SECOP II',
-    unit: 'sistema en producción',
-    body: 'Lectura y análisis de contratación pública sin perder criterio humano en cada decisión.',
-    color: 'var(--cobalt)',
-    light: true,
-    tilt: '1.3deg',
   },
 ] as const;
 
@@ -82,17 +59,17 @@ const STEPS = [
     index: '00',
     when: 'Antes de empezar',
     badge: '15 min · sin costo',
-    title: 'Diagnóstico previo',
-    body: 'Respondes 4 preguntas breves antes de vernos y revisamos tu operación en una llamada corta para definir los 3 cuellos de botella y confirmar que puedo ayudarte antes de que pagues un peso.',
+    title: 'Llamada previa',
+    body: 'Me cuentas cómo operas y escogemos las 3 tareas. Si no te puedo ayudar, te lo digo antes de que pagues un peso.',
     color: 'var(--coral)',
     ink: 'var(--ink)',
   },
   {
     index: '01',
     when: 'Semana 1 · 2 h',
-    badge: 'Primer flujo vivo',
-    title: 'Entorno y victoria rápida',
-    body: 'Llego con la arquitectura previa lista en ChatGPT, Claude o Gemini. Configuramos proyectos, memoria e instrucciones base y dejamos operando tu primer flujo real ese mismo día.',
+    badge: 'Primera tarea andando',
+    title: 'Tu espacio y la primera tarea',
+    body: 'Llego con tu espacio armado en ChatGPT, Claude o Gemini: contexto, memoria e instrucciones. Ese mismo día queda funcionando la primera tarea.',
     color: 'var(--purple)',
     ink: 'var(--ink)',
   },
@@ -100,38 +77,43 @@ const STEPS = [
     index: '02',
     when: 'Semana 2 · 2 h',
     badge: 'Archivos reales',
-    title: 'Tu cuello de botella principal',
-    body: 'Montaje en vivo del flujo más pesado de tu semana trabajando directamente sobre archivos reales de tu negocio (reportes, propuestas, seguimiento o análisis).',
+    title: 'La que más tiempo te quita',
+    body: 'Montamos en vivo la tarea más pesada de tu semana, directo sobre los archivos de tu negocio.',
     color: 'var(--cobalt)',
     ink: 'var(--bone)',
   },
   {
     index: '03',
     when: 'Semana 3 · 2 h',
-    badge: 'Autonomía total',
-    title: 'Tercer flujo, auditoría y manual',
-    body: 'Revisamos dónde se trabó al usarlo solo durante la semana, afinamos instrucciones, montamos el tercer flujo y recibes tu guía operativa personal para operar con autonomía total.',
+    badge: 'Sigues sin mí',
+    title: 'La tercera y tu guía',
+    body: 'Revisamos dónde te trabaste usándolo por tu cuenta, ajustamos, montamos la tercera tarea y te llevas tu guía para seguir sin mí.',
     color: 'var(--lime)',
     ink: 'var(--ink)',
   },
   {
     index: '04',
-    when: 'Post-montaje · 30 días',
+    when: 'Después · 30 días',
     badge: 'L–V · horario laboral',
-    title: 'Respaldo directo por WhatsApp',
-    body: 'Soporte acotado por WhatsApp durante un mes completo para destrabar ajustes mientras los agentes se integran a tu rutina.',
+    title: 'Soporte por WhatsApp',
+    body: 'Un mes de soporte para destrabar ajustes mientras la IA entra en tu rutina.',
     color: 'var(--bone)',
     ink: 'var(--ink)',
   },
 ] as const;
 
+// Solo cifras con fuente registrada (recibos.json), con su línea de origen.
+const RECEIPTS = [
+  { eyebrow: 'Enzo Motorsport · cotización', ...publicRecibo('cotizacion-minutos'), color: 'var(--lime)', tilt: '-1.2deg' },
+  { eyebrow: 'Arkhē · estado de resultados', ...publicRecibo('pl-arkhe'), color: 'var(--coral)', tilt: '1.1deg' },
+] as const;
+
 const INCLUDES = [
-  'Diagnóstico previo de 15 minutos sin costo',
-  'Arquitectura previa del entorno diseñada para tu caso',
-  '3 sesiones privadas de montaje en vivo (2 h c/u, presencial en Arkhē o virtual)',
-  '3 flujos agénticos operando con archivos reales tuyos',
-  'Guía operativa personal (prompts, estructura e instrucciones)',
-  '30 días de soporte directo por WhatsApp (L–V, horario laboral)',
+  '3 sesiones privadas de 2 horas, presenciales en Arkhē o virtuales',
+  '3 tareas tuyas funcionando con IA sobre tus archivos reales',
+  'Tu espacio armado antes de la primera sesión',
+  'Tu guía personal: prompts, estructura e instrucciones',
+  '30 días de soporte por WhatsApp (L–V, horario laboral)',
 ] as const;
 
 const FAQS = [
@@ -139,37 +121,40 @@ const FAQS = [
     id: 'faq-programar',
     question: '¿Necesito saber programar?',
     answer:
-      'No. Trabajamos sobre los entornos agénticos de ChatGPT, Claude o Gemini con lenguaje natural y flujos prácticos que puedas mantener tú mismo sin escribir código.',
+      'No. Todo se hace en ChatGPT, Claude o Gemini, escribiéndole en español. Lo que montamos lo puedes mantener tú sin escribir código.',
   },
   {
     id: 'faq-herramienta',
     question: '¿Qué herramienta vamos a usar?',
     answer:
-      'La que mejor encaje con tus archivos y rutina diaria entre ChatGPT, Claude y Gemini. Lo definimos juntos en la llamada de diagnóstico de 15 minutos antes de iniciar.',
+      'La que mejor encaje con tus archivos y tu rutina: ChatGPT, Claude o Gemini. La escogemos en la llamada de 15 minutos.',
   },
   {
     id: 'faq-confidencialidad',
-    question: '¿Qué pasa con la confidencialidad de los datos de mi negocio?',
+    question: '¿Qué pasa con los datos de mi negocio?',
     answer:
-      'Todo queda montado dentro de tu propia cuenta paga y en tu computador. Yo no me quedo con tus bases de datos ni con tus accesos.',
+      'Todo queda en tu propia cuenta y en tu computador. Yo no me quedo con tus archivos ni con tus accesos.',
   },
   {
     id: 'faq-modalidad',
-    question: '¿Las sesiones son presenciales o virtuales?',
+    question: '¿Es presencial o virtual?',
     answer:
-      'Ambas opciones están disponibles: presencial en Arkhē Coworking Café en Cúcuta (con café incluido) o virtual por videollamada desde cualquier ciudad.',
+      'Como prefieras: presencial en Arkhē Coworking Café, en Cúcuta (con café incluido), o por videollamada desde cualquier ciudad.',
   },
   {
-    id: 'faq-diferencia-taller',
-    question: '¿Cuál es la diferencia frente al taller presencial de Arkhē?',
-    answer:
-      'El taller de 2 horas es una entrada práctica en grupo para entender el uso agéntico. El Sprint 1:1 es implementación privada durante 3 semanas sobre tus procesos y archivos reales.',
+    id: 'faq-equipo',
+    question: '¿Y si somos un equipo?',
+    answer: `Para un equipo de hasta 3 personas de la misma empresa vale ${teamPrice} COP.`,
+  },
+  {
+    id: 'faq-taller',
+    question: '¿En qué se diferencia del taller de Arkhē?',
+    answer: `El taller es una entrada de 2 horas, en grupo. Este curso es privado y dura 3 semanas sobre tus procesos y archivos. Si fuiste al taller y reservas dentro de los 7 días siguientes, tus ${workshopCredit} quedan abonados: pagas ${priceWithCredit}.`,
   },
   {
     id: 'faq-facturacion',
-    question: '¿Quién factura el servicio?',
-    answer:
-      'Se factura directamente a través de Omar Álvarez como consultoría de implementación personalizada.',
+    question: '¿Quién factura?',
+    answer: 'Factura Omar Álvarez, como consultoría de implementación personalizada.',
   },
 ] as const;
 
@@ -189,14 +174,14 @@ const jsonLd = {
     {
       '@type': 'Service',
       '@id': `${pageUrl}#service`,
-      name: 'Sprint de Implementación 1:1 de IA Agéntica',
+      name: 'Curso uno a uno de implementación de IA',
       description,
       url: pageUrl,
       provider: personRef(),
       areaServed: ['CO', 'LATAM'],
       offers: {
         '@type': 'Offer',
-        price: '2900000',
+        price: String(IMPL_PRICE.individual),
         priceCurrency: 'COP',
         availability: 'https://schema.org/InStock',
         url: `${pageUrl}#inversion`,
@@ -207,15 +192,12 @@ const jsonLd = {
       mainEntity: FAQS.map((item) => ({
         '@type': 'Question',
         name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
       })),
     },
     breadcrumbList([
       { name: 'Inicio', url: `${SITE}/` },
-      { name: 'Implementación 1:1', url: pageUrl },
+      { name: 'Curso uno a uno', url: pageUrl },
     ]),
   ],
 };
@@ -230,470 +212,79 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="impl">
-    <!-- ===================================================================== -->
-    <!-- 1. FLOATING PILL NAVIGATION (IDENTICAL TO HOME SISTEMA VIVO)          -->
-    <!-- ===================================================================== -->
+    <!-- Navegación flotante (igual a la del home) -->
     <header class="nav-shell" data-site-header aria-label="Navegación principal">
       <div class="nav-shell__brand">
         <a class="wordmark" href="/" aria-label="Omar Álvarez, inicio">
           <strong>omar</strong><i aria-hidden="true"></i><span>álvarez</span>
         </a>
         <span class="nav-shell__crumb" aria-hidden="true">/</span>
-        <span class="nav-shell__section">implementación 1:1</span>
+        <span class="nav-shell__section">curso uno a uno</span>
       </div>
 
-      <nav aria-label="Secciones de implementación">
-        <a href="#enfoque">el cambio</a>
-        <a href="#retorno">calculadora</a>
+      <nav aria-label="Secciones del curso">
+        <a href="#ejemplos">qué queda andando</a>
         <a href="#proceso">3 semanas</a>
-        <a href="#inversion">inversión</a>
+        <a href="#inversion">precio</a>
         <a class="nav-shell__action" href="#agendar">
-          <span class="nav-shell__action-full">diagnóstico 15 min</span>
-          <span class="nav-shell__action-short">agendar</span>
+          <span class="nav-shell__action-full">llamada de 15 min</span>
+          <span class="nav-shell__action-short">pedir llamada</span>
           <span aria-hidden="true">↘</span>
         </a>
       </nav>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- 2. ANIMATED SCROLL STORY HERO (PAS: PROBLEMA → AGITACIÓN → SOLUCIÓN)  -->
-    <!-- ===================================================================== -->
-    <section
-      class="hero"
-      id="inicio"
-      data-hero-scroll
-      data-phase="0"
-      aria-label="De chat en blanco a agentes trabajando en tu operación"
-    >
-      <div class="hero__sticky">
-        <div class="hero__noise" aria-hidden="true"></div>
-
-        <div class="hero__meta">
-          <span>IMPLEMENTACIÓN 1:1 · IA AGÉNTICA</span>
-          <span>PRESENCIAL EN ARKHĒ (CÚCUTA) O VIRTUAL</span>
-          <span>CUPOS LIMITADOS</span>
-        </div>
-
-        <div class="hero__copy">
-          <!-- PHASE 0: THE MIRROR / HOOK -->
-          <div class="hero__moment" data-moment="0">
-            <p class="hero__cue">01 / LUNES · 8:14 A.M.</p>
-            <p class="hero__display">
-              Pagas la IA.<br />Pero sigues<br /><span>haciendo todo tú.</span>
-            </p>
-            <p class="hero__aside">
-              Cotizaciones en Excel, reportes a mano, correos repetidos y chats en blanco que nunca
-              recuerdan cómo opera tu negocio.
-            </p>
-          </div>
-
-          <!-- PHASE 1: AGITATION / COST OF INACTION -->
-          <div class="hero__moment" data-moment="1">
-            <p class="hero__cue hero__cue--coral">02 / LA TRAMPA DEL CHAT</p>
-            <p class="hero__display hero__display--medium">
-              Cada semana<br />explicas todo<br /><span class="is-coral">desde cero.</span>
-            </p>
-            <p class="hero__aside">
-              Copias contexto, corriges respuestas genéricas y al final quemas de 6 a 12 horas cada
-              semana en trabajo operativo que ya se puede delegar.
-            </p>
-          </div>
-
-          <!-- PHASE 2: EPIPHANY / MECHANISM -->
-          <div class="hero__moment" data-moment="2">
-            <p class="hero__cue hero__cue--purple">03 / EL CAMBIO REAL</p>
-            <p class="hero__display hero__display--medium">
-              No necesitas<br />más prompts.<br /><span class="is-purple">Necesitas agentes.</span>
-            </p>
-            <p class="hero__aside">
-              Un entorno configurado con tu contexto, instrucciones y archivos reales: le das una
-              tarea → el agente ejecuta → tú revisas el resultado.
-            </p>
-          </div>
-
-          <!-- PHASE 3: PROMISE / VALUE PROP + CTA -->
-          <div class="hero__moment hero__moment--final" data-moment="3">
-            <div class="status-pill">
-              <span class="status-pill__dot" aria-hidden="true"></span>
-              <span>3 semanas · 3 flujos reales · garantía de implementación</span>
-            </div>
-            <h1>
-              Deja la IA agéntica trabajando en tu operación <span>en 3 semanas.</span>
-            </h1>
-            <p class="hero__lead">
-              No son clases teóricas. Configuramos tu entorno y montamos en vivo
-              <strong>3 flujos reales sobre archivos de tu negocio</strong> para devolverte horas
-              todas las semanas.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--lime" href="#agendar">
-                <span>Agendar diagnóstico de 15 min (sin costo)</span>
-                <span aria-hidden="true">↘</span>
-              </a>
-              <a class="link-line" href="#inversion">Ver inversión ($2.9M) ↓</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- CODE-NATIVE INTERACTIVE AGENT MACHINE (REACTS TO PHASES 0..3) -->
-        <div class="hero__machine">
-          <div class="agent-machine" data-agent-machine data-phase="0" aria-hidden="true">
-            <svg class="am__map" viewBox="0 0 800 800" role="presentation">
-              <defs>
-                <filter id="am-glow-coral" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="12" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <filter id="am-glow-lime" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="11" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <pattern id="am-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-                  <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,248,234,.055)" stroke-width="1" />
-                </pattern>
-              </defs>
-
-              <rect width="800" height="800" fill="url(#am-grid)" />
-              <circle class="am__orbit am__orbit--outer" cx="400" cy="400" r="292" />
-              <circle class="am__orbit am__orbit--inner" cx="400" cy="400" r="176" />
-              <circle class="am__scanner" cx="400" cy="400" r="234" pathLength="1" />
-
-              <!-- Chaotic loose tasks visible in phases 0 & 1 -->
-              <g class="am__chaos">
-                <circle cx="195" cy="275" r="5" fill="#ff6b45" />
-                <circle cx="620" cy="245" r="4" fill="#ff6b45" />
-                <circle cx="240" cy="590" r="5" fill="#ff6b45" />
-                <circle cx="610" cy="560" r="4" fill="#c79aff" />
-                <path class="am__leak" d="M400 400 L195 275 M400 400 L620 245 M400 400 L240 590 M400 400 L610 560" />
-              </g>
-
-              <!-- Structured agentic traces (draw in phases 2 & 3) -->
-              <g class="am__traces">
-                <path class="am__trace am__trace--one" pathLength="1" d="M400 400 C310 322 250 262 185 215" />
-                <path class="am__trace am__trace--two" pathLength="1" d="M400 400 C490 322 550 262 615 215" />
-                <path class="am__trace am__trace--three" pathLength="1" d="M400 400 C400 480 400 530 400 590" />
-                <path class="am__loop" pathLength="1" d="M185 215 C308 112 492 112 615 215 C730 315 705 505 400 590 C95 505 70 315 185 215" />
-              </g>
-
-              <!-- 3 Agent Flow Nodes -->
-              <g class="am__node am__node--one" transform="translate(185 215)">
-                <circle class="am__pulse" r="40" />
-                <circle class="am__disc" r="24" />
-                <text text-anchor="middle" dominant-baseline="central">F1</text>
-              </g>
-              <g class="am__node am__node--two" transform="translate(615 215)">
-                <circle class="am__pulse" r="40" />
-                <circle class="am__disc" r="24" />
-                <text text-anchor="middle" dominant-baseline="central">F2</text>
-              </g>
-              <g class="am__node am__node--three" transform="translate(400 590)">
-                <circle class="am__pulse" r="40" />
-                <circle class="am__disc" r="24" />
-                <text text-anchor="middle" dominant-baseline="central">F3</text>
-              </g>
-            </svg>
-
-            <div class="am__core">
-              <span data-am-eyebrow>TU OPERACIÓN</span>
-              <strong data-am-status>chat en blanco</strong>
-            </div>
-
-            <p class="am__label am__label--one"><span></span>Flujo 01 · Sem 1</p>
-            <p class="am__label am__label--two"><span></span>Flujo 02 · Sem 2</p>
-            <p class="am__label am__label--three"><span></span>Flujo 03 · Sem 3</p>
-
-            <div class="am__telemetry">
-              <span data-am-input>ENTRA / EXCEL · CORREOS · REPORTES</span>
-              <span data-am-metric>FUGA / 6–12 H POR SEMANA</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Compact live phase badge for mobile & tablet -->
-        <div class="hero__mobile-telemetry" aria-hidden="true">
-          <span class="hero__mobile-dot"></span>
-          <strong data-mobile-status>chat en blanco</strong>
-          <span class="hero__mobile-sep">·</span>
-          <span data-mobile-metric>FUGA / 6–12 H POR SEMANA</span>
-        </div>
-
-        <!-- Interactive story stepper + progress + skip -->
-        <div class="hero__controls">
-          <div class="hero__steps" role="tablist" aria-label="Capítulos de la historia">
-            <button type="button" data-jump-phase="0" class="is-active">01 Problema</button>
-            <button type="button" data-jump-phase="1">02 La fuga</button>
-            <button type="button" data-jump-phase="2">03 Agentes</button>
-            <button type="button" data-jump-phase="3">04 Solución</button>
-          </div>
-          <div class="hero__progress" aria-hidden="true">
-            <span>SCROLL</span>
-            <i><b></b></i>
-            <span data-phase-label>01 / CHAT EN BLANCO</span>
-          </div>
-          <a class="hero__skip" href="#resumen">saltar historia ↓</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 2B. TELEMETRY SUMMARY STRIP (IMMEDIATELY AFTER HERO)                  -->
-    <!-- ===================================================================== -->
-    <section class="summary-strip" id="resumen" aria-label="Resumen del sprint de implementación">
-      <dl class="telemetry">
-        <div>
-          <dt>Duración</dt>
-          <dd><strong>3 semanas</strong><span>3 bloques de montaje en vivo</span></dd>
-        </div>
-        <div>
-          <dt>Entregable</dt>
-          <dd><strong>3 flujos reales</strong><span>Corriendo con tus archivos</span></dd>
-        </div>
-        <div>
-          <dt>Inversión</dt>
-          <dd><strong>$2.900.000 COP</strong><span>Pago único · 50 / 50</span></dd>
-        </div>
-        <div>
-          <dt>Modalidad</dt>
-          <dd><strong>Presencial en Arkhē</strong><span>Cúcuta o virtual</span></dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. 01 · EL ENFOQUE (BONE CHAPTER — CONTRASTE + 3 CASOS CONCRETOS)     -->
-    <!-- ===================================================================== -->
-    <section class="approach" id="enfoque" aria-labelledby="enfoque-titulo">
-      <div class="section-head" data-reveal-card>
-        <p class="overline overline--coral">01 · El enfoque</p>
-        <h2 id="enfoque-titulo">
-          De <s>preguntar en un chat</s> a delegar trabajo real.
-        </h2>
-        <p class="section-lead">
-          La diferencia no está en pagar la suscripción, sino en cómo estructures el entorno donde
-          trabaja la IA. Cuando el agente tiene tu contexto y tus archivos, deja de opinar y empieza
-          a producir.
+    <!-- 1. Hero: qué es, cuánto dura, cuánto vale y qué hacer -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__inner">
+        <p class="hero__tag"><span class="hero__dot" aria-hidden="true"></span>Curso uno a uno · Cúcuta o virtual</p>
+        <h1 id="hero-titulo">
+          En 3 semanas dejas la IA haciendo <span>3 tareas de tu negocio.</span>
+        </h1>
+        <p class="hero__lead">
+          Uno a uno conmigo. No es teoría: las montamos en vivo, sobre tus archivos reales, y te
+          quedan funcionando.
         </p>
-      </div>
-
-      <div class="approach__split">
-        <article class="approach__card approach__card--old" data-reveal-card>
-          <p class="card-tag">Modo habitual · Chat</p>
-          <h3>Cómo usa IA la mayoría</h3>
-          <p>
-            Abres un chat en blanco cada vez, explicas el contexto desde cero, copias y pegas
-            respuestas genéricas, y al final sigues haciendo el trabajo manual.
-          </p>
-          <p class="approach__verdict">
-            <span>Resultado</span>
-            Respuestas rápidas, pero la carga operativa sigue siendo tuya.
-          </p>
-        </article>
-
-        <article class="approach__card approach__card--new" data-reveal-card style="--delay: 90ms">
-          <p class="card-tag card-tag--lime">Implementación 1:1 · Agentes</p>
-          <h3>Cómo la dejamos instalada</h3>
-          <p>
-            Entorno configurado con tu contexto, instrucciones y estructura. Le das una tarea, el
-            agente ejecuta sobre tus archivos y tú revisas el resultado final.
-          </p>
-          <div class="flow-strip" aria-label="Flujo de trabajo con agente">
-            <span>Tarea</span>
-            <i aria-hidden="true">→</i>
-            <span>Agente sobre tus archivos</span>
-            <i aria-hidden="true">→</i>
-            <span>Tú revisas</span>
-          </div>
-          <p class="approach__verdict approach__verdict--lime">
-            <span>Resultado</span>
-            Sistema repetible que te devuelve horas todas las semanas.
-          </p>
-        </article>
-      </div>
-
-      <!-- Concrete before/after examples (Copyhackers specificity) -->
-      <div class="examples" aria-label="Ejemplos concretos de flujos delegables">
-        <p class="overline overline--ink">Qué tipo de trabajo dejamos corriendo</p>
-        <div class="examples__grid">
-          {DELEGATION_EXAMPLES.map((ex, i) => (
-            <article class="example-card" data-reveal-card style={`--accent:${ex.color}; --delay:${i * 75}ms`}>
-              <span class="example-card__tag">{ex.tag}</span>
-              <p class="example-card__before"><s>{ex.before}</s></p>
-              <p class="example-card__after">{ex.after}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div class="approach__tape" aria-hidden="true">
-        <span>EL PROBLEMA PRIMERO · TUS ARCHIVOS EN LA MESA · 3 FLUJOS OPERANDO EN 3 SEMANAS ·</span>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. 02 · RETORNO REAL (SKY CHAPTER + HARD-SHADOW LEDGER CALCULATOR)    -->
-    <!-- ===================================================================== -->
-    <section class="roi" id="retorno" aria-labelledby="retorno-titulo">
-      <div class="section-head" data-reveal-card>
-        <p class="overline">02 · Retorno real · Costo de no delegar</p>
-        <h2 id="retorno-titulo">¿Cuánto te cuesta seguir haciéndolo a mano?</h2>
-        <p class="section-lead">
-          Mueve las barras según tu semana real. Antes de hablar de precio, mide cuánta plata y tiempo
-          se te está yendo hoy en tareas operativas repetitivas.
-        </p>
-      </div>
-
-      <div class="roi__sheet" data-reveal-card>
-        <div class="roi__grid">
-          <!-- Controls -->
-          <div class="roi__controls">
-            <div class="slider-block">
-              <div class="slider-block__top">
-                <label for="hoursSlider">Horas a la semana en tareas repetitivas</label>
-                <output id="hoursDisplay" for="hoursSlider">6 h/sem</output>
-              </div>
-              <p class="slider-block__hint">
-                Cotizaciones, reportes, correos, cruces de datos, seguimiento operativo.
-              </p>
-              <input
-                id="hoursSlider"
-                type="range"
-                min="2"
-                max="25"
-                step="1"
-                value="6"
-                class="brutal-slider"
-                aria-label="Horas a la semana en tareas repetitivas"
-              />
-              <div class="slider-block__scale" aria-hidden="true">
-                <span>2 h</span>
-                <span>12 h</span>
-                <span>25 h</span>
-              </div>
-            </div>
-
-            <div class="slider-block">
-              <div class="slider-block__top">
-                <label for="rateSlider">Valor estimado de tu hora (COP)</label>
-                <output id="rateDisplay" for="rateSlider">$100.000</output>
-              </div>
-              <p class="slider-block__hint">
-                Lo que vale tu tiempo dirigiendo, vendiendo o tomando decisiones.
-              </p>
-              <input
-                id="rateSlider"
-                type="range"
-                min="50000"
-                max="350000"
-                step="10000"
-                value="100000"
-                class="brutal-slider"
-                aria-label="Valor estimado de tu hora en pesos colombianos"
-              />
-              <div class="slider-block__scale" aria-hidden="true">
-                <span>$50.000</span>
-                <span>$200.000</span>
-                <span>$350.000</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Readouts -->
-          <div class="roi__readouts">
-            <div class="readout">
-              <span>Horas perdidas al mes</span>
-              <strong id="monthlyHoursOut">24 h</strong>
-              <small id="workdaysOut">3 jornadas laborales completas</small>
-            </div>
-            <div class="readout">
-              <span>Fuga mensual estimada</span>
-              <strong id="monthlyLeakOut">$2.400.000</strong>
-              <small>En tiempo productivo / mes</small>
-            </div>
-            <div class="readout">
-              <span>Fuga anual estimada</span>
-              <strong id="annualLeakOut">$28.800.000</strong>
-              <small>Cada año sin delegarlo</small>
-            </div>
-            <div class="readout readout--payback">
-              <span>Recuperación ($2.9M)</span>
-              <strong id="paybackOut">~1.2 meses</strong>
-              <small>Se paga sola con tu propio tiempo</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="roi__bottom">
-          <p class="roi__footnote">
-            <strong>Referencia:</strong> Un asistente operativo en Colombia cuesta más de
-            <b>$2.500.000 todos los meses</b> con prestaciones. Aquí haces un pago único y los flujos
-            te quedan operando de forma permanente.
-          </p>
-          <a class="btn btn--ink" href="#agendar">
-            <span>Quiero recuperar esas horas</span>
+        <ul class="hero__facts" aria-label="Lo básico del curso">
+          <li>3 semanas</li>
+          <li>3 sesiones de 2 h</li>
+          <li class="is-price">{price} COP</li>
+          <li>Llamada de 15 min sin costo</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#agendar">
+            <span>Pedir la llamada de 15 min</span>
             <span aria-hidden="true">↘</span>
           </a>
+          <a class="link-line" href="#inversion">Ver qué incluye ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 5. 03 · QUIÉN SOY / PRUEBA OPERATIVA (ANTES DEL PLAN Y EL PRECIO)     -->
-    <!-- ===================================================================== -->
-    <section class="workshop" id="resultados" aria-labelledby="resultados-titulo">
-      <div class="workshop__intro" data-reveal-card>
-        <div>
-          <p class="overline overline--coral">03 · Quién implementa contigo · Prueba real</p>
-          <h2 id="resultados-titulo">
-            Implemento lo que ya probé <span>operando mis propios negocios.</span>
-          </h2>
-        </div>
-        <div class="workshop__text">
-          <p>
-            Soy <strong>Omar Álvarez</strong>. Vivo en Cúcuta y dirijo
-            <strong>Grupo Empresarial Enzo</strong>, detrás de dos negocios físicos: Enzo Motorsport
-            (detailing automotriz) y Arkhē (coworking café).
-          </p>
-          <p>
-            No vengo de una agencia ni vendo teoría: primero me cansé de cotizar en Excel, perseguir
-            reportes y reconstruir cierres a mano. Los sistemas y la IA vinieron después, porque mis
-            propias empresas los necesitaban para operar mejor.
-          </p>
-        </div>
+    <!-- 2. Qué queda andando -->
+    <section class="examples-sec" id="ejemplos" aria-labelledby="ejemplos-titulo">
+      <div class="section-head" data-reveal-card>
+        <p class="overline overline--coral">Qué queda andando</p>
+        <h2 id="ejemplos-titulo">Lo que hoy haces a mano lo hace la IA. Tú revisas.</h2>
       </div>
 
-      <div class="receipts" role="group" aria-label="Resultados operativos reales">
-        {RECEIPTS.map((receipt, i) => (
-          <article
-            class:list={['receipt', receipt.light && 'receipt--light']}
-            data-reveal-card
-            style={`--receipt-color:${receipt.color}; --receipt-tilt:${receipt.tilt}; --delay:${i * 70}ms`}
-          >
-            <p>{receipt.eyebrow}</p>
-            <strong>{receipt.value}</strong>
-            <span>{receipt.unit}</span>
-            <small>{receipt.body}</small>
+      <div class="examples__grid">
+        {EXAMPLES.map((ex, i) => (
+          <article class="example-card" data-reveal-card style={`--accent:${ex.color}; --delay:${i * 75}ms`}>
+            <span class="example-card__tag">{ex.tag}</span>
+            <p class="example-card__before"><s>{ex.before}</s></p>
+            <p class="example-card__after">{ex.after}</p>
           </article>
         ))}
       </div>
+      <p class="examples__note">Son ejemplos. Tus 3 tareas las escogemos en la llamada.</p>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 6. 04 · EL PROCESO (INK CHAPTER — RUTA DE 3 SEMANAS)                  -->
-    <!-- ===================================================================== -->
+    <!-- 3. Las 3 semanas -->
     <section class="process" id="proceso" aria-labelledby="proceso-titulo">
       <div class="section-head" data-reveal-card>
-        <p class="overline overline--lime">04 · El plan en 3 semanas</p>
-        <h2 id="proceso-titulo">Cómo pasamos del caos a 3 flujos corriendo.</h2>
-        <p class="section-lead section-lead--dark">
-          Cada bloque tiene un entregable concreto. No avanzamos con diapositivas, sino con tus
-          archivos reales sobre la mesa.
-        </p>
+        <p class="overline overline--lime">Las 3 semanas</p>
+        <h2 id="proceso-titulo">Una tarea por semana, con tus archivos en la mesa.</h2>
       </div>
 
       <ol class="track">
@@ -708,6 +299,7 @@ const jsonLd = {
               <small>{step.when}</small>
             </div>
             <div class="step__body">
+              <p class="step__when">{step.when}</p>
               <div class="step__head">
                 <h3>{step.title}</h3>
                 <span class="step__badge">{step.badge}</span>
@@ -719,32 +311,62 @@ const jsonLd = {
       </ol>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 7. 05 · INVERSIÓN + RISK REVERSAL (PURPLE CHAPTER)                    -->
-    <!-- ===================================================================== -->
+    <!-- 4. Quién te enseña -->
+    <section class="workshop" id="quien" aria-labelledby="quien-titulo">
+      <div class="workshop__intro" data-reveal-card>
+        <div>
+          <p class="overline overline--coral">Quién te enseña</p>
+          <h2 id="quien-titulo">
+            Esto ya lo opero <span>en mis propios negocios.</span>
+          </h2>
+        </div>
+        <div class="workshop__text">
+          <p>
+            Soy <strong>Omar Álvarez</strong>. Opero dos negocios físicos en Cúcuta: Enzo Motorsport
+            (detailing automotriz) y Arkhē (coworking café). No vengo de una agencia: primero me
+            cansé de cotizar en Excel y de armar cierres a mano, y la IA vino después, porque mis
+            empresas la necesitaban.
+          </p>
+        </div>
+      </div>
+
+      <div class="receipts receipts--two" role="group" aria-label="Dos cifras de mis negocios">
+        {RECEIPTS.map((receipt, i) => (
+          <article
+            class="receipt"
+            data-reveal-card
+            style={`--receipt-color:${receipt.color}; --receipt-tilt:${receipt.tilt}; --delay:${i * 70}ms`}
+          >
+            <p>{receipt.eyebrow}</p>
+            <strong>{receipt.value}</strong>
+            <span>{receipt.label}</span>
+            <small>{receipt.origin}</small>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Precio -->
     <section class="price" id="inversion" aria-labelledby="inversion-titulo">
       <div class="price__top" data-reveal-card>
         <div class="price__figure">
-          <p class="overline">05 · Inversión · Sprint de Implementación 1:1</p>
-          <h2 id="inversion-titulo">$2.900.000</h2>
+          <p class="overline">Precio · curso uno a uno</p>
+          <h2 id="inversion-titulo">{price}</h2>
           <p class="price__sub">
-            COP · Pago único · 50 % al separar ($1.450.000) · 50 % en semana 2 ($1.450.000)
+            COP · pago único · 50 % al separar ({half}) · 50 % en la semana 2 ({half})
           </p>
         </div>
 
         <dl class="price__terms">
           <div>
-            <dt>Una sola oferta, cero sorpresas</dt>
-            <dd>
-              Un solo número sobre la mesa. 3 semanas privadas 1:1 para dejar 3 flujos reales
-              operando con tu información.
-            </dd>
+            <dt>Garantía</dt>
+            <dd>No cerramos hasta que tus 3 tareas queden funcionando con información real de tu negocio.</dd>
           </div>
           <div>
             <dt>Qué necesitas aparte</dt>
             <dd>
-              Tu computador y una suscripción paga (US$20/mes) de ChatGPT, Claude o Gemini. Esa
-              suscripción la pagas directo a la plataforma, no a mí.
+              Tu computador y una suscripción paga de ChatGPT, Claude o Gemini (unos USD 20 al mes).
+              Esa la pagas directo a la plataforma, no a mí.
             </dd>
           </div>
         </dl>
@@ -752,9 +374,9 @@ const jsonLd = {
 
       <div class="price__sheet" data-reveal-card>
         <div class="price__sheet-head">
-          <p class="overline">Qué incluye el sprint</p>
+          <p class="overline">Qué incluye</p>
           <a class="btn btn--ink" href="#agendar">
-            <span>Solicitar diagnóstico de 15 min</span>
+            <span>Pedir la llamada de 15 min</span>
             <span aria-hidden="true">↘</span>
           </a>
         </div>
@@ -767,86 +389,21 @@ const jsonLd = {
             </li>
           ))}
         </ul>
-
-        <div class="price__callouts">
-          <div class="callout callout--lime">
-            <span class="callout__tag">Garantía</span>
-            <p>
-              <strong>Garantía de implementación:</strong> No cerramos el proceso hasta que tus 3
-              flujos queden funcionando con información real de tu negocio.
-            </p>
-          </div>
-
-          <div class="callout callout--ink">
-            <span class="callout__tag callout__tag--coral">Taller Arkhē</span>
-            <p>
-              <strong>¿Asististe al taller de IA en Arkhē?</strong> Tus <strong>$250.000</strong>
-              quedan abonados automáticamente si reservas dentro de los 7 días siguientes al taller
-              <span class="callout__highlight">(tu saldo queda en $2.650.000 COP)</span>.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <aside class="corporate-bar" aria-label="Modalidad para equipos">
-        <p>
-          <strong>¿Equipos de trabajo?</strong> Si necesitas implementar estos flujos para un equipo
-          de hasta 3 personas de una misma empresa, la modalidad corporativa tiene un valor de
-          <span>$4.800.000 COP</span>.
-        </p>
-        <a href="#agendar">Consultar equipo ↘</a>
-      </aside>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 8. 06 · FILTRO (BONE CHAPTER — SÍ / NO SPLIT)                         -->
-    <!-- ===================================================================== -->
-    <section class="fit" aria-labelledby="filtro-titulo">
-      <div class="section-head" data-reveal-card>
-        <p class="overline overline--coral">06 · Filtro honesto</p>
-        <h2 id="filtro-titulo">Para quién es (y para quién no).</h2>
-      </div>
-
-      <div class="fit__split">
-        <div class="fit__col fit__col--yes" data-reveal-card>
-          <p class="fit__label">Sí es para ti si</p>
-          <ul>
-            <li>Diriges un negocio, área o práctica independiente con carga operativa recurrente.</li>
-            <li>Tienes tareas semanales repetitivas sobre archivos, correos, reportes o datos.</li>
-            <li>Quieres salir con algo instalado y funcionando, no con diapositivas.</li>
-          </ul>
-        </div>
-
-        <div class="fit__col fit__col--no" data-reveal-card style="--delay: 80ms">
-          <p class="fit__label">No es para ti si</p>
-          <ul>
-            <li>Buscas un curso teórico general o un certificado académico.</li>
-            <li>No tienes disposición para traer archivos reales y probar entre sesiones.</li>
-            <li>Esperas magia automática sin revisar los resultados con tu propio criterio.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 9. 07 · PREGUNTAS FRECUENTES (INK CHAPTER — STICKY + ACCORDION)       -->
-    <!-- ===================================================================== -->
+    <!-- 6. Preguntas -->
     <section class="faq" id="preguntas" aria-labelledby="faq-titulo">
       <div class="faq__head">
-        <p class="overline overline--coral">07 · Preguntas frecuentes</p>
-        <h2 id="faq-titulo">Dudas habituales antes de agendar.</h2>
-        <p>Sin letra pequeña. Si queda otra duda, la resolvemos directo en los 15 minutos.</p>
+        <p class="overline overline--coral">Preguntas</p>
+        <h2 id="faq-titulo">Antes de pedir la llamada.</h2>
+        <p>Si te queda otra, me la dejas en el formulario.</p>
       </div>
 
       <div class="faq__list" id="faqList">
         {FAQS.map((item, index) => (
           <div class="faq-item" data-open="false">
-            <button
-              type="button"
-              class="faq-trigger"
-              aria-expanded="false"
-              aria-controls={item.id}
-            >
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls={item.id}>
               <span class="faq-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <span class="faq-q">{item.question}</span>
               <span class="faq-icon" aria-hidden="true">+</span>
@@ -861,155 +418,137 @@ const jsonLd = {
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 10. 08 · AGENDA TU DIAGNÓSTICO DE 15 MIN (#agendar — INK + BONE CARD) -->
-    <!-- ===================================================================== -->
+    <!-- 7. Formulario: llega al correo de Omar por POST /api/implementacion -->
     <section class="book" id="agendar" aria-labelledby="agendar-titulo">
       <div class="book__head" data-reveal-card>
-        <p class="overline overline--lime">08 · Siguiente paso</p>
-        <h2 id="agendar-titulo">Revisemos tu operación en 15 minutos antes de decidir.</h2>
+        <p class="overline overline--lime">Siguiente paso</p>
+        <h2 id="agendar-titulo">Pide la llamada de 15 minutos.</h2>
         <p class="book__lead">
-          Completa estos 4 datos rápidos. La llamada no tiene costo y sirve para confirmar que
-          realmente puedo ahorrarte horas con IA agéntica.
+          Llena esto y me llega directo al correo. Lo leo yo y te respondo con horarios. La llamada
+          no tiene costo, y si veo que no te puedo ayudar, te lo digo antes de que pagues.
         </p>
-
-        <dl class="book__facts">
-          <div><dt>Llamada previa</dt><dd>15 minutos · sin costo</dd></div>
-          <div><dt>Modalidad</dt><dd>Presencial en Arkhē (Cúcuta) o virtual</dd></div>
-          <div><dt>Garantía</dt><dd>No cerramos hasta ver 3 flujos corriendo</dd></div>
-          <div><dt>Si no encaja</dt><dd>Te lo digo antes de que pagues un peso</dd></div>
-        </dl>
       </div>
 
-      <div class="book__panel" data-reveal-card style="--delay: 80ms">
-        <!-- Form Container -->
-        <form
-          id="diagnosticForm"
-          data-whatsapp={whatsappNumber}
-          class="diag-form"
-          novalidate
-        >
+      <div class="book__panel">
+        <form id="solicitud-curso" class="diag-form" novalidate>
           <div class="diag-form__row">
             <label class="field">
               <span>Nombre completo <em>*</em></span>
-              <input
-                id="clientName"
-                name="clientName"
-                type="text"
-                required
-                placeholder="Ej. Andrés Mendoza"
-                autocomplete="name"
-              />
+              <input name="name" type="text" required maxlength={CONTACT_LIMITS.name} placeholder="Ej. Andrés Mendoza" autocomplete="name" />
             </label>
 
             <label class="field">
-              <span>Empresa o actividad principal <em>*</em></span>
-              <input
-                id="clientCompany"
-                name="clientCompany"
-                type="text"
-                required
-                placeholder="Ej. Constructora / Consultorio / Comercio"
-                autocomplete="organization"
-              />
+              <span>Correo <em>*</em></span>
+              <input name="email" type="email" required maxlength={CONTACT_LIMITS.email} placeholder="tu@correo.com" autocomplete="email" inputmode="email" />
+            </label>
+          </div>
+
+          <div class="diag-form__row">
+            <label class="field">
+              <span>Empresa o actividad <em>*</em></span>
+              <input name="business" type="text" required maxlength={CONTACT_LIMITS.business} placeholder="Ej. Constructora, consultorio, comercio" autocomplete="organization" />
+            </label>
+
+            <label class="field">
+              <span>WhatsApp (opcional)</span>
+              <input name="phone" type="tel" maxlength={CONTACT_LIMITS.phone} placeholder="Para cuadrar la llamada" autocomplete="tel" inputmode="tel" />
             </label>
           </div>
 
           <label class="field">
             <span>¿Qué 2 o 3 tareas te quitan más tiempo cada semana? <em>*</em></span>
             <textarea
-              id="clientTasks"
-              name="clientTasks"
-              rows="3"
+              name="tasks"
+              rows="4"
               required
-              placeholder="Ej. Armar cotizaciones en Excel, consolidar reportes de ventas semanales, responder correos repetitivos..."
+              minlength={IMPL_TASKS_MIN}
+              maxlength={IMPL_TASKS_MAX}
+              placeholder="Ej. Armar cotizaciones en Excel, consolidar el reporte semanal de ventas, responder los mismos correos…"
             ></textarea>
+            <small>Mínimo {IMPL_TASKS_MIN} caracteres.</small>
           </label>
 
           <label class="field">
-            <span>Herramienta que usas hoy</span>
-            <select id="clientTool" name="clientTool">
-              <option value="ChatGPT">ChatGPT</option>
-              <option value="Claude">Claude</option>
-              <option value="Gemini">Gemini</option>
-              <option value="Ninguna paga todavía">Ninguna paga todavía</option>
+            <span>Herramienta de IA que usas hoy</span>
+            <select name="tool">
+              {IMPL_TOOLS.map((tool) => <option value={tool}>{IMPL_TOOL_LABELS[tool]}</option>)}
             </select>
           </label>
 
           <fieldset class="field-group">
-            <legend>Modalidad preferida</legend>
+            <legend>Cómo prefieres las sesiones (presencial es en Arkhē, Cúcuta)</legend>
             <div class="modality-grid">
               <label class="modality-pill">
-                <input type="radio" name="modality" value="Presencial en Arkhē, Cúcuta" checked />
-                <span>Presencial en Arkhē</span>
+                <input type="radio" name="modality" value={IMPL_MODALITIES[0]} checked />
+                <span>Presencial</span>
               </label>
               <label class="modality-pill">
-                <input type="radio" name="modality" value="Virtual" />
+                <input type="radio" name="modality" value={IMPL_MODALITIES[1]} />
                 <span>Virtual</span>
               </label>
               <label class="modality-pill">
-                <input type="radio" name="modality" value="Equipo hasta 3 personas ($4.800.000)" />
-                <span>Equipo (hasta 3)</span>
+                <input type="radio" name="modality" value={IMPL_MODALITIES[2]} />
+                <span>Equipo hasta 3</span>
               </label>
             </div>
           </fieldset>
 
           <label class="check-box">
-            <input id="workshopCredit" type="checkbox" />
+            <input name="workshop" type="checkbox" />
+            <span>Fui al taller de IA en Arkhē <strong>(si reservas en los 7 días siguientes, te abono {workshopCredit})</strong></span>
+          </label>
+
+          <div class="diag-form__honeypot" aria-hidden="true">
+            <label for="solicitud-website">No llenes este campo</label>
+            <input id="solicitud-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label class="check-box">
+            <input name="accepted" type="checkbox" required />
             <span>
-              Asistí al taller presencial en Arkhē <strong>(aplicar abono de $250.000)</strong>
+              Autorizo a Omar Álvarez a usar estos datos solo para responder mi solicitud, según la
+              <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a> y los
+              <a href="/terminos" target="_blank" rel="noopener">términos</a>.
             </span>
           </label>
 
-          <div id="formError" role="alert" class="form-error" hidden>
-            Por favor completa tu nombre, empresa/actividad y las tareas que te quitan más tiempo.
+          <div id="solicitud-error" role="alert" class="form-error" hidden></div>
+
+          <div class="fallback" data-solicitud-respaldo role="status" tabindex="-1" hidden>
+            <p>
+              <strong>No pude enviarlo desde aquí.</strong> Tu mensaje ya está escrito: mándamelo
+              desde tu correo a <span>{CONTACT_EMAIL}</span>. Lo que pusiste sigue en el formulario.
+            </p>
+            <textarea class="fallback__text" data-respaldo-texto readonly rows="6" aria-label="Tu mensaje, listo para copiar"></textarea>
+            <div class="fallback__actions">
+              <a class="act act--ink" data-respaldo-mailto href={`mailto:${CONTACT_EMAIL}`}>Abrir mi correo →</a>
+              <button type="button" class="act act--ghost" data-respaldo-copiar>Copiar el mensaje</button>
+            </div>
           </div>
 
           <button type="submit" class="diag-submit">
-            <span>Generar resumen y enviar diagnóstico</span>
+            <span data-submit-label>Enviar solicitud</span>
             <span aria-hidden="true">→</span>
           </button>
+
+          <p class="diag-form__note">Me llega directo al correo. En este paso no hay ningún pago.</p>
+
+          <noscript>
+            <p class="diag-form__note">
+              Este formulario necesita JavaScript. Si no carga, escríbeme a {CONTACT_EMAIL}.
+            </p>
+          </noscript>
         </form>
 
-        <!-- Confirmation & Ready-to-Send Panel -->
-        <div id="confirmationBox" class="confirm-box" hidden>
-          <div class="confirm-box__top">
-            <div class="confirm-box__status">
-              <span aria-hidden="true"></span>
-              Resumen listo para enviar
-            </div>
-            <button id="editFormBtn" type="button" class="confirm-box__edit">
-              Editar datos
-            </button>
-          </div>
-
-          <pre id="summaryPreview" class="confirm-box__preview"></pre>
-
-          <div class="confirm-box__actions">
-            <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="act act--lime">
-              <span>Enviar por WhatsApp</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a id="emailBtn" href="#" class="act act--ink">
-              <span>Enviar por correo</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <button id="copyBtn" type="button" class="act act--ghost">
-              <span id="copyBtnText">Copiar resumen</span>
-            </button>
-          </div>
-
-          <p class="confirm-box__note">
-            Correo directo: <span>omaraalvarezo@gmail.com</span> · Te responderé con horarios disponibles
-            para los 15 minutos de diagnóstico.
-          </p>
+        <div class="confirm-box" data-solicitud-ok hidden tabindex="-1" aria-labelledby="solicitud-ok-titulo">
+          <div class="confirm-box__status"><span aria-hidden="true"></span>Solicitud enviada</div>
+          <h3 id="solicitud-ok-titulo">Listo, me llegó tu solicitud.</h3>
+          <p>La leo yo y te respondo por correo con horarios para la llamada de 15 minutos.</p>
+          <p class="confirm-box__note">Si no ves mi respuesta en un par de días, revisa la carpeta de spam.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 11. FOOTER (MATCHING HOME / SISTEMA VIVO)                             -->
-    <!-- ===================================================================== -->
     <footer class="impl-foot">
       <div class="impl-foot__brand">
         <a class="wordmark" href="/" aria-label="Omar Álvarez, inicio">
@@ -1021,13 +560,11 @@ const jsonLd = {
       <nav aria-label="Enlaces del pie de página">
         <a href="/">Inicio</a>
         <a href="/sistemas">Sistemas</a>
-        <a href="/sistemas/detailing">Sistema de Enzo</a>
         <a href="/herramientas-ia">Herramientas IA</a>
-        <a href="/recursos">Recursos</a>
         <a href="/sobre-mi">Sobre mí</a>
         <a href="/privacidad">Privacidad</a>
         <a href="/terminos">Términos</a>
-        <a class="impl-foot__mail" href="mailto:omaraalvarezo@gmail.com">omaraalvarezo@gmail.com</a>
+        <a class="impl-foot__mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </nav>
 
       <p class="impl-foot__copy">© {year} Omar Álvarez · Cúcuta, Norte de Santander, Colombia</p>
@@ -1099,11 +636,9 @@ const jsonLd = {
   :where(.impl a) { color: inherit; text-decoration: none; }
 
   /* Focus ring adapts cleanly on light sections (bone, sky, purple) */
-  .approach :focus-visible,
-  .roi :focus-visible,
+  .examples-sec :focus-visible,
   .workshop :focus-visible,
   .price :focus-visible,
-  .fit :focus-visible,
   .diag-form :focus-visible,
   .confirm-box :focus-visible {
     outline-color: var(--cobalt);
@@ -1362,696 +897,96 @@ const jsonLd = {
   }
 
   /* ===================================================================== */
-  /* 2. ANIMATED STICKY SCROLL STORY HERO                                  */
+  /* 1. HERO: QUÉ ES, CUÁNTO DURA, CUÁNTO VALE Y QUÉ HACER                 */
   /* ===================================================================== */
   .hero {
-    --hero-progress: 0;
-    height: 290vh;
-    height: 290svh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(104px, 16vh, 172px) var(--gutter) clamp(44px, 7vw, 92px);
     color: var(--bone);
     background: var(--ink);
   }
-
-  .hero__sticky {
-    position: sticky;
-    top: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: clamp(32px, 4.5vw, 68px);
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-    padding: clamp(118px, 12.5vh, 138px) var(--gutter) 22px;
-    isolation: isolate;
-  }
-
-  .hero__sticky::after {
+  .hero::after {
     content: '';
     position: absolute;
-    z-index: -2;
+    z-index: -1;
     inset: 0;
-    background:
-      linear-gradient(90deg, transparent 49.95%, rgba(255, 248, 234, 0.05) 50%, transparent 50.05%),
-      linear-gradient(rgba(255, 248, 234, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 92px;
-  }
-
-  .hero__noise {
-    position: absolute;
-    z-index: 4;
-    inset: 0;
+    background: linear-gradient(rgba(255, 248, 234, 0.035) 1px, transparent 1px);
+    background-size: 100% 92px;
     pointer-events: none;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
-    mix-blend-mode: soft-light;
   }
-
-  .hero__meta {
-    position: absolute;
-    z-index: 5;
-    top: 86px;
-    left: var(--gutter);
-    right: var(--gutter);
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    color: rgba(255, 248, 234, 0.68);
-    font-family: var(--data);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-  }
-
-  .hero__copy {
-    position: relative;
-    z-index: 6;
-    align-self: stretch;
-    min-height: min(56vh, 520px);
-  }
-
-  .hero__moment {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: safe center;
-    max-width: 680px;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(34px) rotate(0.6deg);
-    transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .hero[data-phase='0'] [data-moment='0'],
-  .hero[data-phase='1'] [data-moment='1'],
-  .hero[data-phase='2'] [data-moment='2'],
-  .hero[data-phase='3'] [data-moment='3'] {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) rotate(0);
-  }
-
-  .hero__cue {
-    margin-bottom: 20px;
+  .hero__inner { max-width: 1080px; }
+  .hero__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(14px, 2vw, 22px);
     color: var(--lime);
     font-family: var(--data);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
-  .hero__cue--coral { color: var(--coral); }
-  .hero__cue--purple { color: var(--purple); }
-
-  .hero__display,
+  .hero__dot { flex: none; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; }
   .hero h1 {
-    margin-bottom: 22px;
-    font-family: var(--display);
-    font-size: clamp(54px, 7.6vw, 118px);
+    max-width: 17ch;
+    font-size: clamp(42px, 11.2vw, 104px);
     font-stretch: 76%;
-    font-weight: 760;
-    line-height: 0.83;
-    letter-spacing: -0.065em;
-  }
-  .hero__display--medium { font-size: clamp(50px, 7vw, 108px); line-height: 0.85; }
-  .hero__display span { color: var(--coral); }
-  .hero__display span.is-coral { color: var(--coral); }
-  .hero__display span.is-purple { color: var(--purple); }
-
-  .hero h1 {
-    max-width: 12.5ch;
-    font-size: clamp(44px, 5.6vw, 88px);
-    line-height: 0.88;
+    letter-spacing: -0.062em;
+    line-height: 0.9;
   }
   .hero h1 span { color: var(--lime); }
-
-  .hero__aside,
   .hero__lead {
-    max-width: 48ch;
-    font-size: clamp(16px, 1.5vw, 19px);
-    line-height: 1.55;
-    color: rgba(255, 248, 234, 0.82);
+    max-width: 580px;
+    margin-top: clamp(16px, 2.2vw, 28px);
+    color: rgba(255, 248, 234, 0.86);
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.45;
   }
-  .hero__lead strong { color: var(--bone); font-weight: 600; }
-
-  .status-pill {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
+  .hero__facts {
+    display: flex;
     flex-wrap: wrap;
-    max-width: 100%;
-    gap: 8px 10px;
-    padding: 7px 14px;
-    margin-bottom: 18px;
-    border: 1px solid rgba(255, 248, 234, 0.22);
-    border-radius: 999px;
-    background: rgba(200, 255, 61, 0.08);
-    font-family: var(--data);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    line-height: 1.35;
-    text-transform: uppercase;
+    gap: 8px;
+    margin: clamp(18px, 2.4vw, 30px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero__facts li {
+    padding: 7px 11px;
     color: var(--bone);
+    font-family: var(--data);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 248, 234, 0.36);
   }
-
-  .status-pill__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--lime);
-    box-shadow: 0 0 12px var(--lime);
-    animation: pulseDot 2.2s ease-in-out infinite;
-  }
-
-  @keyframes pulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.75); }
-  }
-
+  .hero__facts li.is-price { color: var(--ink); background: var(--bone); border-color: var(--bone); }
   .hero__actions {
-    margin-top: 26px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 22px;
+    gap: 8px 26px;
+    margin-top: clamp(20px, 2.6vw, 34px);
   }
-
-  /* Machine container */
-  .hero__machine {
-    position: relative;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    align-self: center;
-  }
-
-  /* Agent Machine (code-native visual) */
-  .agent-machine {
-    --pointer-x: 50%;
-    --pointer-y: 45%;
-    position: relative;
-    width: min(40vw, 520px, calc(100svh - 210px));
-    aspect-ratio: 1;
-    overflow: hidden;
-    border: 1px solid rgba(255, 248, 234, 0.2);
-    border-radius: 28px;
-    background:
-      radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(199, 154, 255, 0.16), transparent 36%),
-      #131118;
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35), 0 32px 90px rgba(0, 0, 0, 0.35);
-    transition:
-      border-color 0.6s ease,
-      box-shadow 0.6s ease,
-      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .agent-machine[data-phase='1'] {
-    border-color: rgba(255, 107, 69, 0.52);
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35), 0 24px 80px rgba(255, 107, 69, 0.12);
-  }
-  .agent-machine[data-phase='2'] {
-    border-color: rgba(199, 154, 255, 0.55);
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35), 0 24px 80px rgba(199, 154, 255, 0.14);
-  }
-  .agent-machine[data-phase='3'] {
-    border-color: rgba(200, 255, 61, 0.6);
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35), 0 24px 80px rgba(200, 255, 61, 0.14);
-  }
-
-  .am__map { width: 100%; height: 100%; overflow: visible; }
-  .am__orbit, .am__scanner, .am__trace, .am__loop, .am__leak {
-    fill: none;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .am__orbit { stroke: rgba(255, 248, 234, 0.12); stroke-width: 1; stroke-dasharray: 3 10; }
-  .am__orbit--inner { stroke: rgba(255, 248, 234, 0.08); stroke-dasharray: 2 14; }
-  .am__scanner {
-    stroke: rgba(255, 107, 69, 0.4);
-    stroke-width: 1.5;
-    stroke-dasharray: 0.18 0.82;
-    transform-origin: 400px 400px;
-    animation: amSpin 14s linear infinite;
-  }
-  @keyframes amSpin { to { transform: rotate(360deg); } }
-
-  .agent-machine[data-phase='2'] .am__scanner { stroke: rgba(199, 154, 255, 0.55); }
-  .agent-machine[data-phase='3'] .am__scanner { stroke: rgba(200, 255, 61, 0.65); }
-
-  /* Chaos leaks (phases 0 & 1) */
-  .am__chaos { opacity: 0.45; transition: opacity 0.6s ease; }
-  .am__leak { stroke: rgba(255, 107, 69, 0.45); stroke-width: 1.5; stroke-dasharray: 5 7; }
-  .agent-machine[data-phase='1'] .am__chaos { opacity: 1; }
-  .agent-machine[data-phase='2'] .am__chaos,
-  .agent-machine[data-phase='3'] .am__chaos { opacity: 0; }
-
-  /* Structured agent traces */
-  .am__trace {
-    stroke-width: 2.5;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .am__trace--one { stroke: #c79aff; }
-  .am__trace--two { stroke: #4b5fe3; }
-  .am__trace--three { stroke: #c8ff3d; }
-
-  .am__loop {
-    stroke: #c8ff3d;
-    stroke-width: 2;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    filter: url(#am-glow-lime);
-    transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .agent-machine[data-phase='2'] .am__trace--one,
-  .agent-machine[data-phase='2'] .am__trace--two,
-  .agent-machine[data-phase='3'] .am__trace {
-    stroke-dashoffset: 0;
-  }
-  .agent-machine[data-phase='3'] .am__loop {
-    stroke-dashoffset: 0;
-  }
-
-  /* Agent nodes */
-  .am__node { opacity: 0.22; transition: opacity 0.5s ease; }
-  .am__pulse { fill: none; stroke-width: 1.5; opacity: 0; }
-  .am__disc { stroke-width: 2; fill: #131118; }
-  .am__node text {
-    font-family: var(--data);
-    font-size: 15px;
-    font-weight: 600;
-    fill: var(--bone);
-  }
-  .am__node--one .am__disc, .am__node--one .am__pulse { stroke: #c79aff; }
-  .am__node--two .am__disc, .am__node--two .am__pulse { stroke: #4b5fe3; }
-  .am__node--three .am__disc, .am__node--three .am__pulse { stroke: #c8ff3d; }
-
-  .agent-machine[data-phase='2'] .am__node--one,
-  .agent-machine[data-phase='2'] .am__node--two,
-  .agent-machine[data-phase='3'] .am__node {
-    opacity: 1;
-  }
-  .agent-machine[data-phase='3'] .am__node--one .am__disc { fill: #c79aff; }
-  .agent-machine[data-phase='3'] .am__node--one text { fill: #131118; }
-  .agent-machine[data-phase='3'] .am__node--two .am__disc { fill: #4b5fe3; }
-  .agent-machine[data-phase='3'] .am__node--three .am__disc { fill: #c8ff3d; }
-  .agent-machine[data-phase='3'] .am__node--three text { fill: #131118; }
-  .agent-machine[data-phase='3'] .am__pulse {
-    opacity: 0.65;
-    animation: amPulse 2.4s ease-out infinite;
-  }
-  @keyframes amPulse {
-    0% { opacity: 0.7; stroke-width: 2; }
-    100% { opacity: 0; stroke-width: 0.5; }
-  }
-
-  .am__core {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 6px;
-    text-align: center;
-    padding: 16px;
-    background: rgba(19, 17, 24, 0.92);
-    border: 1.5px solid rgba(255, 248, 234, 0.22);
-    transition: border-color 0.5s ease, box-shadow 0.5s ease;
-  }
-  .agent-machine[data-phase='1'] .am__core {
-    border-color: var(--coral);
-    box-shadow: 0 0 36px rgba(255, 107, 69, 0.25);
-  }
-  .agent-machine[data-phase='2'] .am__core {
-    border-color: var(--purple);
-    box-shadow: 0 0 36px rgba(199, 154, 255, 0.25);
-  }
-  .agent-machine[data-phase='3'] .am__core {
-    border-color: var(--lime);
-    box-shadow: 0 0 42px rgba(200, 255, 61, 0.26);
-  }
-
-  .am__core span {
-    font-family: var(--data);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: rgba(255, 248, 234, 0.56);
-  }
-  .am__core strong {
-    font-family: var(--display);
-    font-size: 22px;
-    font-stretch: 82%;
-    font-weight: 760;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
-    color: var(--bone);
-  }
-  .agent-machine[data-phase='1'] .am__core strong { color: var(--coral); }
-  .agent-machine[data-phase='2'] .am__core strong { color: var(--purple); }
-  .agent-machine[data-phase='3'] .am__core strong { color: var(--lime); }
-
-  .am__label {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    background: rgba(19, 17, 24, 0.92);
-    border: 1px solid rgba(255, 248, 234, 0.22);
-    border-radius: 999px;
-    font-family: var(--data);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--bone);
-    white-space: nowrap;
-    opacity: 0.25;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  .am__label span { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-  .am__label--one { top: 8.5%; left: 5.5%; }
-  .am__label--one span { background: var(--purple); }
-  .am__label--two { top: 8.5%; right: 5.5%; }
-  .am__label--two span { background: var(--cobalt); }
-  .am__label--three { bottom: 11%; left: 50%; transform: translateX(-50%); }
-  .am__label--three span { background: var(--lime); }
-
-  .agent-machine[data-phase='2'] .am__label--one,
-  .agent-machine[data-phase='2'] .am__label--two,
-  .agent-machine[data-phase='3'] .am__label {
-    opacity: 1;
-  }
-
-  .am__telemetry {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-family: var(--data);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: rgba(255, 248, 234, 0.74);
-  }
-  .agent-machine[data-phase='1'] [data-am-metric] { color: var(--coral); }
-  .agent-machine[data-phase='2'] [data-am-metric] { color: var(--purple); }
-  .agent-machine[data-phase='3'] [data-am-metric] { color: var(--lime); }
-
-  /* Compact live phase telemetry chip for mobile & tablet */
-  .hero__mobile-telemetry {
-    display: none;
-    position: relative;
-    z-index: 7;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    padding: 9px 14px;
-    margin-bottom: 10px;
-    background: rgba(19, 17, 24, 0.9);
-    border: 1px solid rgba(255, 248, 234, 0.22);
-    border-radius: 999px;
-    font-family: var(--data);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: rgba(255, 248, 234, 0.84);
-  }
-  .hero__mobile-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--coral);
-    flex: none;
-  }
-  .hero[data-phase='2'] .hero__mobile-dot { background: var(--purple); }
-  .hero[data-phase='3'] .hero__mobile-dot { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
-  .hero__mobile-telemetry strong {
-    text-transform: uppercase;
-    color: var(--bone);
-  }
-  .hero[data-phase='1'] .hero__mobile-telemetry strong { color: var(--coral); }
-  .hero[data-phase='2'] .hero__mobile-telemetry strong { color: var(--purple); }
-  .hero[data-phase='3'] .hero__mobile-telemetry strong { color: var(--lime); }
-  .hero__mobile-sep { opacity: 0.5; }
-
-  /* Bottom interactive controls */
-  .hero__controls {
-    grid-column: 1 / -1;
-    position: relative;
-    z-index: 8;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 248, 234, 0.18);
-  }
-
-  .hero__steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .hero__steps button {
-    padding: 7px 12px;
-    background: transparent;
-    border: 1px solid rgba(255, 248, 234, 0.26);
-    border-radius: 999px;
-    color: rgba(255, 248, 234, 0.78);
-    font-family: var(--data);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .hero__steps button:hover {
-    color: var(--bone);
-    border-color: rgba(255, 248, 234, 0.6);
-  }
-  .hero__steps button.is-active {
-    color: var(--ink);
-    background: var(--lime);
-    border-color: var(--lime);
-  }
-
-  .hero__progress {
-    flex: 1 1 200px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--data);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: rgba(255, 248, 234, 0.78);
-  }
-  .hero__progress i {
-    flex: 1;
-    height: 3px;
-    background: rgba(255, 248, 234, 0.2);
-    overflow: hidden;
-  }
-  .hero__progress b {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--lime);
-    transform-origin: left center;
-    transform: scaleX(var(--hero-progress, 0));
-  }
-
-  .hero__skip {
-    font-family: var(--data);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255, 248, 234, 0.8);
-    border-bottom: 1px solid rgba(255, 248, 234, 0.4);
-    padding-bottom: 2px;
-    white-space: nowrap;
-  }
-  .hero__skip:hover { color: var(--lime); border-bottom-color: var(--lime); }
-
-  @media (max-width: 960px) {
-    .hero { height: 265svh; }
-    .hero__sticky {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-top: 112px;
-      padding-bottom: 20px;
-    }
-    .hero__meta { top: 82px; }
-    .hero__meta span:nth-child(2) { display: none; }
-    .hero__copy { flex: 1; min-height: 46vh; }
-    .hero__machine { display: none; }
-    .hero__mobile-telemetry { display: inline-flex; align-self: flex-start; }
-    .hero__progress { display: none; }
-  }
-
-  @media (max-width: 600px) {
-    .hero__sticky { padding-top: 96px; padding-bottom: 16px; }
-    .hero__meta { display: none; }
-    .hero__display { font-size: clamp(42px, 12.6vw, 64px); margin-bottom: 16px; }
-    .hero__display--medium { font-size: clamp(38px, 11.4vw, 58px); margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(34px, 10vw, 50px); margin-bottom: 14px; }
-    .hero__aside, .hero__lead { font-size: 15px; line-height: 1.5; }
-    .status-pill { font-size: 9px; padding: 6px 12px; margin-bottom: 14px; border-radius: 12px; }
-    .hero__actions { margin-top: 18px; flex-direction: column; align-items: stretch; gap: 10px; }
-    .hero__actions .btn { width: 100%; font-size: 11px; padding: 13px 16px; white-space: normal; text-align: center; }
-    .hero__actions .link-line { align-self: flex-start; min-height: 36px; }
-    .hero__mobile-telemetry { font-size: 10px; padding: 8px 12px; width: 100%; border-radius: 10px; }
-    .hero__controls { gap: 10px; }
-    .hero__steps { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-    .hero__steps button { font-size: 10px; padding: 7px 8px; text-align: center; }
-    .hero__skip { margin-left: auto; font-size: 10px; }
-  }
-
-  @media (max-height: 740px) and (min-width: 961px) {
-    .hero__sticky { padding-top: 96px; padding-bottom: 16px; }
-    .hero__meta { top: 76px; }
-    .hero h1 { font-size: clamp(40px, 5vw, 72px); margin-bottom: 16px; }
-    .hero__actions { margin-top: 18px; }
+  @media (max-width: 480px) {
+    .hero__actions .btn { width: 100%; }
   }
 
   /* ===================================================================== */
-  /* 2B. TELEMETRY SUMMARY STRIP                                           */
+  /* 2. QUÉ QUEDA ANDANDO (BONE)                                           */
   /* ===================================================================== */
-  .summary-strip {
-    padding: 28px var(--gutter) 36px;
-    background: var(--ink);
-    border-top: 1px solid rgba(255, 248, 234, 0.16);
-  }
-
-  .telemetry {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-  .telemetry dt {
-    font-family: var(--data);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 248, 234, 0.72);
-  }
-  .telemetry dd { margin: 8px 0 0; display: grid; gap: 2px; }
-  .telemetry dd strong { font-family: var(--data); font-size: 15px; font-weight: 600; color: var(--bone); }
-  .telemetry dd span { font-size: 13px; color: rgba(255, 248, 234, 0.76); }
-
-  @media (min-width: 900px) {
-    .telemetry { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-    .telemetry > div { padding-right: 24px; }
-    .telemetry > div + div { padding-left: 24px; border-left: 1px solid rgba(255, 248, 234, 0.16); }
-  }
-
-  /* ===================================================================== */
-  /* 3. 01 · EL ENFOQUE (BONE)                                             */
-  /* ===================================================================== */
-  .approach {
-    padding: clamp(64px, 9vw, 120px) var(--gutter) 0;
+  .examples-sec {
+    padding: clamp(64px, 9vw, 120px) var(--gutter);
     color: var(--ink);
     background: var(--bone);
-    overflow-x: clip;
   }
-  .approach h2 s {
-    color: rgba(19, 17, 24, 0.56);
-    text-decoration-color: var(--coral);
-    text-decoration-thickness: 4px;
-  }
-  .approach__split { display: grid; gap: 28px; }
-  .approach__card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 22px;
-    padding: clamp(24px, 3.5vw, 40px);
-  }
-  .approach__card--old {
-    color: var(--ink);
-    background: rgba(19, 17, 24, 0.04);
-    border: 1.5px dashed rgba(19, 17, 24, 0.32);
-  }
-  .approach__card--new {
-    color: var(--bone);
-    background: var(--ink);
-    border: 2px solid var(--ink);
-    box-shadow: 10px 10px 0 var(--lime);
-  }
-  .card-tag {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 5px 10px;
-    font-family: var(--data);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid rgba(19, 17, 24, 0.35);
-    border-radius: 999px;
-  }
-  .card-tag--lime { color: var(--ink); background: var(--lime); border-color: var(--lime); }
-  .approach__card h3 { font-size: clamp(28px, 3.4vw, 40px); }
-  .approach__card--old p:not(.card-tag):not(.approach__verdict) { color: rgba(19, 17, 24, 0.78); }
-  .approach__card--new p:not(.card-tag):not(.approach__verdict) { color: rgba(255, 248, 234, 0.84); }
-
-  .flow-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-    padding: 14px 16px;
-    background: rgba(255, 248, 234, 0.07);
-    border: 1px solid rgba(255, 248, 234, 0.16);
-    font-family: var(--data);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--bone);
-  }
-  .flow-strip i { font-style: normal; color: var(--lime); }
-
-  .approach__verdict {
-    display: grid;
-    gap: 4px;
-    padding-top: 16px;
-    border-top: 1px dashed rgba(19, 17, 24, 0.3);
-    font-family: var(--data);
-    font-size: 12px;
-    color: rgba(19, 17, 24, 0.78);
-  }
-  .approach__verdict span { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-  .approach__verdict--lime { border-top-color: rgba(255, 248, 234, 0.22); color: var(--lime); }
-
-  /* Concrete examples */
-  .examples {
-    margin-top: clamp(44px, 6vw, 72px);
-    padding-top: clamp(32px, 4vw, 48px);
-    border-top: 1px solid rgba(19, 17, 24, 0.18);
-  }
-  .examples__grid {
-    display: grid;
-    gap: 18px;
-  }
+  .examples__grid { display: grid; gap: 18px; }
   .example-card {
     display: grid;
+    align-content: start;
     gap: 12px;
     padding: 22px;
     background: #ffffff;
@@ -2065,121 +1000,21 @@ const jsonLd = {
     letter-spacing: 0.14em;
     color: rgba(19, 17, 24, 0.75);
   }
-  .example-card__before {
-    font-size: 14px;
-    color: rgba(19, 17, 24, 0.68);
-  }
-  .example-card__before s {
-    text-decoration-color: var(--coral);
-    text-decoration-thickness: 1.5px;
-  }
-  .example-card__after {
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--ink);
-  }
-
-  .approach__tape {
-    margin: clamp(48px, 6vw, 76px) calc(var(--gutter) * -1) 0;
-    padding: 14px var(--gutter);
-    background: var(--ink);
-    color: var(--lime);
+  .example-card__before { font-size: 14px; color: rgba(19, 17, 24, 0.68); }
+  .example-card__before s { text-decoration-color: var(--coral); text-decoration-thickness: 1.5px; }
+  .example-card__after { font-weight: 600; font-size: 17px; line-height: 1.4; color: var(--ink); }
+  .examples__note {
+    margin-top: 22px;
     font-family: var(--data);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    overflow: hidden;
-    white-space: nowrap;
+    font-size: 12px;
+    color: rgba(19, 17, 24, 0.74);
   }
-
   @media (min-width: 860px) {
-    .approach__split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
     .examples__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   /* ===================================================================== */
-  /* 4. 02 · RETORNO REAL (SKY + LEDGER)                                   */
-  /* ===================================================================== */
-  .roi {
-    padding: clamp(64px, 9vw, 120px) var(--gutter);
-    color: var(--ink);
-    background: var(--sky);
-  }
-  .roi__sheet {
-    max-width: 1120px;
-    padding: clamp(20px, 3.5vw, 40px);
-    background: var(--bone);
-    border: 2px solid var(--ink);
-    box-shadow: 10px 10px 0 var(--ink);
-  }
-  .roi__grid { display: grid; gap: clamp(28px, 4vw, 44px); align-items: start; }
-  .roi__controls { display: grid; gap: 28px; }
-  .slider-block + .slider-block { padding-top: 26px; border-top: 1px dashed rgba(19, 17, 24, 0.35); }
-  .slider-block__top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-  .slider-block label { font-weight: 600; font-size: 15px; color: var(--ink); }
-  .slider-block output { font-family: var(--data); font-size: clamp(18px, 2.2vw, 24px); font-weight: 600; color: var(--cobalt); white-space: nowrap; }
-  .slider-block__hint { margin-top: 6px; font-size: 13px; color: rgba(19, 17, 24, 0.68); }
-
-  .brutal-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 8px;
-    margin-top: 16px;
-    background: var(--ink);
-    border-radius: 0;
-    outline: none;
-    cursor: pointer;
-  }
-  .brutal-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 22px;
-    height: 22px;
-    background: var(--lime);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    box-shadow: 3px 3px 0 var(--ink);
-    transition: transform 0.15s ease, background-color 0.15s ease;
-  }
-  .brutal-slider::-webkit-slider-thumb:hover { transform: translate(-1px, -1px); background: var(--coral); }
-  .brutal-slider::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    background: var(--lime);
-    border: 2px solid var(--ink);
-    border-radius: 0;
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .slider-block__scale { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--data); font-size: 11px; color: rgba(19, 17, 24, 0.65); }
-
-  .roi__readouts { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .readout { display: grid; gap: 6px; padding: 18px 20px; background: #ffffff; border: 1.5px solid var(--ink); }
-  .readout span { font-family: var(--data); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(19, 17, 24, 0.66); }
-  .readout strong { font-family: var(--display); font-size: clamp(28px, 3.2vw, 38px); font-stretch: 80%; font-weight: 760; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
-  .readout small { font-size: 13px; color: rgba(19, 17, 24, 0.7); }
-  .readout--payback { background: var(--lime); border-width: 2px; box-shadow: 4px 4px 0 var(--ink); }
-  .readout--payback span, .readout--payback small { color: rgba(19, 17, 24, 0.85); }
-
-  .roi__bottom {
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px dashed rgba(19, 17, 24, 0.4);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 28px;
-  }
-  .roi__footnote { max-width: 660px; font-size: 14px; color: rgba(19, 17, 24, 0.82); }
-  .roi__footnote strong { font-family: var(--data); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
-
-  @media (min-width: 600px) { .roi__readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 960px) { .roi__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
-
-  /* ===================================================================== */
-  /* 5. 03 · QUIÉN SOY / RECIBOS (BONE)                                    */
+  /* 4. QUIÉN TE ENSEÑA / RECIBOS (BONE)                                   */
   /* ===================================================================== */
   .workshop { padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--ink); background: var(--bone); }
   .workshop__intro { display: grid; gap: 28px; margin-bottom: clamp(40px, 6vw, 68px); }
@@ -2209,8 +1044,7 @@ const jsonLd = {
 
   @media (max-width: 679px) {
     .receipt { min-height: auto; padding: 20px; box-shadow: 5px 5px 0 var(--ink); }
-    .approach__card--new { box-shadow: 6px 6px 0 var(--lime); }
-    .roi__sheet, .price__sheet { box-shadow: 6px 6px 0 var(--ink); }
+    .price__sheet { box-shadow: 6px 6px 0 var(--ink); }
   }
 
   @media (min-width: 680px) {
@@ -2226,7 +1060,7 @@ const jsonLd = {
   }
 
   /* ===================================================================== */
-  /* 6. 04 · EL PROCESO (INK)                                              */
+  /* 3. LAS 3 SEMANAS (INK)                                                */
   /* ===================================================================== */
   .process { padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--bone); background: var(--ink); }
   .track { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 248, 234, 0.2); }
@@ -2246,8 +1080,15 @@ const jsonLd = {
     .step__body { padding: 28px 0 34px; }
   }
 
+
+  /* Dos recibos: los únicos con fuente registrada. */
+  .receipt strong { font-size: clamp(38px, 4.4vw, 58px); }
+  @media (min-width: 1080px) {
+    .receipts--two { grid-template-columns: repeat(2, minmax(0, 440px)); }
+  }
+
   /* ===================================================================== */
-  /* 7. 05 · INVERSIÓN (PURPLE)                                            */
+  /* 5. PRECIO (PURPLE)                                                    */
   /* ===================================================================== */
   .price { padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--ink); background: var(--purple); display: grid; gap: clamp(32px, 5vw, 56px); }
   .price__top { display: grid; gap: clamp(28px, 4vw, 56px); }
@@ -2266,48 +1107,18 @@ const jsonLd = {
   .price__checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
   .price__checklist li > span:first-child { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 2px; font-family: var(--data); font-size: 12px; font-weight: 600; color: var(--ink); background: var(--lime); border: 1.5px solid var(--ink); }
 
-  .price__callouts { display: grid; gap: 14px; }
-  .callout { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; border: 2px solid var(--ink); }
-  .callout--lime { background: var(--lime); color: var(--ink); }
-  .callout--ink { background: var(--ink); color: var(--bone); }
-  .callout__tag { padding: 4px 10px; font-family: var(--data); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone); background: var(--ink); }
-  .callout__tag--coral { color: var(--ink); background: var(--coral); }
-  .callout p { font-size: 15px; line-height: 1.5; }
-  .callout__highlight { font-family: var(--data); font-size: 13px; font-weight: 600; color: var(--lime); }
-
-  .corporate-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 24px; background: rgba(19, 17, 24, 0.1); border: 2px solid var(--ink); font-size: 15px; }
-  .corporate-bar span { font-family: var(--data); font-weight: 600; }
-  .corporate-bar a { font-family: var(--data); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--ink); white-space: nowrap; }
 
   @media (min-width: 720px) {
     .price__checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .callout { flex-direction: row; align-items: center; gap: 16px; }
-    .callout__tag { flex: none; }
   }
   @media (min-width: 960px) {
     .price__top { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; }
     .price__figure h2 { font-size: clamp(64px, 9.6vw, 148px); }
   }
 
-  /* ===================================================================== */
-  /* 8. 06 · FILTRO (BONE)                                                 */
-  /* ===================================================================== */
-  .fit { padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--ink); background: var(--bone); }
-  .fit__split { display: grid; gap: 36px; }
-  .fit__col { display: grid; gap: 20px; align-content: start; }
-  .fit__label { font-family: var(--display); font-size: clamp(28px, 3.6vw, 40px); font-stretch: 80%; font-weight: 760; letter-spacing: -0.04em; line-height: 1; }
-  .fit__col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
-  .fit__col li { padding-left: 18px; border-left: 4px solid var(--lime); font-size: 17px; color: rgba(19, 17, 24, 0.86); }
-  .fit__col--no li { border-left-color: var(--coral); color: rgba(19, 17, 24, 0.72); }
-
-  @media (min-width: 840px) {
-    .fit__split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-    .fit__col--yes { padding-right: 44px; }
-    .fit__col--no { padding-left: 44px; border-left: 1px solid rgba(19, 17, 24, 0.22); }
-  }
 
   /* ===================================================================== */
-  /* 9. 07 · PREGUNTAS FRECUENTES (INK)                                    */
+  /* 6. PREGUNTAS (INK)                                                    */
   /* ===================================================================== */
   .faq { display: grid; gap: 36px; padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--bone); background: var(--ink); }
   .faq__head { display: grid; gap: 16px; align-content: start; }
@@ -2335,21 +1146,14 @@ const jsonLd = {
     .faq__head { position: sticky; top: 96px; align-self: start; }
   }
 
+
   /* ===================================================================== */
-  /* 10. 08 · AGENDA TU DIAGNÓSTICO (INK + BONE CARD)                      */
+  /* 7. FORMULARIO (INK + BONE CARD)                                       */
   /* ===================================================================== */
   .book { display: grid; gap: clamp(32px, 5vw, 64px); padding: clamp(64px, 9vw, 120px) var(--gutter); color: var(--bone); background: var(--ink); border-top: 1px solid rgba(255, 248, 234, 0.16); }
   .book__head { display: grid; gap: 18px; align-content: start; max-width: 560px; }
   .book__head h2 { font-size: clamp(42px, 6.2vw, 82px); }
   .book__lead { font-size: 17px; color: rgba(255, 248, 234, 0.82); }
-  .book__facts { margin: 12px 0 0; border-top: 1px solid rgba(255, 248, 234, 0.18); }
-  .book__facts div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255, 248, 234, 0.18); }
-  .book__facts dt { font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 248, 234, 0.72); }
-  .book__facts dd { margin: 0; font-family: var(--data); font-size: 12px; color: var(--bone); text-align: right; }
-  @media (max-width: 480px) {
-    .book__facts div { flex-direction: column; gap: 4px; }
-    .book__facts dd { text-align: left; }
-  }
   .book__panel { min-width: 0; }
 
   .diag-form, .confirm-box { display: grid; gap: 18px; padding: clamp(22px, 3.5vw, 36px); color: var(--ink); background: var(--bone); border-top: 6px solid var(--lime); }
@@ -2360,16 +1164,15 @@ const jsonLd = {
   .field { display: grid; gap: 6px; }
   .field > span, .field-group legend { font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
   .field em { font-style: normal; color: var(--coral); }
-  .field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 11px 14px; color: var(--ink); background: #ffffff; font: inherit; font-size: 15px; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; }
+  .field input, .field textarea, .field select { width: 100%; min-height: 46px; padding: 11px 14px; color: var(--ink); background: #ffffff; font: inherit; font-size: 16px; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; }
   .field textarea { min-height: 92px; resize: vertical; }
   .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
 
   .field-group { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; }
-  .modality-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  @media (min-width: 560px) { .modality-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .modality-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .modality-pill { position: relative; cursor: pointer; }
   .modality-pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .modality-pill span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; text-align: center; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); background: #ffffff; border: 1.5px solid rgba(19, 17, 24, 0.35); transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  .modality-pill span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 6px; text-align: center; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); background: #ffffff; border: 1.5px solid rgba(19, 17, 24, 0.35); transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
   .modality-pill input:checked + span { color: var(--lime); background: var(--ink); border-color: var(--ink); }
   .modality-pill input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 
@@ -2381,21 +1184,9 @@ const jsonLd = {
   .diag-submit:hover { color: var(--lime); background: var(--ink); }
   .diag-submit:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 
-  .confirm-box__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .confirm-box__status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
   .confirm-box__status span { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: inset 0 0 0 3px var(--lime); }
-  .confirm-box__edit { background: transparent; border: 0; padding: 4px 0; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: underline; cursor: pointer; }
-  .confirm-box__preview { margin: 0; padding: 18px; background: var(--ink); color: var(--bone); font-family: var(--data); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; border: 2px solid var(--ink); }
-  .confirm-box__actions { display: grid; gap: 10px; }
-  @media (min-width: 560px) { .confirm-box__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 14px; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; text-align: center; transition: background-color 0.2s ease, color 0.2s ease; }
-  .act--lime { color: var(--ink); background: var(--lime); }
-  .act--lime:hover { color: var(--lime); background: var(--ink); }
-  .act--ink { color: var(--bone); background: var(--ink); }
-  .act--ink:hover { color: var(--ink); background: var(--purple); }
-  .act--ghost { color: var(--ink); background: #ffffff; }
-  .act--ghost:hover { background: var(--bone-muted); }
 
   .confirm-box__note { font-family: var(--data); font-size: 11px; color: rgba(19, 17, 24, 0.72); }
   .confirm-box__note span { color: var(--ink); font-weight: 600; }
@@ -2404,8 +1195,33 @@ const jsonLd = {
     .book { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
   }
 
+
+  .diag-form__honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .diag-form__note { font-family: var(--data); font-size: 11px; line-height: 1.5; color: rgba(19, 17, 24, 0.74); }
+  .diag-submit[disabled] { opacity: 0.6; cursor: progress; }
+  .check-box a { text-decoration: underline; text-underline-offset: 2px; }
+  .field [aria-invalid='true'] { border-color: #b3261e; border-width: 2px; }
+  .form-error { line-height: 1.5; }
+  .form-error :global(a) { color: inherit; text-decoration: underline; }
+  .fallback { display: grid; gap: 14px; padding: 16px; color: var(--ink); background: #ffffff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--coral); font-size: 15px; line-height: 1.5; }
+  .fallback[hidden] { display: none; }
+  .fallback:focus { outline: none; }
+  .fallback p span { font-family: var(--data); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .fallback__text { width: 100%; min-height: 132px; padding: 10px 12px; color: var(--ink); background: var(--bone); font: inherit; font-size: 16px; line-height: 1.45; border: 1.5px solid rgba(19, 17, 24, 0.45); border-radius: 0; resize: vertical; }
+  .field small { font-size: 12px; color: rgba(19, 17, 24, 0.72); }
+  .fallback__actions { display: grid; gap: 10px; }
+  @media (min-width: 520px) { .fallback__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 14px; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .act--ink, a.act--ink { color: var(--bone); background: var(--ink); }
+  .act--ink:hover, a.act--ink:hover { color: var(--ink); background: var(--lime); }
+  .act--ghost { color: var(--ink); background: #ffffff; }
+  .act--ghost:hover { background: var(--bone-muted); }
+  .confirm-box h3 { font-size: clamp(28px, 3.2vw, 40px); }
+  .confirm-box p:not(.confirm-box__note) { font-size: 17px; }
+  .confirm-box:focus { outline: none; }
+
   /* ===================================================================== */
-  /* 11. FOOTER                                                            */
+  /* 8. FOOTER                                                             */
   /* ===================================================================== */
   .impl-foot { display: grid; gap: 24px; padding: 36px var(--gutter) 48px; background: var(--ink); border-top: 1px solid rgba(255, 248, 234, 0.14); }
   .impl-foot__brand p { margin-top: 8px; font-size: 14px; color: rgba(255, 248, 234, 0.78); }
@@ -2421,145 +1237,88 @@ const jsonLd = {
     .impl-foot__copy { text-align: right; }
   }
 
+
+  /* ===================================================================== */
+  /* CELULAR: MÁS COMPACTO                                                 */
+  /* ===================================================================== */
+  .step__body .step__when {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 859px) {
+    .step { grid-template-columns: 58px minmax(0, 1fr); column-gap: 16px; padding: 20px 0; }
+    .step__index { align-self: start; justify-content: center; padding: 12px 6px; }
+    .step__index span { font-size: 30px; }
+    .step__index small { display: none; }
+    .step__body { padding: 0; gap: 8px; }
+    .step__body .step__when {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      color: rgba(255, 248, 234, 0.72);
+      font-family: var(--data);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .step__body h3 { font-size: 25px; }
+    .step__body p:not(.step__when) { font-size: 15px; }
+  }
+  @media (max-width: 560px) {
+    .examples-sec, .process, .workshop, .price, .faq, .book { padding-block: 52px; }
+    .section-head { margin-bottom: 26px; }
+    .example-card { padding: 18px; gap: 9px; }
+    .workshop__intro { gap: 18px; margin-bottom: 30px; }
+    .workshop__text { font-size: 16px; }
+    .receipt { padding: 18px; gap: 10px; }
+    .receipt strong { font-size: 36px; }
+    .receipt small { padding-top: 10px; font-size: 13px; }
+    .faq { gap: 24px; }
+  }
+
   /* ===================================================================== */
   /* REDUCED MOTION                                                        */
   /* ===================================================================== */
   @media (prefers-reduced-motion: reduce) {
     :global(html) { scroll-behavior: auto; }
-    .hero { height: auto; }
-    .hero__sticky { position: static; height: auto; min-height: 100svh; }
-    .hero__moment { position: static; display: none; opacity: 1; transform: none; }
-    .hero__moment--final { display: flex; pointer-events: auto; }
-    .hero__controls { display: none; }
-    .status-pill__dot, .am__scanner, .am__pulse, .nav-shell__action::after { animation: none; }
-    .agent-machine, .am__trace, .am__loop, .am__node, .am__core, .am__label { transition: none; }
+    .nav-shell__action::after { animation: none; }
     [data-reveal-card].is-motion-ready { opacity: 1; transform: none; transition: none; }
     .receipt, .btn, .faq-content, .faq-icon { transition: none; transform: none !important; }
   }
 </style>
 
 <script>
-  const CONTACT_EMAIL = 'omaraalvarezo@gmail.com';
-  const IMPLEMENTATION_PRICE = 2900000;
+  import { CONTACT_EMAIL } from '../lib/consulting';
+  import {
+    implementacionMessage,
+    implementacionSubject,
+    validateImplementacion,
+    type ImplementacionInput,
+  } from '../lib/implementacion';
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // -------------------------------------------------------------------
-  // 0. ANIMATED SCROLL STORY HERO (PHASES 0 -> 3)
-  // -------------------------------------------------------------------
+  // La navegación se compacta al bajar.
   const siteHeader = document.querySelector<HTMLElement>('[data-site-header]');
-  const hero = document.querySelector<HTMLElement>('[data-hero-scroll]');
-  const machine = document.querySelector<HTMLElement>('[data-agent-machine]');
-  const amStatus = document.querySelector<HTMLElement>('[data-am-status]');
-  const amMetric = document.querySelector<HTMLElement>('[data-am-metric]');
-  const amInput = document.querySelector<HTMLElement>('[data-am-input]');
-  const mobileStatus = document.querySelector<HTMLElement>('[data-mobile-status]');
-  const mobileMetric = document.querySelector<HTMLElement>('[data-mobile-metric]');
-  const phaseLabel = document.querySelector<HTMLElement>('[data-phase-label]');
-  const stepButtons = document.querySelectorAll<HTMLButtonElement>('[data-jump-phase]');
-
-  const phaseMeta: ReadonlyArray<[string, string, string, string]> = [
-    ['chat en blanco', 'FUGA / 6–12 H POR SEMANA', 'ENTRA / EXCEL · CORREOS · REPORTES', '01 / CHAT EN BLANCO'],
-    ['fuga activa', 'COSTO / ~$2.4M COP AL MES', 'REPITES / CONTEXTO DESDE CERO', '02 / LA TRAMPA DEL CHAT'],
-    ['entorno listo', 'CAMBIO / DE CHAT A AGENTES', 'CARGA / TU CONTEXTO Y ARCHIVOS', '03 / MECANISMO AGÉNTICO'],
-    ['3 flujos vivos', 'GARANTÍA / OPERANDO EN 3 SEM', 'RESULTADO / HORAS DE VUELTA', '04 / SISTEMA EN OPERACIÓN'],
-  ];
-
-  let currentPhase = -1;
-  let heroVisible = true;
-  let frame = 0;
-
-  function setPhase(next: number): void {
-    if (!hero || next === currentPhase) return;
-    currentPhase = next;
-    hero.dataset.phase = String(next);
-    if (machine) machine.dataset.phase = String(next);
-    const meta = phaseMeta[next] || phaseMeta[0];
-    if (amStatus) amStatus.textContent = meta[0];
-    if (amMetric) amMetric.textContent = meta[1];
-    if (amInput) amInput.textContent = meta[2];
-    if (mobileStatus) mobileStatus.textContent = meta[0];
-    if (mobileMetric) mobileMetric.textContent = meta[1];
-    if (phaseLabel) phaseLabel.textContent = meta[3];
-    stepButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', Number(btn.dataset.jumpPhase) === next);
-    });
+  if (siteHeader) {
+    const condense = () => {
+      siteHeader.dataset.condensed = String(window.scrollY > 44);
+    };
+    window.addEventListener('scroll', condense, { passive: true });
+    condense();
   }
 
-  function updateHero(): void {
-    frame = 0;
-    if (!hero || !heroVisible) return;
-
-    if (reducedMotion.matches) {
-      hero.style.setProperty('--hero-progress', '1');
-      setPhase(3);
-      return;
-    }
-
-    const rect = hero.getBoundingClientRect();
-    const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, -rect.top / distance));
-    const phase = progress < 0.22 ? 0 : progress < 0.48 ? 1 : progress < 0.74 ? 2 : 3;
-    hero.style.setProperty('--hero-progress', progress.toFixed(3));
-    setPhase(phase);
-  }
-
-  function requestHeroUpdate(): void {
-    if (!frame) frame = window.requestAnimationFrame(updateHero);
-    if (siteHeader) siteHeader.dataset.condensed = String(window.scrollY > 44);
-  }
-
-  if (hero) {
-    const heroObserver = new IntersectionObserver(
-      ([entry]) => {
-        heroVisible = entry.isIntersecting;
-        if (heroVisible) requestHeroUpdate();
-      },
-      { rootMargin: '20% 0px' },
-    );
-    heroObserver.observe(hero);
-    window.addEventListener('scroll', requestHeroUpdate, { passive: true });
-    window.addEventListener('resize', requestHeroUpdate, { passive: true });
-    reducedMotion.addEventListener?.('change', requestHeroUpdate);
-    requestHeroUpdate();
-
-    // Jump directly to any story phase when clicking chapter buttons
-    stepButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = Number(btn.dataset.jumpPhase || 0);
-        const ratios = [0, 0.34, 0.6, 0.92];
-        const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
-        const top = hero.getBoundingClientRect().top + window.scrollY + distance * (ratios[target] ?? 0);
-        window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-      });
-    });
-
-    // Keyboard safety: focus on Phase 3 CTA brings hero cleanly to Phase 3
-    hero.addEventListener('focusin', (event) => {
-      if (currentPhase === 3 || !(event.target instanceof Element)) return;
-      if (!event.target.closest('[data-moment="3"]')) return;
-      const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
-      const top = hero.getBoundingClientRect().top + window.scrollY + distance * 0.92;
-      window.scrollTo({ top, behavior: 'instant' });
-      setPhase(3);
-    });
-  }
-
-  // Subtle pointer glow on Agent Machine
-  if (machine && window.matchMedia('(pointer: fine)').matches && !reducedMotion.matches) {
-    machine.addEventListener(
-      'pointermove',
-      (event) => {
-        const rect = machine.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        machine.style.setProperty('--pointer-x', `${x.toFixed(1)}%`);
-        machine.style.setProperty('--pointer-y', `${y.toFixed(1)}%`);
-      },
-      { passive: true },
-    );
-  }
-
-  // Progressive scroll-reveal for chapter cards
+  // Los bloques aparecen al entrar en pantalla. Sin JS o con movimiento reducido ya están visibles.
   const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal-card]');
   if (revealNodes.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
     revealNodes.forEach((node) => node.classList.add('is-motion-ready'));
@@ -2579,88 +1338,17 @@ const jsonLd = {
     });
   }
 
-  // -------------------------------------------------------------------
-  // 1. INTERACTIVE ROI CALCULATOR
-  // -------------------------------------------------------------------
-  function formatCOP(amount: number): string {
-    return '$' + Math.round(amount).toLocaleString('es-CO');
-  }
-
-  const hoursSlider = document.getElementById('hoursSlider') as HTMLInputElement | null;
-  const rateSlider = document.getElementById('rateSlider') as HTMLInputElement | null;
-  const hoursDisplay = document.getElementById('hoursDisplay');
-  const rateDisplay = document.getElementById('rateDisplay');
-  const monthlyHoursOut = document.getElementById('monthlyHoursOut');
-  const workdaysOut = document.getElementById('workdaysOut');
-  const monthlyLeakOut = document.getElementById('monthlyLeakOut');
-  const annualLeakOut = document.getElementById('annualLeakOut');
-  const paybackOut = document.getElementById('paybackOut');
-
-  function updateROI(): void {
-    if (
-      !hoursSlider ||
-      !rateSlider ||
-      !hoursDisplay ||
-      !rateDisplay ||
-      !monthlyHoursOut ||
-      !monthlyLeakOut ||
-      !annualLeakOut ||
-      !paybackOut
-    ) {
-      return;
-    }
-
-    const weeklyHours = Number(hoursSlider.value);
-    const hourlyRate = Number(rateSlider.value);
-
-    const monthlyHours = weeklyHours * 4;
-    const workdays = monthlyHours / 8;
-    const monthlyLeak = monthlyHours * hourlyRate;
-    const annualLeak = monthlyLeak * 12;
-    const paybackMonths = IMPLEMENTATION_PRICE / monthlyLeak;
-
-    hoursDisplay.textContent = `${weeklyHours} h/sem`;
-    rateDisplay.textContent = formatCOP(hourlyRate);
-    monthlyHoursOut.textContent = `${monthlyHours} h`;
-    if (workdaysOut) {
-      const daysLabel = Number.isInteger(workdays) ? String(workdays) : workdays.toFixed(1);
-      workdaysOut.textContent =
-        workdays === 1 ? '1 jornada laboral completa' : `${daysLabel} jornadas laborales completas`;
-    }
-    monthlyLeakOut.textContent = formatCOP(monthlyLeak);
-    annualLeakOut.textContent = formatCOP(annualLeak);
-
-    if (paybackMonths < 1) {
-      const weeks = Math.max(1, Math.round(paybackMonths * 4));
-      paybackOut.textContent = `~${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
-    } else {
-      paybackOut.textContent = `~${paybackMonths.toFixed(1)} meses`;
-    }
-  }
-
-  if (hoursSlider && rateSlider) {
-    hoursSlider.addEventListener('input', updateROI);
-    rateSlider.addEventListener('input', updateROI);
-    updateROI();
-  }
-
-  // -------------------------------------------------------------------
-  // 2. ACCESSIBLE FAQ ACCORDION
-  // -------------------------------------------------------------------
+  // Preguntas: una abierta a la vez.
   const faqItems = document.querySelectorAll<HTMLElement>('.faq-item');
   faqItems.forEach((item) => {
     const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
     if (!trigger) return;
-
     trigger.addEventListener('click', () => {
       const isOpen = item.getAttribute('data-open') === 'true';
-
       faqItems.forEach((other) => {
         other.setAttribute('data-open', 'false');
-        const otherBtn = other.querySelector<HTMLButtonElement>('.faq-trigger');
-        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        other.querySelector<HTMLButtonElement>('.faq-trigger')?.setAttribute('aria-expanded', 'false');
       });
-
       if (!isOpen) {
         item.setAttribute('data-open', 'true');
         trigger.setAttribute('aria-expanded', 'true');
@@ -2668,125 +1356,193 @@ const jsonLd = {
     });
   });
 
-  // -------------------------------------------------------------------
-  // 3. DIAGNOSTIC FORM & SUMMARY GENERATOR
-  // -------------------------------------------------------------------
-  const form = document.getElementById('diagnosticForm') as HTMLFormElement | null;
-  const formError = document.getElementById('formError');
-  const confirmationBox = document.getElementById('confirmationBox');
-  const summaryPreview = document.getElementById('summaryPreview');
-  const whatsappBtn = document.getElementById('whatsappBtn') as HTMLAnchorElement | null;
-  const emailBtn = document.getElementById('emailBtn') as HTMLAnchorElement | null;
-  const copyBtn = document.getElementById('copyBtn') as HTMLButtonElement | null;
-  const copyBtnText = document.getElementById('copyBtnText');
-  const editFormBtn = document.getElementById('editFormBtn') as HTMLButtonElement | null;
+  // Formulario: valida con las mismas reglas del servidor y envía a POST /api/implementacion.
+  const form = document.querySelector<HTMLFormElement>('#solicitud-curso');
+  const errorNode = document.querySelector<HTMLElement>('#solicitud-error');
+  const successNode = document.querySelector<HTMLElement>('[data-solicitud-ok]');
+  const fallbackNode = document.querySelector<HTMLElement>('[data-solicitud-respaldo]');
+  const fallbackMailto = fallbackNode?.querySelector<HTMLAnchorElement>('[data-respaldo-mailto]');
+  const fallbackCopy = fallbackNode?.querySelector<HTMLButtonElement>('[data-respaldo-copiar]');
+  const fallbackArea = fallbackNode?.querySelector<HTMLTextAreaElement>('[data-respaldo-texto]');
+  // Marca el sitio del mensaje de error: al mostrarlo se mueve junto al campo y luego vuelve aquí.
+  const errorHome = document.createComment('solicitud-error');
+  errorNode?.before(errorHome);
+  const COPY_LABEL = 'Copiar el mensaje';
+  let fallbackText = '';
+  const submitButton = form?.querySelector<HTMLButtonElement>('.diag-submit');
+  const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
+  const DEFAULT_LABEL = 'Enviar solicitud';
+  const REQUEST_TIMEOUT_MS = 20_000;
+  // Algunos clientes de correo cortan los enlaces mailto largos; dejamos margen.
+  const MAILTO_MAX_LENGTH = 1_900;
+  const ERROR_ID = 'solicitud-error';
+  let inFlight = false;
 
-  const whatsappNumber = form?.dataset.whatsapp || '';
-  let currentSummaryText = '';
+  type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  type FieldName = keyof ImplementacionInput | 'accepted';
 
-  if (form && formError && confirmationBox && summaryPreview && whatsappBtn && emailBtn) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+  function readFields(): Record<string, unknown> {
+    const data = new FormData(form!);
+    const get = (key: string) => String(data.get(key) || '').trim();
+    return {
+      name: get('name'),
+      email: get('email'),
+      phone: get('phone'),
+      business: get('business'),
+      tasks: get('tasks'),
+      tool: get('tool'),
+      modality: get('modality'),
+      workshop: data.get('workshop') === 'on',
+      accepted: data.get('accepted') === 'on',
+      website: get('website'),
+    };
+  }
 
-      const nameInput = document.getElementById('clientName') as HTMLInputElement | null;
-      const companyInput = document.getElementById('clientCompany') as HTMLInputElement | null;
-      const tasksInput = document.getElementById('clientTasks') as HTMLTextAreaElement | null;
-      const toolSelect = document.getElementById('clientTool') as HTMLSelectElement | null;
-      const modalityEl = form.querySelector<HTMLInputElement>('input[name="modality"]:checked');
-      const workshopCheckbox = document.getElementById('workshopCredit') as HTMLInputElement | null;
+  function clearError() {
+    if (!form || !errorNode) return;
+    errorNode.hidden = true;
+    errorNode.textContent = '';
+    errorHome.after(errorNode);
+    if (fallbackNode) fallbackNode.hidden = true;
+    form.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((node) => {
+      node.removeAttribute('aria-invalid');
+      node.removeAttribute('aria-describedby');
+    });
+  }
 
-      const name = nameInput?.value.trim() || '';
-      const company = companyInput?.value.trim() || '';
-      const tasks = tasksInput?.value.trim() || '';
-      const tool = toolSelect?.value || 'ChatGPT';
-      const modality = modalityEl ? modalityEl.value : 'Presencial en Arkhē, Cúcuta';
-      const hasWorkshopCredit = Boolean(workshopCheckbox?.checked);
+  function showError(message: string, field?: FieldName) {
+    if (!form || !errorNode) return;
+    errorNode.textContent = message;
+    errorNode.hidden = false;
+    const control = field ? form.querySelector<Control>(`[name="${field}"]`) : null;
+    // En celular el botón queda lejos del campo: el mensaje se pone justo debajo de lo que falla.
+    const host = control
+      ? (control.closest('.diag-form__row') ?? control.closest('.field, .field-group, .check-box'))
+      : null;
+    if (host) host.after(errorNode);
+    else errorHome.after(errorNode);
+    if (control) {
+      control.setAttribute('aria-invalid', 'true');
+      control.setAttribute('aria-describedby', ERROR_ID);
+      control.focus();
+    }
+  }
 
-      if (!name || !company || !tasks) {
-        formError.hidden = false;
-        return;
+  function mailtoFor(value: ImplementacionInput): string {
+    const base = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(implementacionSubject(value))}&body=`;
+    const build = (tasks: string) => base + encodeURIComponent(implementacionMessage({ ...value, tasks }));
+    // Recorta solo el texto libre (por punto de código) hasta que el enlace quepa.
+    let tasks = Array.from(value.tasks);
+    let href = build(tasks.join(''));
+    while (href.length > MAILTO_MAX_LENGTH && tasks.length > 0) {
+      tasks = tasks.slice(0, Math.max(0, tasks.length - 60));
+      href = build(`${tasks.join('')}… (pega aquí el resto)`);
+    }
+    return href;
+  }
+
+  // El servidor no pudo enviar: el mensaje va escrito para abrirlo en el correo o copiarlo.
+  // (Los navegadores internos de TikTok e Instagram no siempre abren `mailto:`; copiar siempre sirve.)
+  function showFallback(value: ImplementacionInput) {
+    if (!fallbackNode) return;
+    fallbackText = `Para: ${CONTACT_EMAIL}\nAsunto: ${implementacionSubject(value)}\n\n${implementacionMessage(value)}`;
+    if (fallbackMailto) fallbackMailto.href = mailtoFor(value);
+    if (fallbackArea) fallbackArea.value = fallbackText;
+    if (fallbackCopy) fallbackCopy.textContent = COPY_LABEL;
+    fallbackNode.hidden = false;
+    fallbackNode.focus();
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
       }
-      formError.hidden = true;
-
-      const isTeam = modality.includes('Equipo');
-      const priceNote = isTeam
-        ? '$4.800.000 COP (Modalidad equipo hasta 3 personas)'
-        : hasWorkshopCredit
-          ? '$2.650.000 COP (con abono de $250.000 por taller en Arkhē)'
-          : '$2.900.000 COP (pago único · 50/50)';
-
-      currentSummaryText = [
-        'Hola Omar, quiero agendar el diagnóstico de 15 min para la Implementación 1:1 de IA Agéntica.',
-        '',
-        `• Nombre: ${name}`,
-        `• Empresa / Actividad: ${company}`,
-        `• Tareas que más tiempo me quitan: ${tasks}`,
-        `• Herramienta actual: ${tool}`,
-        `• Modalidad preferida: ${modality}`,
-        `• Referencia de inversión: ${priceNote}`,
-      ].join('\n');
-
-      summaryPreview.textContent = currentSummaryText;
-
-      const encodedText = encodeURIComponent(currentSummaryText);
-      whatsappBtn.href = whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodedText}`
-        : `https://wa.me/?text=${encodedText}`;
-
-      const mailSubject = encodeURIComponent(`Diagnóstico 15 min — Implementación 1:1 IA (${name})`);
-      emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${encodedText}`;
-
-      form.hidden = true;
-      confirmationBox.hidden = false;
-      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    } catch {
+      // Sin permiso de portapapeles: se copia desde el cuadro visible.
+    }
+    if (!fallbackArea) return false;
+    // setSelectionRange sí selecciona en iOS; si aun así no copia, el texto queda marcado para copiarlo a mano.
+    fallbackArea.focus();
+    fallbackArea.setSelectionRange(0, fallbackArea.value.length);
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
   }
 
-  if (editFormBtn && form && confirmationBox) {
-    editFormBtn.addEventListener('click', () => {
-      confirmationBox.hidden = true;
-      form.hidden = false;
-    });
+  fallbackCopy?.addEventListener('click', async () => {
+    if (!fallbackText) return;
+    const copied = await copyText(fallbackText);
+    fallbackCopy.textContent = copied ? 'Copiado: pégalo en tu correo' : 'Quedó marcado: cópialo a mano';
+    window.setTimeout(() => {
+      fallbackCopy.textContent = COPY_LABEL;
+    }, 2600);
+  });
+
+  function setBusy(busy: boolean) {
+    inFlight = busy;
+    form?.setAttribute('aria-busy', busy ? 'true' : 'false');
+    if (submitButton) submitButton.disabled = busy;
+    if (submitLabel) submitLabel.textContent = busy ? 'Enviando…' : DEFAULT_LABEL;
   }
 
-  if (copyBtn && copyBtnText) {
-    copyBtn.addEventListener('click', async () => {
-      if (!currentSummaryText) return;
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(currentSummaryText);
-        } else {
-          const textarea = document.createElement('textarea');
-          textarea.value = currentSummaryText;
-          textarea.setAttribute('readonly', '');
-          textarea.style.position = 'absolute';
-          textarea.style.left = '-9999px';
-          document.body.appendChild(textarea);
-          textarea.select();
-          document.execCommand('copy');
-          document.body.removeChild(textarea);
+  form?.addEventListener('input', () => {
+    if ((errorNode && !errorNode.hidden) || (fallbackNode && !fallbackNode.hidden)) clearError();
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (inFlight || !form) return;
+    clearError();
+
+    const fields = readFields();
+    const result = validateImplementacion(fields);
+    if (!result.ok) {
+      showError(result.error, result.field);
+      return;
+    }
+
+    setBusy(true);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const response = await fetch('/api/implementacion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+        signal: controller.signal,
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        field?: FieldName;
+        fallbackEmail?: string;
+      };
+
+      if (response.ok && data.ok === true) {
+        form.hidden = true;
+        if (successNode) {
+          successNode.hidden = false;
+          successNode.focus();
+          successNode.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
         }
-
-        copyBtnText.textContent = '¡Resumen copiado!';
-        setTimeout(() => {
-          copyBtnText.textContent = 'Copiar resumen';
-        }, 2200);
-      } catch {
-        const textarea = document.createElement('textarea');
-        textarea.value = currentSummaryText;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'absolute';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-
-        copyBtnText.textContent = '¡Resumen copiado!';
-        setTimeout(() => {
-          copyBtnText.textContent = 'Copiar resumen';
-        }, 2200);
+      } else if (response.status === 400 && data.field && data.error) {
+        showError(data.error, data.field);
+      } else if (response.status === 429 && data.error) {
+        // Demasiados envíos desde esa conexión: se explica y se deja la salida por correo.
+        showError(data.error);
+        showFallback(result.value);
+      } else {
+        showFallback(result.value);
       }
-    });
-  }
+    } catch {
+      showFallback(result.value);
+    } finally {
+      window.clearTimeout(timer);
+      setBusy(false);
+    }
+  });
 </script>

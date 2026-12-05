@@ -136,7 +136,7 @@ ${trends.map((entry) => line(entry.data.title, trendPath(entry.id), entry.data.d
 ## Opcional
 
 - [RSS](${SITE}/herramientas-ia/rss.xml): novedades de las guías.
-- [Implementación 1:1 de IA Agéntica](${SITE}/implementacion): sprint privado de 3 semanas para dejar 3 flujos agénticos operando sobre archivos reales del negocio.
+- [Curso uno a uno de IA](${SITE}/implementacion): 3 semanas uno a uno con Omar para dejar 3 tareas del negocio funcionando con IA sobre archivos reales. Presencial en Cúcuta o virtual.
 - [Lista de espera](${SITE}/#contacto): instalaciones y sesiones no están abiertas hoy; anotarse no tiene costo ni compromiso.
 `;
 

@@ -257,6 +257,49 @@ y no cambian el cobro. Contrato en `wiki/decisiones/directorio-herramientas-ia.m
   Lógica en `src/lib/short-links-core.mjs`. Un slug nuevo no puede chocar con una ruta de
   `src/pages` (lo prueba `tests/short-links.test.ts`).
 
+## `/implementacion`: curso uno a uno
+
+Página propia, fuera de la escalera: vende tiempo de Omar. La publicó Omar el 2026-12-03 y se
+recortó el 2026-12-04 (spec `docs/superpowers/specs/2026-12-04-implementacion-corta-design.md`).
+Es el destino de quien comenta UNO A UNO en TikTok e Instagram.
+
+**Ojo:** el home y la lista de espera siguen diciendo "Hoy no estoy tomando instalaciones ni
+sesiones". Si eso se alinea con esta página lo decide Omar; no cambiar ninguno de los dos por cuenta
+propia.
+
+| Qué | Valor |
+|---|---|
+| Oferta | 3 semanas, 3 sesiones privadas de 2 h, 3 tareas del negocio funcionando con IA, guía personal y 30 días de soporte. Presencial en Arkhē (Cúcuta) o virtual |
+| Precios | `src/lib/implementacion.ts` → `IMPL_PRICE`: individual $2.900.000 (50/50), equipo de hasta 3 $4.800.000, abono del taller de Arkhē $250.000. La página, el JSON-LD y el correo los leen de ahí |
+| Cifras | Solo `publicRecibo('cotizacion-minutos')` y `publicRecibo('pl-arkhe')`, con su línea de origen |
+| Contacto | **Solo por correo** (Omar, 2026-12-04): el número de Omar no aparece y no hay botón de WhatsApp. El soporte de 30 días por WhatsApp es de la oferta a clientes y se queda |
+
+Invariantes del formulario `#solicitud-curso` → `POST /api/implementacion` → Resend → correo de Omar:
+
+1. Mismas reglas en el navegador y en el servidor: `validateImplementacion()`. Campos: nombre,
+   correo, WhatsApp opcional del visitante, empresa o actividad, tareas (20 a 600 caracteres),
+   herramienta, modalidad, abono del taller y autorización de datos. Omar pidió conservar todos los
+   campos: la fricción filtra a quien de verdad está interesado.
+2. Mismas defensas que `/api/contacto`: JSON exacto, origen, 16 kB, honeypot `website`, 5 envíos por
+   hora por IP (`rl:implementacion`), 503 sin `RESEND_API_KEY` y 502 si Resend falla, los dos con
+   `fallbackEmail`. Remitente, destino y `reply_to` iguales a la lista de espera.
+3. El envío normal va por `fetch`: los navegadores internos de TikTok e Instagram no siempre abren
+   `mailto:`. Si el servidor no pudo enviar (503, 502, red o 429), aparece el respaldo con el mensaje
+   ya escrito en un cuadro visible y dos botones, "Abrir mi correo" y "Copiar el mensaje". El
+   formulario no borra lo escrito. La llave de correo se revisa antes del rate limit: sin llave no
+   se gasta el cupo de la conexión.
+4. La oferta va en la primera pantalla del celular (promesa, precio y botón). No vuelven la historia
+   con scroll, la calculadora, "cupos limitados" ni cifras sin fuente.
+5. El error de validación se muestra junto al campo que falla (en celular el botón queda lejos) y
+   los campos van a 16 px para que iOS no haga zoom al enfocar.
+
+**Pendiente de Omar (2026-12-04):** producción no tiene `RESEND_API_KEY` (`vercel env ls`). Mientras
+falte, este endpoint y `/api/contacto` responden 503 y todo visitante ve el respaldo. Al ponerla hay
+que redesplegar y hacer un envío real de prueba. También falta sumar este formulario a la tabla de
+`/privacidad` (texto legal: lo decide Omar).
+
+---
+
 ## Medición
 
 Vercel Web Analytics por el mismo origen (`/_vercel/insights`, sin tocar la CSP). `<Analytics />`
@@ -290,9 +333,11 @@ src/
 │   ├── sistemas/index.astro            ← oficios con sistema + "anótate" para el tuyo
 │   ├── sistemas/[slug].astro           ← página de venta (colección sistemas)
 │   ├── sistemas/pedido/[orderId].astro ← pedido del comprador (cookie o ?t=)
+│   ├── implementacion.astro            ← curso uno a uno (reglas y precios en lib/implementacion.ts)
 │   ├── terminos.astro · privacidad.astro
 │   └── api/
 │       ├── contacto.ts                 ← lista de espera → Resend → correo de Omar
+│       ├── implementacion.ts           ← solicitud del curso uno a uno → Resend → correo de Omar
 │       └── herramientas/
 │           ├── kit-checkout.ts         ← checkout del kit y del sistema
 │           ├── evento.ts               ← webhook Wompi (directorio, kit y sistema)
@@ -433,7 +478,7 @@ npm run sistema:avisar-videos [-- --send]
   --audit-level=moderate` en verde.
 - [ ] Hero llega a `data-phase="3"` con scroll y muestra el estado final con reduced motion.
 - [ ] Sin overflow horizontal a 390 px y 1440 px en `/`, `/sistemas`, `/sistemas/detailing`,
-  `/tiktok`, `/terminos` y `/privacidad`.
+  `/tiktok`, `/implementacion`, `/terminos` y `/privacidad`.
 - [ ] Las cuatro piezas conservan coral/púrpura/cobalto/lima en el home y en la página de venta.
 - [ ] Ningún precio escrito a mano: todo sale de `getProduct()`/`LADDER`. Ninguna mención de la sesión
   de 120 minutos ni del 4C en el home, el JSON-LD o la OG.
@@ -458,6 +503,10 @@ npm run sistema:avisar-videos [-- --send]
 
 ## Changelog breve
 
+- **2026.12.04 · `/implementacion` corta:** la página del curso uno a uno baja de 17,7 a unas 9
+  pantallas de celular y pone promesa, precio y botón en la primera. El formulario deja de armar un
+  mensaje para WhatsApp (salía sin número) y llega al correo de Omar por `POST /api/implementacion`.
+  Salen la historia con scroll, la calculadora, "cupos limitados" y las cifras sin fuente.
 - **2026.10.17 · v4.0:** el sitio vende "El sistema de Enzo · detailing" en preventa ($179.000,
   aprox. USD 55, garantía de 7 días) sobre la infraestructura del kit (`oa-kit-{producto}-*`). El home
   se recentra en la forma de operar de Omar, con recibos con fuente, la sección del sistema y la
