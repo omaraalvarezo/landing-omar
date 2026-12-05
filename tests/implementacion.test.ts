@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   IMPL_TASKS_MAX,
+  implementacionMessage,
   implementacionPriceNote,
   implementacionRows,
   implementacionSubject,
@@ -112,6 +113,17 @@ describe('nota de precio, filas y asunto', () => {
     });
     expect(rows['Tareas que más tiempo le quitan']).toContain('cotizaciones');
     expect(rows['Referencia de precio']).toContain('$2.900.000');
+  });
+
+  it('el mensaje de respaldo saluda y lleva todas las filas, listo para pegar en un correo', () => {
+    const result = validateImplementacion({ ...valid, workshop: true });
+    if (!result.ok) throw new Error('debía validar');
+    const message = implementacionMessage(result.value);
+    expect(message.startsWith('Hola Omar, quiero pedir la llamada de 15 minutos del curso uno a uno.')).toBe(true);
+    expect(message).toContain('Nombre: Ana Pérez');
+    expect(message).toContain('Correo: ana@example.com');
+    expect(message).toContain('Tareas que más tiempo le quitan: Armar cotizaciones en Excel');
+    expect(message).toContain('$2.650.000');
   });
 
   it('el asunto dice curso, modalidad y empresa, y no pasa de 160 caracteres', () => {

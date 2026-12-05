@@ -131,6 +131,15 @@ export function implementacionRows(value: ImplementacionInput): Array<[string, s
   ];
 }
 
+/** El mensaje completo en texto: va en el `mailto:` de respaldo y en «Copiar el mensaje». */
+export function implementacionMessage(value: ImplementacionInput): string {
+  return [
+    'Hola Omar, quiero pedir la llamada de 15 minutos del curso uno a uno.',
+    '',
+    ...implementacionRows(value).map(([label, cell]) => `${label}: ${cell}`),
+  ].join('\n');
+}
+
 export function implementacionSubject(value: ImplementacionInput): string {
   // Recorte por punto de código: partir un emoji deja un surrogate suelto.
   return Array.from(`Curso uno a uno · ${IMPL_MODALITY_LABELS[value.modality]} · ${value.business}`)

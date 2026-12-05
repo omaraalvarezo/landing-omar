@@ -513,6 +513,17 @@ const jsonLd = {
 
           <div id="solicitud-error" role="alert" class="form-error" hidden></div>
 
+          <div class="fallback" data-solicitud-respaldo role="status" tabindex="-1" hidden>
+            <p>
+              <strong>No pude enviarlo desde aquí.</strong> Tu mensaje ya está escrito: mándamelo
+              desde tu correo a <span>{CONTACT_EMAIL}</span>. Lo que pusiste sigue en el formulario.
+            </p>
+            <div class="fallback__actions">
+              <a class="act act--ink" data-respaldo-mailto href={`mailto:${CONTACT_EMAIL}`}>Abrir mi correo →</a>
+              <button type="button" class="act act--ghost" data-respaldo-copiar>Copiar el mensaje</button>
+            </div>
+          </div>
+
           <button type="submit" class="diag-submit">
             <span data-submit-label>Enviar solicitud</span>
             <span aria-hidden="true">→</span>
@@ -1190,6 +1201,17 @@ const jsonLd = {
   .field [aria-invalid='true'] { border-color: #b3261e; border-width: 2px; }
   .form-error { line-height: 1.5; }
   .form-error :global(a) { color: inherit; text-decoration: underline; }
+  .fallback { display: grid; gap: 14px; padding: 16px; color: var(--ink); background: #ffffff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--coral); font-size: 15px; line-height: 1.5; }
+  .fallback[hidden] { display: none; }
+  .fallback:focus { outline: none; }
+  .fallback p span { font-family: var(--data); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .fallback__actions { display: grid; gap: 10px; }
+  @media (min-width: 520px) { .fallback__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 14px; font-family: var(--data); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .act--ink, a.act--ink { color: var(--bone); background: var(--ink); }
+  .act--ink:hover, a.act--ink:hover { color: var(--ink); background: var(--lime); }
+  .act--ghost { color: var(--ink); background: #ffffff; }
+  .act--ghost:hover { background: var(--bone-muted); }
   .confirm-box h3 { font-size: clamp(28px, 3.2vw, 40px); }
   .confirm-box p:not(.confirm-box__note) { font-size: 17px; }
   .confirm-box:focus { outline: none; }
@@ -1260,7 +1282,7 @@ const jsonLd = {
 <script>
   import { CONTACT_EMAIL } from '../lib/consulting';
   import {
-    implementacionRows,
+    implementacionMessage,
     implementacionSubject,
     validateImplementacion,
     type ImplementacionInput,
@@ -1320,6 +1342,11 @@ const jsonLd = {
   const form = document.querySelector<HTMLFormElement>('#solicitud-curso');
   const errorNode = document.querySelector<HTMLElement>('#solicitud-error');
   const successNode = document.querySelector<HTMLElement>('[data-solicitud-ok]');
+  const fallbackNode = document.querySelector<HTMLElement>('[data-solicitud-respaldo]');
+  const fallbackMailto = fallbackNode?.querySelector<HTMLAnchorElement>('[data-respaldo-mailto]');
+  const fallbackCopy = fallbackNode?.querySelector<HTMLButtonElement>('[data-respaldo-copiar]');
+  const COPY_LABEL = 'Copiar el mensaje';
+  let fallbackText = '';
   const submitButton = form?.querySelector<HTMLButtonElement>('.diag-submit');
   const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
   const DEFAULT_LABEL = 'Enviar solicitud';
@@ -1353,6 +1380,7 @@ const jsonLd = {
     if (!form || !errorNode) return;
     errorNode.hidden = true;
     errorNode.textContent = '';
+    if (fallbackNode) fallbackNode.hidden = true;
     form.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((node) => {
       node.removeAttribute('aria-invalid');
       node.removeAttribute('aria-describedby');
@@ -1373,15 +1401,7 @@ const jsonLd = {
 
   function mailtoFor(value: ImplementacionInput): string {
     const base = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(implementacionSubject(value))}&body=`;
-    const build = (tasks: string) =>
-      base +
-      encodeURIComponent(
-        [
-          'Hola Omar, quiero pedir la llamada de 15 minutos del curso uno a uno.',
-          '',
-          ...implementacionRows({ ...value, tasks }).map(([label, cell]) => `${label}: ${cell}`),
-        ].join('\n'),
-      );
+    const build = (tasks: string) => base + encodeURIComponent(implementacionMessage({ ...value, tasks }));
     // Recorta solo el texto libre (por punto de código) hasta que el enlace quepa.
     let tasks = Array.from(value.tasks);
     let href = build(tasks.join(''));
@@ -1392,15 +1412,51 @@ const jsonLd = {
     return href;
   }
 
+  // El servidor no pudo enviar: el mensaje va escrito para abrirlo en el correo o copiarlo.
+  // (Los navegadores internos de TikTok e Instagram no siempre abren `mailto:`; copiar siempre sirve.)
   function showFallback(value: ImplementacionInput) {
-    if (!errorNode) return;
-    errorNode.textContent = 'No pude enviar el formulario desde aquí. ';
-    const link = document.createElement('a');
-    link.href = mailtoFor(value);
-    link.textContent = `Escríbeme a ${CONTACT_EMAIL}`;
-    errorNode.append(link, ': tu mensaje ya va escrito, y lo que pusiste aquí sigue en el formulario.');
-    errorNode.hidden = false;
+    if (!fallbackNode) return;
+    fallbackText = `Para: ${CONTACT_EMAIL}\nAsunto: ${implementacionSubject(value)}\n\n${implementacionMessage(value)}`;
+    if (fallbackMailto) fallbackMailto.href = mailtoFor(value);
+    if (fallbackCopy) fallbackCopy.textContent = COPY_LABEL;
+    fallbackNode.hidden = false;
+    fallbackNode.focus();
   }
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Sin permiso de portapapeles: se intenta el método antiguo.
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    area.remove();
+    return copied;
+  }
+
+  fallbackCopy?.addEventListener('click', async () => {
+    if (!fallbackText) return;
+    const copied = await copyText(fallbackText);
+    fallbackCopy.textContent = copied ? 'Copiado: pégalo en tu correo' : 'No se pudo copiar';
+    window.setTimeout(() => {
+      fallbackCopy.textContent = COPY_LABEL;
+    }, 2600);
+  });
 
   function setBusy(busy: boolean) {
     inFlight = busy;
@@ -1410,7 +1466,7 @@ const jsonLd = {
   }
 
   form?.addEventListener('input', () => {
-    if (errorNode && !errorNode.hidden) clearError();
+    if ((errorNode && !errorNode.hidden) || (fallbackNode && !fallbackNode.hidden)) clearError();
   });
 
   form?.addEventListener('submit', async (event) => {
