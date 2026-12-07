@@ -796,3 +796,9 @@ Omar manda a esta página a quien comenta UNO A UNO en el video del 4 dic y dijo
 
 - Pendiente de Omar: `RESEND_API_KEY` en Vercel Production (sin ella todo visitante ve el respaldo; aplica también a `/api/contacto`), redesplegar y probar un envío real.
 - Pendiente de Omar: sumar la solicitud del curso a la tabla de formularios de `/privacidad`.
+
+---
+
+## 2026-12-07 — Tanda editorial del directorio
+
+Edición semanal de `/herramientas-ia`. Cinco noticias (dots de ChatGPT en Plus del 2 dic, Gemini 4 Live del 2 dic, Notetaker de Notion del 1 dic, Muse en Brasil del 3 dic, Gemini en Android Auto del 1 dic), cinco guías (cambio de aceite, frenos, radiadores, cerrajería automotriz, alquiler de vehículos), herramienta de la semana Notion, comparativa Notion frente a Fathom, alternativas a Fathom y prompts del 7 dic. Entran Leadsales y Alegra, con ficha. Los pesos mexicanos de Leadsales salen de la FAQ de precios, mes a mes. Los pesos de Alegra salen de la página de precios de Colombia: la FAQ de la portada no coincide en el anual. La página de precios de Fathom sigue mostrando los pares juntos. `https://www.kommo.com/pricing/` responde 301 a `/buy/tariff/`, con los mismos dólares. `https://www.remove.bg/` y su página de precios responden 301 hacia Canva: no se republica el plan de octubre. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.

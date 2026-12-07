@@ -446,9 +446,9 @@
   {
     "slug": "remove-bg",
     "nombre": "remove.bg",
-    "url": "https://www.remove.bg",
+    "url": "https://www.canva.com/features/background-remover/",
     "categoria": "diseno",
-    "desc": "Quita el fondo de una foto. La portada habla de fichas de comercio, avisos de carros y retratos. El 26 oct 2026 la página de precios muestra planes por créditos.",
+    "desc": "El 7 dic 2026 la portada de remove.bg responde 301 y abre el quitafondos de Canva. La página de precios también redirige. Esta lectura no dejó un precio nuevo.",
     "featured": false,
     "featuredUntil": null,
     "sponsor": false,
@@ -598,5 +598,29 @@
     "sponsor": false,
     "sponsorUntil": null,
     "added": "2026-11-30"
+  },
+  {
+    "slug": "leadsales",
+    "nombre": "Leadsales",
+    "url": "https://leadsales.io/",
+    "categoria": "ventas-y-crm",
+    "desc": "CRM con IA para vender por WhatsApp, Instagram y Facebook. El 7 dic 2026 el Básico, mes a mes, sale a 2.362,92 pesos mexicanos o 97 dólares. La API y el agente empiezan en Profesional.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-07"
+  },
+  {
+    "slug": "alegra",
+    "nombre": "Alegra",
+    "url": "https://www.alegra.com/colombia/",
+    "categoria": "productividad",
+    "desc": "Facturación y contabilidad con IA para una pyme en Colombia, con Alegra Bot en Contabilidad. El 7 dic 2026 Facturación Emprendedor sale a 17.900 pesos al mes y Contabilidad Emprendedor a 74.900.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-07"
   }
 ]

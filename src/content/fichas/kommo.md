@@ -1,6 +1,6 @@
 ---
 checked: 2026-11-30
-task: "Kommo es un CRM con IA para concentrar conversaciones, citas y el recorrido de un contacto. La portada, abierta el 30 nov 2026, dice que automatiza chats de WhatsApp, TikTok e Instagram. Nombra una bandeja con IA, un pipeline, reservas y un seguimiento de la conversación. Para un taller o un local la tarea no es dejar que el agente cierre la venta. Sirve, si acaso, para que el equipo vea en un solo lugar el chat que ya existe y el estado que una persona marcó. No es la app gratis de WhatsApp Business. La página de precios del mismo día cobra en dólares por usuario y dice que el pago mes a mes no está disponible. El periodo mínimo es de 6 meses. Hay prueba de 14 días, sin tarjeta, con acceso a las funciones y con 10 GB de almacenamiento."
+task: "Kommo es un CRM con IA para concentrar conversaciones, citas y el recorrido de un contacto. La portada, abierta el 30 nov 2026, dice que automatiza chats de WhatsApp, TikTok e Instagram. Nombra una bandeja con IA, un pipeline, reservas y un seguimiento de la conversación. Para un taller o un local la tarea no es dejar que el agente cierre la venta. Sirve, si acaso, para que el equipo vea en un solo lugar el chat que ya existe y el estado que una persona marcó. No es la app gratis de WhatsApp Business. La página de precios del mismo día cobra en dólares por usuario y dice que el pago mes a mes no está disponible. El periodo mínimo es de 6 meses. Hay prueba de 14 días, sin tarjeta, con acceso a las funciones y con 10 GB de almacenamiento. El 7 dic 2026 https://www.kommo.com/pricing/ responde 301 y abre /buy/tariff/. En esa página siguen Base a 25, Advanced a 35 y Pro a 45 dólares por usuario al mes, con el mismo mínimo de 6 meses."
 useCase:
   sector: taller
   title: Una bandeja del chat, con el precio fuera del agente
@@ -32,5 +32,5 @@ sources:
   - name: la portada de Kommo
     url: https://www.kommo.com/
   - name: la página de precios de Kommo
-    url: https://www.kommo.com/pricing/
+    url: https://www.kommo.com/buy/tariff/
 ---

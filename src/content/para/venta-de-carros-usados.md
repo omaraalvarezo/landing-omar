@@ -80,7 +80,7 @@ Notion guarda año, kilometraje, precio y papeles que sí tienes. ChatGPT solo r
 
 ## La foto
 
-remove.bg, en su portada del 26 oct 2026, nombra los avisos de carros entre los usos de quitar el fondo. La foto tiene que ser del carro del lote. Si al limpiar el fondo el vehículo se ve distinto, esa salida no sale. El plan Personal y el crédito están en la [ficha del directorio](/herramientas-ia/remove-bg), con la fecha en que se leyeron. Canva monta el aviso con el precio de hoy.
+El 26 oct 2026 la portada de remove.bg nombraba los avisos de carros entre los usos de quitar el fondo. El 7 dic 2026 esa dirección responde 301 y abre el quitafondos de Canva. La foto tiene que ser del carro del lote. Si al limpiar el fondo el vehículo se ve distinto, esa salida no sale. El plan de octubre ya no está en esa página: el corte nuevo está en la [ficha del directorio](/herramientas-ia/remove-bg). Canva monta el aviso con el precio de hoy.
 
 ## El mensaje
 

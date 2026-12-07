@@ -8,7 +8,7 @@ Catálogo plano del conocimiento del proyecto. Una línea por página `wiki/` y 
 
 ### Decisiones
 
-- [[wiki/decisiones/rutina-editorial-herramientas-ia]] — 2026-10-26 — cómo el agente publica guías, noticias y prompts del directorio.
+- [[wiki/decisiones/rutina-editorial-herramientas-ia]] — 2026-12-07 — cómo el agente publica guías, noticias y prompts del directorio.
 - [[wiki/decisiones/sistema-de-enzo]] — 2026-10-17 — v4.0: el sistema de Enzo, escalera, lista de espera y §11.
 - [[wiki/decisiones/ofertas-directorio-herramientas-ia]] — 2026-10-16 — PDF de prompts, kit de talleres y calculadoras.
 - [[wiki/decisiones/directorio-herramientas-ia]] — 2026-10-16 — directorio, planes COP, Wompi y activación por datos.

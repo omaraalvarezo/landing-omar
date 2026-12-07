@@ -6,7 +6,7 @@ tags: [directorio, contenido, newsletter, seo]
 fuentes:
   - "[[wiki/decisiones/directorio-herramientas-ia]]"
 creado: 2026-10-16
-actualizado: 2026-11-30
+actualizado: 2026-12-07
 ---
 
 # Rutina editorial del directorio de IA
@@ -38,6 +38,27 @@ el cuerpo y pasar `npm run content:check`.
 - Una noticia enlaza la guía “para” que le corresponde. La ficha de la herramienta muestra esas notas al revés.
 - Precios de un tercero se fechan. Si la fuente no trae el precio, el campo dice que no está publicado.
 - No se publica en TikTok, Instagram, X ni LinkedIn de Omar sin un pedido explícito de esa pieza.
+
+## Fuentes de la edición del 7 dic 2026
+
+Esas notas están en el repositorio. La siguiente edición vuelve a abrir la página, no el resumen:
+
+- OpenAI, 2 dic 2026: `https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/`
+- OpenAI, notas de lanzamiento abiertas el 7 dic 2026, entradas del 1 al 4 dic: `https://help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- Google, 2 dic 2026: `https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/`
+- Google, 1 dic 2026: `https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/`
+- Notion, 1 dic 2026: `https://www.notion.com/releases/2026-12-01`
+- Meta, 3 dic 2026: `https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/`
+- Fathom, portada y precios abiertos el 7 dic 2026: `https://www.fathom.ai/` y `https://www.fathom.ai/pricing`
+- Leadsales, portada y precios abiertos el 7 dic 2026: `https://leadsales.io/` y `https://leadsales.io/precios/`
+- Alegra Colombia, portada y precios abiertos el 7 dic 2026: `https://www.alegra.com/colombia/` y `https://www.alegra.com/colombia/precios/`
+- Kommo, precios abiertos el 7 dic 2026: `https://www.kommo.com/buy/tariff/`
+
+`https://www.kommo.com/pricing/` responde 301 y abre `/buy/tariff/`. En esa página siguen Base 25, Advanced 35 y Pro 45 dólares por usuario al mes, con un mínimo de 6 meses. `https://www.remove.bg/` y `https://www.remove.bg/pricing` responden 301 hacia Canva (`remove_bg_sunsetting`). No se republica el plan de octubre. Canva respondió 403 a un cliente automático: no hay un precio nuevo del quitafondos. La FAQ de la portada de Alegra Colombia dice 10 por ciento anual y unos montos al mes que no coinciden con la página de precios. Los pesos de la ficha salen de `https://www.alegra.com/colombia/precios/`: Facturación Emprendedor 17.900 al mes y Contabilidad Emprendedor 74.900 al mes. El 25 por ciento anual es para un usuario nuevo, el primer año. Los pesos mexicanos de Leadsales salen de la FAQ de precios, mes a mes: Básico 2.362,92 (97 dólares), Profesional 3.239,88 (133) y Avanzado 6.016,92 (247). El pago anual ahorra 20 por ciento, dicho en esa FAQ. La página de precios de Fathom sigue mostrando los pares juntos. El título dice planes desde 15 dólares al mes. No se separó cuál número es el mes y cuál es el año.
+
+Se abrieron y no se usaron como nota de pyme: el chequeo de impuestos de ChatGPT del 3 dic, porque el despliegue es para cuentas de Estados Unidos y no cambia la factura de un local; las predicciones de Composer del 4 dic, porque son el siguiente mensaje sugerido en el chat y no una herramienta del negocio; y Muse Charm, del 3 dic (`https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/`), porque es un aparato de 299 dólares, para mayores de 18 años en Estados Unidos, y no el agente que atiende el taller. `https://klingai.com/pricing` se abrió y no dejó texto de planes.
+
+`https://business.google.com`, con un navegador, sigue llegando al perfil (`/us/business-profile/`, que responde 200). Un cliente sin cabeceras de navegador cayó en una página de soporte. No se cambió la URL del directorio. `https://gemini.google.com` responde 200 con curl. Los 403 de Claude.ai, Perplexity, Midjourney, Canva, ManyChat, Lovable, Gamma, LanguageTool, DeepL, Make, Otter, Shopify y Acelera Pyme se trataron como bloqueo de bot, no como enlace roto. De 192 enlaces https revisados en `tools.json` y en `src/content`, ninguno respondió 404.
 
 ## Fuentes de la edición del 30 nov 2026
 

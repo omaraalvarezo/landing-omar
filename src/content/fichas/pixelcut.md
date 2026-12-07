@@ -20,7 +20,7 @@ alternatives:
   - tool: photoroom
     when: "si la tarea es solo el fondo de una foto de producto y ya tienes el plan de Photoroom anotado con su fecha."
   - tool: remove-bg
-    when: "si lo único que necesitas es quitar el fondo y el crédito de remove.bg te alcanza para esa imagen."
+    when: "si lo único que necesitas es quitar el fondo. El 7 dic 2026 remove.bg ya no muestra su plan: abre el quitafondos de Canva."
   - tool: canva
     when: "si la foto ya está bien y solo falta el texto corto y el precio de hoy, en el tamaño de la red."
 beforePaying:
