@@ -2,7 +2,7 @@
 title: "IA para talleres de carros, sin memoria"
 description: "Un taller deja de depender de la memoria cuando la cotización, el WhatsApp y el recordatorio salen de un dato escrito. Esta guía usa ChatGPT, ManyChat, Notion, n8n, CapCut y HubSpot. No diagnostica el carro ni reemplaza un programa de taller."
 published: "2026-10-16"
-updated: 2026-11-30
+updated: 2026-12-09
 priority: 2
 tools:
   - chatgpt
@@ -83,6 +83,7 @@ related:
   - vidrios-automotrices
   - electricidad-automotriz
   - alineacion-y-balanceo
+  - lavanderias
 ---
 
 Un taller se atasca en lo mismo todos los días. La cita vive en un chat. La cotización sale en un audio. El cliente pregunta cómo va el carro y hay que reconstruir la respuesta. El repuesto se promete de memoria. El carro sale y nadie escribe cuando toca volver. La reseña se pide tarde. La foto del trabajo se queda en el teléfono.
@@ -93,7 +94,7 @@ La bahía no cabe en la cabeza de una persona cuando hay más de un carro. ManyC
 
 ## Cotización
 
-El cliente compara con otro taller en el mismo chat. Necesita un texto corto: qué se haría, qué no, y el precio que el taller decidió. ChatGPT redacta ese texto a partir de lo que ya revisaste. No examina el carro.
+El cliente compara con otro taller en el mismo chat. Necesita un texto corto: qué se haría, qué no, y el precio que el taller decidió. ChatGPT redacta ese texto a partir de lo que ya revisaste. No examina el carro. La misma regla, con el ticket en vez del carro, está en la [guía de lavanderías](/herramientas-ia/para/lavanderias).
 
 ## Seguimiento por WhatsApp
 

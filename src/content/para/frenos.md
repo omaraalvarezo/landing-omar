@@ -1,7 +1,8 @@
 ---
-title: "IA para cotizar frenos"
+title: "IA para cotizar frenos de un taller"
 description: "En frenos, el desgaste lo mide quien tuvo el calibrador en la mano, no el chat. WhatsApp pide el síntoma y el vehículo, ChatGPT redacta la revisión con el dato que ya anotaste y Notion guarda la autorización. No dice que hay que cambiar discos, no nombra una pastilla y no inventa el precio."
 published: 2026-12-07
+updated: 2026-12-09
 tools:
   - whatsapp-business
   - chatgpt

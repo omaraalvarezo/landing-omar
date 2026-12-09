@@ -1,7 +1,8 @@
 ---
-title: Dots de ChatGPT llegan a Plus
-description: "El 2 dic 2026 OpenAI abrió dots en ChatGPT Plus en el mundo, y de forma global en Plus, Pro, Business Standard y Business Premium. En Enterprise vienen prendidos. Wallet, para pagar, queda en Plus y Pro de Estados Unidos. Si tu cuenta no muestra el dot, no está."
+title: "Dots de ChatGPT: borrador, no WhatsApp"
+description: "Un dot de ChatGPT en Plus, abierto el 2 dic 2026, puede dejar un borrador: no manda el WhatsApp, no cobra y no aparta un carro. OpenAI lo abrió también en Pro, Business Standard y Business Premium; en Enterprise viene prendido. Wallet queda en Plus y Pro de Estados Unidos. Si la cuenta no lo muestra, no está."
 published: 2026-12-07
+updated: 2026-12-09
 edition: 2026-12-07
 sourceDate: 2026-12-02
 sourceName: OpenAI

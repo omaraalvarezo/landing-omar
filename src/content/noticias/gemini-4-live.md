@@ -1,7 +1,8 @@
 ---
-title: Gemini 4 Live habla y traduce
-description: "El 2 dic 2026 Google anunció Gemini 4 Live, ya en la app de Gemini, y Gemini 4 Live Translate en la app de Traductor, en el mundo, con más de 70 idiomas. Para negocios, el post dice que la API llega pronto. Una latencia medida por Google no es un diagnóstico del taller."
+title: Gemini 4 Live no diagnostica el taller
+description: "Gemini 4 Live, anunciado por Google el 2 dic 2026, deja dictar en la app: no mide un freno, no pone el precio y no es el WhatsApp. Live Translate está en la app de Traductor, con más de 70 idiomas, y el post dice que la API para negocios llega pronto. Una latencia medida por Google no diagnostica el taller."
 published: 2026-12-07
+updated: 2026-12-09
 edition: 2026-12-07
 sourceDate: 2026-12-02
 sourceName: Google

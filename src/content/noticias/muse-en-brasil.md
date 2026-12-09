@@ -1,7 +1,8 @@
 ---
-title: Muse de Meta abre en Brasil
-description: "El 3 dic 2026 Meta abrió Muse en Brasil para mayores de 18 años, en portugués, en iOS, Android, muse.ai y WhatsApp. Llega con más de 20 socios, entre ellos de autos, y dice que es gratis para la mayor parte del uso. No publica el precio de los planes ni nombra Colombia."
+title: "Muse de Meta en Brasil, no en Colombia"
+description: "Muse de Meta, abierto el 3 dic 2026 en Brasil para mayores de 18 años, no nombra Colombia ni atiende el WhatsApp de un taller. Está en portugués, en iOS, Android, muse.ai y WhatsApp, y dice que es gratis para la mayor parte del uso. No publica el precio de los planes."
 published: 2026-12-07
+updated: 2026-12-09
 edition: 2026-12-07
 sourceDate: 2026-12-03
 sourceName: Meta

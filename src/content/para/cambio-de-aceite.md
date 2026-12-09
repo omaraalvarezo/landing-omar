@@ -1,5 +1,6 @@
 ---
-title: "IA para un cambio de aceite"
+title: "IA para cotizar un cambio de aceite"
+updated: 2026-12-09
 description: "En un lubricentro, el aceite y el filtro los anota quien leyó la etiqueta o la orden, no el chat. WhatsApp pide el vehículo y el kilometraje, ChatGPT redacta con el precio de tu lista y Notion guarda la orden. No nombra una viscosidad, no inventa el filtro y no da el carro por listo."
 published: 2026-12-07
 tools:

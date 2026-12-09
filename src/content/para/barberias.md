@@ -2,7 +2,7 @@
 title: "IA para barberías: citas y WhatsApp"
 description: "En una barbería, la cita, el recordatorio y la foto del corte son lo que el cliente vuelve a pedir. Esta guía usa ManyChat, WhatsApp Business, ChatGPT, Canva, CapCut y el perfil de Google. No publica un rostro sin permiso."
 published: 2026-10-19
-updated: 2026-11-18
+updated: 2026-12-09
 tools:
   - manychat
   - whatsapp-business
@@ -69,13 +69,15 @@ related:
   - responder-whatsapp
   - contenido-para-redes
   - lavaderos-de-carros
+  - lavanderias
+  - veterinarias
 ---
 
 La barbería se parece al lavadero en una cosa: la hora es el producto. Se diferencia en otra: la foto muestra a una persona. Por eso el permiso va antes que la pieza.
 
 ## La cita
 
-ManyChat pregunta servicio y día. Alguien confirma la hora en la silla que sí está libre. WhatsApp Business tiene el horario y el precio por escrito, para no cotizar de memoria en cada chat.
+ManyChat pregunta servicio y día. Alguien confirma la hora en la silla que sí está libre. WhatsApp Business tiene el horario y el precio por escrito, para no cotizar de memoria en cada chat. Si escriben de noche, el mensaje de ausencia dice a qué hora vuelven a contestar y no confirma la cita. El canal escrito está en la [guía para responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
 
 ## La foto
 

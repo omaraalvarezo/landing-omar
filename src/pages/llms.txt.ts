@@ -72,11 +72,19 @@ export const GET: APIRoute = async () => {
   ]);
   const body = `# Omar Álvarez — herramientas de IA para pymes
 
-> ${DIRECTORY_INDEX.lead} El primer párrafo de cada guía es la respuesta directa, en 40 a 60 palabras. Las cifras citan la fuente y la fecha. No hay llamada gratuita ni paquetes de consultoría en estas páginas; hoy no se ofrecen sesiones ni instalaciones, solo una lista de espera. Las fichas de LanguageTool, VEED y Recraft se revisaron el 16 nov 2026. Las de Ideogram, OpusClip y Runway, el 23 nov 2026. Las de Metricool, Kommo y Brevo, el 30 nov 2026.
+> ${DIRECTORY_INDEX.lead} El primer párrafo de cada guía es la respuesta directa, en 40 a 60 palabras. Las cifras citan la fuente y la fecha. No hay llamada gratuita ni paquetes de consultoría en estas páginas; hoy no se ofrecen sesiones ni instalaciones, solo una lista de espera. Las fichas de LanguageTool, VEED y Recraft se revisaron el 16 nov 2026. Las de Ideogram, OpusClip y Runway, el 23 nov 2026. Las de Metricool, Kommo y Brevo, el 30 nov 2026. Las de Leadsales y Alegra, el 7 dic 2026. El 9 dic 2026, la página de Canva Pro describe quitar el fondo y un PNG transparente, y Vectorify pasa un JPG o PNG a SVG; este sitio no publica el precio.
 
 ## Respuestas directas
 
 ${CITABLE_ANSWERS.map((item) => `- **${item.q}** ${answerPlain(item.a)} Página: ${SITE}${item.href}.`).join('\n')}
+
+## Fichas revisadas el 7 dic 2026
+
+${datedTools('2026-12-07')}
+
+## Páginas del 7 dic 2026
+
+${datedPages('2026-12-07')}
 
 ## Fichas revisadas el 30 nov 2026
 

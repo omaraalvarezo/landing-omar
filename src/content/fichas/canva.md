@@ -15,6 +15,7 @@ limits:
   - "No decide qué promoción hacer ni a qué precio. Diseña lo que le das."
   - "Canva IA 2.0 aparece como «muy pronto» en su sitio. No pagues por una función que todavía no está."
   - "Una plantilla popular la usan miles de negocios. Si no la cambias, tu post se parece al de la competencia."
+  - "El 9 dic 2026, la página de Canva Pro describe quitar el fondo y guardar un PNG transparente, y la página de vectorizar describe Vectorify, de JPG o PNG a SVG. Esta ficha no publica el precio de esos pasos."
 alternatives:
   - tool: adobe-firefly
     when: "si necesitas generar o editar imágenes con una licencia comercial explícita."
