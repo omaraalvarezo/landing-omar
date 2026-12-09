@@ -808,3 +808,11 @@ Edición semanal de `/herramientas-ia`. Cinco noticias (dots de ChatGPT en Plus 
 ## 2026-12-09 — SEO y respuestas citables del directorio
 
 Títulos cortos de tres notas del 7 dic (Gemini 4 Live, dots de ChatGPT, Muse en Brasil) y de frenos, cambio de aceite, lavanderías y el cotizador de detailing: la meta dice la tarea y el límite. Preguntas nuevas en atención (WhatsApp de noche: saludo y ausencia, sin confirmar la cita), en ventas (cotización de un taller con el dato ya revisado) y en diseño (Canva Pro describe quitar el fondo y un PNG transparente; Vectorify pasa un JPG o PNG a SVG; sin precio). Enlaces entre WhatsApp, barberías, veterinarias, restaurantes, lavanderías, talleres y contenido para redes. `llms.txt` lista la tanda del 7 dic y esas respuestas. No se publicó EmprendeConIA: no apareció con ese nombre, con 5.000 cupos y con CONGOPE más World Literacy Organization en una fuente oficial. No se tocó Wompi, `/pedido`, Upstash ni la consultoría.
+
+---
+
+## 2026-12-09 — `/cuenta`: préstamo con interés diario
+
+Omar prestó plata a una persona que no pudo pagar en la fecha y cambian las condiciones: mejor CDT a 360 días más 2 puntos, con interés que corre por día. Tasa acordada: 15,12% E.A. (13,12% de Bancamía según el reporte de la Superfinanciera con corte al 26 nov, citado por prensa, más 2 puntos), 0,03858% diario; usura de diciembre 29,27%. Sin tasa de mora por ahora. Entra `/cuenta/[token]` para el deudor y `/admin/prestamos` para registrar préstamo, abonos y anulaciones; datos solo en Upstash (`oa:prestamo:*`), nada personal en git. Cálculo en `src/lib/prestamo.ts` con pruebas del ejemplo del diseño. Probado en local con un Upstash falso en memoria: crear, abonar, anular, enlace inválido y móvil a 375 px. No se tocó el home, Wompi ni la consultoría.
+
+- Pendiente de Omar: publicar, entrar a `/admin/prestamos`, crear el préstamo real con su fecha y abonos, y mandarle el enlace al deudor.
