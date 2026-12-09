@@ -186,6 +186,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Cuál es la mejor herramienta de IA gratis para un letrero de una pyme?',
         a: 'La mejor herramienta de IA gratis para un letrero con texto que vas a leer es Ideogram, porque el plan gratis existe y la portada del 23 nov 2026 lo describe como generador con texto legible. En ese plan lo generado queda público: no subas un dato de un cliente ni uses la imagen como foto de un trabajo.',
       },
+      {
+        q: '¿Canva quita el fondo y pasa una foto a PNG o a vector?',
+        a: 'El 9 dic 2026, la [página de Canva Pro](https://www.canva.com/pro/transparent-images/) describe quitar el fondo y guardar la imagen como PNG transparente, y la [página de vectorizar](https://www.canva.com/features/vectorizer/) describe Vectorify, que pasa un JPG o un PNG a SVG. Este directorio no publica el precio de esos pasos ni si entran en el plan gratis. La pieza con una foto real está en [contenido para redes](https://omaralvarezo.co/herramientas-ia/para/contenido-para-redes).',
+      },
     ],
   },
   video: {
@@ -290,6 +294,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Un agente de IA contesta el teléfono de una pyme?',
         a: 'En esta lista el agente contesta el sitio o WhatsApp con horario, dirección y estado que ya escribiste. No levanta el teléfono: el precio, la queja y la llamada los cierra una persona. El canal escrito está en [responder WhatsApp](https://omaralvarezo.co/herramientas-ia/para/responder-whatsapp).',
       },
+      {
+        q: '¿Qué herramienta de IA sirve para responder WhatsApp de mi negocio de noche?',
+        a: 'WhatsApp Business trae mensajes de saludo y de ausencia; ManyChat o Respond.io envían el horario, la dirección y el estado que ya escribiste. La ausencia no confirma la cita: el precio, la queja y la hora los cierra una persona. La guía está en [responder WhatsApp](https://omaralvarezo.co/herramientas-ia/para/responder-whatsapp).',
+      },
     ],
   },
   'ventas-y-crm': {
@@ -309,6 +317,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿El seguimiento es lo mismo que la atención?',
         a: 'La atención contesta lo que ya está escrito y el seguimiento es el mensaje de después de una cotización o una visita. Si se te olvida, el hueco está aquí, no en el chat.',
+      },
+      {
+        q: '¿Cómo puede un taller mecánico usar IA para cotizaciones?',
+        a: 'ChatGPT redacta la cotización con lo que el taller ya revisó y el precio que tú escribes; no diagnostica el carro. Notion guarda el estado, HubSpot el seguimiento y ManyChat avisa por WhatsApp si ese estado ya está escrito. La guía está en [talleres de carros](https://omaralvarezo.co/herramientas-ia/para/talleres-de-carros).',
       },
     ],
   },
@@ -502,6 +514,26 @@ export const TASK_LINKS: TaskLink[] = [
     label: 'Prompts',
     note: 'Textos para adaptar en ventas, atención, contenido y finanzas. No son un curso.',
   },
+  {
+    href: '/herramientas-ia/para/talleres-de-carros',
+    label: 'Talleres de carros',
+    note: 'Guía para cotizar con lo que el taller ya revisó. El chat redacta y no diagnostica el carro.',
+  },
+  {
+    href: '/herramientas-ia/para/barberias',
+    label: 'Barberías',
+    note: 'Guía para la cita y el mensaje de ausencia. La hora la confirma quien ve la silla.',
+  },
+  {
+    href: '/herramientas-ia/para/lavanderias',
+    label: 'Lavanderías',
+    note: 'Guía para el ticket y el aviso de listo. No promete que una mancha salga ni publica la ropa.',
+  },
+  {
+    href: '/herramientas-ia/para/contenido-para-redes',
+    label: 'Contenido para redes',
+    note: 'Guía para la pieza del día con Canva o CapCut y una foto del trabajo que sí existe.',
+  },
 ];
 
 export interface AnswerPart {
@@ -597,6 +629,9 @@ const CITABLE_SOURCES: { href: string; q: string }[] = [
   { href: categoryPath('productividad'), q: '¿Qué herramienta de IA sirve para la contabilidad de una pyme?' },
   { href: '/herramientas-ia', q: '¿Hay formación gratis de IA para una pyme en Latinoamérica?' },
   { href: categoryPath('atencion-al-cliente'), q: '¿Un agente de IA contesta el teléfono de una pyme?' },
+  { href: categoryPath('atencion-al-cliente'), q: '¿Qué herramienta de IA sirve para responder WhatsApp de mi negocio de noche?' },
+  { href: categoryPath('ventas-y-crm'), q: '¿Cómo puede un taller mecánico usar IA para cotizaciones?' },
+  { href: categoryPath('diseno'), q: '¿Canva quita el fondo y pasa una foto a PNG o a vector?' },
 ];
 
 function faqAnswer(href: string, q: string): string {
@@ -638,7 +673,31 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
     add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
     add('/sistemas', 'Sistemas por oficio');
   }
+  if (categoria === 'diseno' || slug === 'capcut') {
+    add('/herramientas-ia/para/contenido-para-redes', 'Contenido para redes');
+  }
+  if (slug === 'photoroom') {
+    add('/herramientas-ia/para/lavanderias', 'Guía de lavanderías');
+  }
+  if (slug === 'whatsapp-business' || slug === 'respond-io') {
+    add('/herramientas-ia/para/barberias', 'Citas de barbería');
+  }
+  if (slug === 'chatgpt' || slug === 'notion' || slug === 'n8n') {
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+  }
   return links;
+}
+
+/** Título de la ficha. Los tres cortos nombran la tarea; el resto conserva la categoría. */
+export function toolPageTitle(slug: string, nombre: string, categoriaLabel: string): string {
+  const specific: Record<string, string> = {
+    canva: 'Canva: quitar fondo, PNG y vector',
+    capcut: 'CapCut: cortar el video que ya grabaste',
+    'respond-io': 'Respond.io: WhatsApp con respuestas escritas',
+  };
+  const fallback = `${nombre}: IA para ${categoriaLabel.toLowerCase()} en pymes`;
+  const title = specific[slug] ?? fallback;
+  return title.length <= 60 ? title : fallback;
 }
 
 export function categorySeo(slug: string): CategorySeo {

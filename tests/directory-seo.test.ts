@@ -16,6 +16,7 @@ import {
   sentences,
   toolMeta,
   toolNextLinks,
+  toolPageTitle,
 } from '../src/lib/directory-seo';
 
 function frontmatter(text: string): Record<string, string> {
@@ -131,8 +132,17 @@ describe('SEO del directorio', () => {
     }
     expect(seen.has('/herramientas-ia/para/responder-whatsapp')).toBe(true);
     expect(seen.has('/herramientas-ia/para/detailing')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/contenido-para-redes')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/barberias')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/lavanderias')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/talleres-de-carros')).toBe(true);
     expect(seen.has('/sistemas/detailing')).toBe(true);
     expect(seen.has('/herramientas-ia/kit')).toBe(true);
+    for (const tool of getTools()) {
+      const title = toolPageTitle(tool.slug, tool.nombre, categoryLabel(tool.categoria));
+      expect(title.length, tool.slug).toBeLessThanOrEqual(60);
+      expect(title.length, tool.slug).toBeGreaterThan(24);
+    }
     for (const href of seen) {
       if (href === '/sistemas' || href === '/sistemas/detailing') {
         expect(readFileSync(href === '/sistemas' ? 'src/pages/sistemas/index.astro' : 'src/content/sistemas/detailing.md', 'utf8').length).toBeGreaterThan(0);
@@ -208,7 +218,7 @@ describe('SEO del directorio', () => {
 
   it('las respuestas citables salen de las preguntas del índice y de las categorías', () => {
     expect(CITABLE_ANSWERS.length).toBeGreaterThanOrEqual(4);
-    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(12);
+    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(15);
     expect(new Set(CITABLE_ANSWERS.map((item) => item.q)).size).toBe(CITABLE_ANSWERS.length);
     for (const item of CITABLE_ANSWERS) {
       expect(item.href.startsWith('/herramientas-ia')).toBe(true);
@@ -224,6 +234,10 @@ describe('SEO del directorio', () => {
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://sence.gob.cl/'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://blog.google/'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.href === '/herramientas-ia/para/responder-whatsapp' || item.a.includes('/herramientas-ia/para/responder-whatsapp'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('WhatsApp de mi negocio de noche'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('taller mecánico'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.canva.com/pro/transparent-images/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.canva.com/features/vectorizer/'))).toBe(true);
     expect(CITABLE_ANSWERS.filter((item) => item.a.startsWith('La mejor herramienta de IA gratis')).length).toBeGreaterThanOrEqual(3);
   });
 

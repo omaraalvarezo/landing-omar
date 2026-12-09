@@ -2,7 +2,7 @@
 title: "IA para contenido de redes de una pyme"
 description: "Una pieza de redes para una pyme empieza por un hecho real, no por un chat vacío. CapCut edita el video que ya grabaste, Canva arma la imagen, ChatGPT escribe el texto y Gamma lo vuelve documento. Ninguna publica sola ni sustituye la foto del trabajo."
 published: 2026-10-16
-updated: 2026-11-30
+updated: 2026-12-09
 tools:
   - capcut
   - canva
@@ -25,6 +25,9 @@ faqs:
 related:
   - armar-una-propuesta
   - detailing
+  - barberias
+  - lavanderias
+  - talleres-de-carros
 ---
 
 ## El problema
@@ -32,6 +35,8 @@ related:
 La red pide una pieza y el equipo abre el chat a ver qué sale. Sale un texto genérico, se publica, y a la semana nadie recuerda qué se dijo.
 
 La pieza útil arranca en un hecho de la operación: un cuello de botella, una entrega, una herramienta que ya se usa. El chat ordena las frases. Canva o CapCut la vuelven publicable. Eso no es abrir un chat y publicar lo que salga.
+
+El 9 dic 2026, la [página de Canva Pro](https://www.canva.com/pro/transparent-images/) describe quitar el fondo y guardar un PNG transparente, y la [página de vectorizar](https://www.canva.com/features/vectorizer/) describe Vectorify, de un JPG o un PNG a SVG. Esta guía no publica el precio de esos pasos. En una [barbería](/herramientas-ia/para/barberias) o una [lavandería](/herramientas-ia/para/lavanderias), la foto sigue siendo del trabajo o del local, no de un cliente ni de su ropa. Si el hecho es un carro, el formato está en la [guía de talleres](/herramientas-ia/para/talleres-de-carros).
 
 Si el video ya está grabado y solo faltan subtítulos, la ficha de [VEED](/herramientas-ia/veed) dice hasta dónde llega el plan gratis. [Recraft](/herramientas-ia/recraft) genera una pieza gráfica: el 16 nov 2026 el plan gratis no tiene uso comercial y no reemplaza la foto del producto. El texto en español se puede pasar por [LanguageTool](/herramientas-ia/languagetool) antes de publicar. Los prompts de esa semana están en la [tanda del 16 nov](/herramientas-ia/prompts/roles-2026-11-16). La [guía de panaderías](/herramientas-ia/para/panaderias) y la de [pintura automotriz](/herramientas-ia/para/pintura-automotriz) usan la misma regla: la foto o el video son del trabajo que sí existe.
 

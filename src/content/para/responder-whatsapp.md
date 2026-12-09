@@ -2,7 +2,7 @@
 title: "IA para responder el WhatsApp de una pyme"
 description: Responder WhatsApp con IA exige la API de WhatsApp Business y a una persona para lo que el bot no cierra. En este directorio, ManyChat y Respond.io cubren ese canal; Tidio e Intercom Fin entran si el cliente también escribe en la web.
 published: 2026-10-16
-updated: 2026-11-30
+updated: 2026-12-09
 tools:
   - manychat
   - respond-io
@@ -24,14 +24,22 @@ faqs:
     a: ManyChat está en el directorio para Instagram, WhatsApp y Messenger. Respond.io está como bandeja omnicanal con API de WhatsApp. Tidio es el chat de la web. No hace falta prender las cuatro el mismo día.
   - q: ¿El flujo atiende si el cliente llama y nadie contesta?
     a: No. Esta página es para el mensaje escrito. La llamada la toma una persona. Si nadie abre la bandeja, la pregunta de WhatsApp sigue esperando.
+  - q: ¿Qué herramienta de IA sirve para responder WhatsApp de mi negocio de noche?
+    a: "WhatsApp Business puede mandar el saludo y la ausencia, que dice a qué hora vuelven a contestar y no confirma la cita. ManyChat o Respond.io solo envían horario, dirección y estado que ya escribiste. El precio, la queja y la hora los ve una persona."
 related:
   - atender-clientes
   - talleres-de-carros
+  - barberias
+  - veterinarias
+  - restaurantes
+  - lavanderias
 ---
 
 ## El problema
 
 El dueño contesta el mismo “¿siguen abiertos?” entre un pedido y una queja. El bot sirve para lo primero. Lo segundo, si sale solo, cobra mal o promete algo que la empresa no da.
+
+Si escriben de noche, WhatsApp Business puede dejar el saludo y la ausencia: dice a qué hora vuelven a contestar y no confirma la cita. La hora de una [barbería](/herramientas-ia/para/barberias), la cita de una [veterinaria](/herramientas-ia/para/veterinarias) o la reserva de un [restaurante](/herramientas-ia/para/restaurantes) la cierra quien ve el día. Una [lavandería](/herramientas-ia/para/lavanderias) usa el mismo canal para el ticket, no para prometer que la mancha sale.
 
 WhatsApp no es un chat pegado al sitio. Meta cobra el uso de la plataforma. Antes de elegir herramienta, mira el volumen del número. La [nota del 16 oct](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio) resume el cambio del 1 oct 2026 y enlaza la FAQ oficial.
 

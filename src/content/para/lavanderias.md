@@ -1,5 +1,6 @@
 ---
-title: "Mejor IA para una lavandería"
+title: "IA para lavanderías: ticket y WhatsApp"
+updated: 2026-12-09
 description: "En una lavandería, la prenda y el precio salen del ticket que tú escribiste. Esta guía usa WhatsApp, ChatGPT, Notion, el perfil de Google, Photoroom y LanguageTool. No promete que una mancha salga ni publica la ropa de un cliente."
 published: 2026-11-30
 tools:
@@ -69,6 +70,8 @@ related:
   - responder-whatsapp
   - cobrar
   - barberias
+  - talleres-de-carros
+  - contenido-para-redes
 ---
 
 La lavandería se traba en el ticket y en la promesa. Si se dice que la mancha sale antes de ver la prenda, el reclamo llega al entregar. Si la foto es de la ropa de un cliente, el dato queda en una red.

@@ -2,7 +2,7 @@
 title: "IA para restaurantes: carta y reservas"
 description: "En un restaurante chico, el menú del día, la reserva y la foto del plato se pierden en el chat. Esta guía usa ChatGPT, Canva, Photoroom, WhatsApp Business, el perfil de Google y Notion. No inventa un plato que no está en la carta."
 published: 2026-10-19
-updated: 2026-11-18
+updated: 2026-12-09
 tools:
   - chatgpt
   - canva
@@ -69,6 +69,7 @@ related:
   - contenido-para-redes
   - atender-clientes
   - barberias
+  - responder-whatsapp
 ---
 
 El restaurante chico no necesita un agente que invente especialidades. Necesita que la carta de hoy sea la misma en el chat, en la pieza y en la puerta.
@@ -83,7 +84,7 @@ Photoroom quita el fondo de una foto real. El plan Pro, en la página consultada
 
 ## La reserva
 
-El flujo pide los datos. La mesa la confirma una persona. El perfil de Google lleva el horario de cocina, que no siempre es el de la puerta. Desde el 15 oct 2026, la [nota de búsqueda](/herramientas-ia/noticias/busqueda-google-enlaces) importa porque el enlace a tu ficha puede quedar más arriba: con más razón el horario tiene que estar bien.
+El flujo pide los datos. La mesa la confirma una persona. Si escriben cuando el local está cerrado, el mensaje de ausencia está en la [guía para responder WhatsApp](/herramientas-ia/para/responder-whatsapp): no confirma la mesa. El perfil de Google lleva el horario de cocina, que no siempre es el de la puerta. Desde el 15 oct 2026, la [nota de búsqueda](/herramientas-ia/noticias/busqueda-google-enlaces) importa porque el enlace a tu ficha puede quedar más arriba: con más razón el horario tiene que estar bien.
 
 ## Lo que no hace esta página
 
