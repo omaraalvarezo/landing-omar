@@ -474,6 +474,12 @@ peer opcional de vite 8). El override `"@vercel/cli-config": { "zod": "4.6.7" }`
 `@vercel/cli-config` fija `zod@4.1.11` exacto, con un aviso alto; quitarlo cuando Vercel publique una
 versión que traiga zod ≥ 4.6.6 (revisar con `npm view @vercel/cli-config dependencies`).
 
+El override `"@mapbox/node-pre-gyp": { "tar": "8.1.6" }` existe desde el 2026-12-09 porque toda la
+línea 7 de tar tiene aviso alto (afecta ≤ 8.0.1) y `@mapbox/node-pre-gyp` pide `tar ^7.4.0`. Llega por
+`@astrojs/vercel` → `@vercel/nft`, que no ejecuta tar en el build. Quitarlo cuando node-pre-gyp pida
+tar ≥ 8.0.2 (revisar con `npm view @mapbox/node-pre-gyp dependencies.tar`). `@vercel/nft` ya no
+necesita override de glob: desde la 1.11.22 pide `glob ^14.0.7`.
+
 ## Comandos
 
 ```bash
