@@ -1,0 +1,233 @@
+---
+// Cuenta del deudor: solo lectura, por enlace secreto. El token nunca se guarda; en Upstash queda su hash.
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { formatCop } from '../../lib/money';
+import { calcularCuenta, fechaCorta, hoyBogota, porcentaje, tasaDiaria, type Prestamo } from '../../lib/prestamo';
+import { esTokenCuenta, getPrestamoPorToken } from '../../lib/prestamo-store';
+
+const token = Astro.params.token || '';
+let prestamo: Prestamo | null = null;
+let caido = false;
+
+if (esTokenCuenta(token)) {
+  try {
+    prestamo = await getPrestamoPorToken(token);
+  } catch (error) {
+    console.error('[prestamo] no se pudo leer la cuenta', error);
+    caido = true;
+  }
+}
+
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+if (!prestamo) Astro.response.status = caido ? 503 : 404;
+
+const hoy = hoyBogota();
+const cuenta = prestamo ? calcularCuenta(prestamo, hoy) : null;
+const anulaciones = prestamo?.movimientos.filter((m) => m.tipo === 'anulacion') ?? [];
+---
+
+<Layout title="Cuenta del préstamo" description="Estado privado de un préstamo." showNav={false} minimal noIndex privatePage themeColor="#FFF8EA">
+  <main class="cuenta">
+    {!prestamo || !cuenta ? (
+      <section class="cuenta__vacia">
+        <p class="cuenta__kicker">cuenta</p>
+        <h1>{caido ? 'No pudimos cargar la cuenta' : 'Este enlace no está activo'}</h1>
+        <p>{caido ? 'Intenta de nuevo en unos minutos.' : 'Pídele a Omar el enlace vigente.'}</p>
+      </section>
+    ) : (
+      <>
+        <header class="cuenta__head">
+          <p class="cuenta__kicker">cuenta de préstamo · {prestamo.deudor}</p>
+          {cuenta.saldo > 0 ? (
+            <>
+              <p class="cuenta__label">Debe hoy</p>
+              <p class="cuenta__total">{formatCop(cuenta.saldo)}</p>
+            </>
+          ) : (
+            <>
+              <p class="cuenta__label">Estado</p>
+              <p class="cuenta__total cuenta__total--ok">Saldado</p>
+            </>
+          )}
+          <p class="cuenta__fecha">Calculado al {fechaCorta(hoy)}, hora de Colombia.</p>
+        </header>
+
+        <dl class="cuenta__resumen">
+          <div><dt>Capital</dt><dd>{formatCop(cuenta.capital)}</dd></div>
+          <div><dt>Interés pendiente</dt><dd>{formatCop(cuenta.interesPendiente)}</dd></div>
+          <div><dt>Interés que corre por día</dt><dd>{formatCop(cuenta.interesPorDia)}</dd></div>
+          {cuenta.saldoAFavor > 0 && <div><dt>Saldo a favor</dt><dd>{formatCop(cuenta.saldoAFavor)}</dd></div>}
+        </dl>
+
+        <section class="cuenta__tasa" aria-labelledby="tasa-titulo">
+          <h2 id="tasa-titulo">Tasa</h2>
+          <p class="cuenta__tasa-valor">
+            {porcentaje(prestamo.tasaEA)} E.A. · {porcentaje(tasaDiaria(prestamo.tasaEA), 5)} diario
+          </p>
+          <p>{prestamo.tasaFuente}</p>
+          <p class="cuenta__nota">
+            Consultada el {fechaCorta(prestamo.tasaConsultada)}. Fija desde el {fechaCorta(prestamo.fechaInicio)}.
+          </p>
+        </section>
+
+        <section aria-labelledby="mov-titulo">
+          <h2 id="mov-titulo">Movimientos</h2>
+          <div class="cuenta__tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Movimiento</th>
+                  <th class="num">Días</th>
+                  <th class="num">Interés del tramo</th>
+                  <th class="num">A interés</th>
+                  <th class="num">A capital</th>
+                  <th class="num">Capital después</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cuenta.filas.map((fila) => (
+                  <tr class:list={{ anulado: fila.anulado }}>
+                    <td>{fechaCorta(fila.fecha)}</td>
+                    <td>
+                      {fila.tipo === 'inicio' ? (
+                        <>
+                          Saldo inicial
+                          {prestamo!.interesAnterior > 0 && (
+                            <span class="sub">Incluye {formatCop(prestamo!.interesAnterior)} de interés anterior</span>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <span class="mov">Abono {formatCop(fila.monto)}</span>
+                          {fila.nota && <span class="sub">{fila.nota}</span>}
+                          {fila.anulado && (
+                            <span class="sub sub--alerta">Anulado el {fechaCorta(fila.anulado.fecha)}: {fila.anulado.motivo}</span>
+                          )}
+                          {fila.aFavor > 0 && <span class="sub">{formatCop(fila.aFavor)} quedan a favor</span>}
+                        </>
+                      )}
+                    </td>
+                    <td class="num">{fila.tipo === 'abono' && !fila.anulado ? fila.dias : ''}</td>
+                    <td class="num">
+                      {fila.tipo === 'inicio'
+                        ? (fila.interesPendienteDespues > 0 ? formatCop(fila.interesPendienteDespues) : '')
+                        : fila.anulado ? '' : formatCop(fila.interesCausado)}
+                    </td>
+                    <td class="num">{fila.tipo === 'abono' && !fila.anulado ? formatCop(fila.aInteres) : ''}</td>
+                    <td class="num">{fila.tipo === 'abono' && !fila.anulado ? formatCop(fila.aCapital) : ''}</td>
+                    <td class="num">{formatCop(fila.capitalDespues)}</td>
+                  </tr>
+                ))}
+                {cuenta.capital > 0 && (
+                  <tr class="hoy">
+                    <td>{fechaCorta(hoy)}</td>
+                    <td>Hoy (corriendo)</td>
+                    <td class="num">{cuenta.diasCorriendo}</td>
+                    <td class="num">{formatCop(cuenta.interesCorriendo)}</td>
+                    <td class="num"></td>
+                    <td class="num"></td>
+                    <td class="num">{formatCop(cuenta.capital)}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {anulaciones.length > 0 && (
+            <p class="cuenta__nota">Los abonos anulados quedan a la vista, pero no cuentan en el saldo.</p>
+          )}
+        </section>
+
+        <section class="cuenta__regla" aria-labelledby="regla-titulo">
+          <h2 id="regla-titulo">Cómo se calcula</h2>
+          <ol>
+            <li>La tasa diaria sale de la anual: (1 + {porcentaje(prestamo.tasaEA)})<sup>1/365</sup> − 1 = {porcentaje(tasaDiaria(prestamo.tasaEA), 5)}.</li>
+            <li>Entre un movimiento y el siguiente, el interés es capital pendiente × tasa diaria × días, redondeado al peso.</li>
+            <li>Cada abono paga primero el interés pendiente; lo que sobra baja el capital.</li>
+            <li>El interés no genera interés: solo el capital causa intereses.</li>
+          </ol>
+        </section>
+      </>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .cuenta {
+    --c-ink: #131118;
+    --c-bone: #fff8ea;
+    --c-mute: #5d5866;
+    --c-line: #e6dcc8;
+    --c-lime: #c8ff3d;
+    --c-coral: #b8442a;
+    min-height: 100svh;
+    background: var(--c-bone);
+    color: var(--c-ink);
+    padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px) 96px;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 48px);
+    max-width: 1040px;
+    margin: 0 auto;
+    font-family: var(--font-sans);
+  }
+  h1, h2 { margin: 0; }
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-mute);
+    margin-bottom: 12px;
+  }
+  p { margin: 0; }
+  .cuenta__kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-mute);
+  }
+  .cuenta__head { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--c-line); padding-bottom: 28px; }
+  .cuenta__label { margin-top: 20px; font-size: 15px; color: var(--c-mute); }
+  .cuenta__total {
+    font-family: var(--font-mono);
+    font-size: clamp(44px, 9vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cuenta__total--ok { background: var(--c-lime); align-self: flex-start; padding: 4px 12px; }
+  .cuenta__fecha, .cuenta__nota { font-size: 13px; color: var(--c-mute); }
+  .cuenta__resumen {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+  .cuenta__resumen div { background: var(--c-bone); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .cuenta__resumen dt { font-size: 13px; color: var(--c-mute); }
+  .cuenta__resumen dd { margin: 0; font-family: var(--font-mono); font-size: 22px; font-variant-numeric: tabular-nums; }
+  .cuenta__tasa { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .cuenta__tasa-valor { font-family: var(--font-mono); font-size: 20px; }
+  .cuenta__tabla { overflow-x: auto; border: 1px solid var(--c-line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--c-line); text-align: left; vertical-align: top; }
+  th { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-mute); white-space: nowrap; }
+  td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sub { display: block; font-size: 12px; color: var(--c-mute); margin-top: 2px; }
+  .sub--alerta { color: var(--c-coral); }
+  tr.anulado td { color: var(--c-mute); }
+  tr.anulado td:first-child, tr.anulado .mov { text-decoration: line-through; }
+  tr.hoy td { background: rgba(200, 255, 61, 0.25); }
+  .cuenta__regla ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; max-width: 70ch; }
+  .cuenta__vacia { display: flex; flex-direction: column; gap: 12px; padding-top: 10vh; }
+  .cuenta__vacia h1 { font-size: clamp(28px, 5vw, 44px); letter-spacing: -0.02em; }
+</style>

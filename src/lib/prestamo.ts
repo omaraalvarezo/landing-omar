@@ -93,6 +93,18 @@ export function hoyBogota(now: Date = new Date()): string {
   }).format(now);
 }
 
+/** 2026-12-09 → «9 dic 2026». */
+export function fechaCorta(fecha: string): string {
+  return new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(utc(fecha)))
+    .replace(/\./g, '');
+}
+
+/** 0.1512 → «15,12%». */
+export function porcentaje(fraccion: number, decimales = 2): string {
+  return `${(fraccion * 100).toFixed(decimales).replace('.', ',')}%`;
+}
+
 type Datos = Pick<Prestamo, 'capitalInicial' | 'interesAnterior' | 'fechaInicio' | 'tasaEA' | 'movimientos'>;
 
 export function calcularCuenta(prestamo: Datos, hoy: string): Cuenta {

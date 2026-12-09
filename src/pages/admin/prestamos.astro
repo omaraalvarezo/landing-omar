@@ -1,0 +1,284 @@
+---
+// Préstamos: crear la cuenta, registrar abonos, anular y entregar el enlace al deudor.
+// Misma sesión de /admin (el middleware setea Astro.locals.adminUnlocked). Sin sesión, 404.
+export const prerender = false;
+
+import Layout from '../../layouts/Layout.astro';
+import { formatCop } from '../../lib/money';
+import { calcularCuenta, fechaCorta, hoyBogota, porcentaje, type Prestamo } from '../../lib/prestamo';
+import { listarPrestamos } from '../../lib/prestamo-store';
+
+const unlocked = Astro.locals.adminUnlocked === true;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+if (!unlocked) Astro.response.status = 404;
+
+const hoy = hoyBogota();
+let prestamos: Prestamo[] = [];
+let caido = false;
+if (unlocked) {
+  try {
+    prestamos = await listarPrestamos();
+  } catch (error) {
+    console.error('[prestamo] no se pudo listar', error);
+    caido = true;
+  }
+}
+
+const filas = prestamos.map((p) => {
+  const cuenta = calcularCuenta(p, hoy);
+  const anulados = new Set(p.movimientos.flatMap((m) => (m.tipo === 'anulacion' ? [m.anula] : [])));
+  const abonos = p.movimientos.filter((m) => m.tipo === 'abono');
+  return { p, cuenta, anulables: abonos.filter((m) => !anulados.has(m.id)) };
+});
+
+// Valores sugeridos para el préstamo nuevo: el mejor CDT consultado el 9-dic-2026 más 2 puntos.
+const fuenteSugerida = 'Mejor CDT a 360 días: 13,12% E.A. (Bancamía; Superfinanciera, corte 26-nov-2026) + 2 puntos';
+---
+
+<Layout title={unlocked ? 'préstamos' : '404'} description="Panel privado" showNav={false} minimal noIndex privatePage>
+  {!unlocked ? (
+    <main class="pr-locked">
+      <h1>404</h1>
+      <p>Página no encontrada.</p>
+    </main>
+  ) : (
+    <main class="pr">
+      <header class="pr__head">
+        <a href="/admin" class="pr__back">← admin</a>
+        <h1>préstamos</h1>
+        <p class="pr__sub">Hoy es {fechaCorta(hoy)} (Bogotá). Cada abono paga primero interés y luego capital.</p>
+      </header>
+
+      <div id="pr-enlace" class="pr__enlace" hidden>
+        <p><strong>Enlace del deudor.</strong> Cópialo ahora: por seguridad no se vuelve a mostrar.</p>
+        <div class="pr__enlace-fila">
+          <input id="pr-enlace-url" type="text" readonly aria-label="Enlace del deudor" />
+          <button type="button" id="pr-copiar">copiar</button>
+          <button type="button" id="pr-recargar">listo</button>
+        </div>
+      </div>
+
+      {caido && <p class="pr__error">El almacén (Upstash) no está disponible: revisa las variables UPSTASH_REDIS_REST_*.</p>}
+
+      {filas.map(({ p, cuenta, anulables }) => (
+        <section class="pr__card" aria-label={`Préstamo de ${p.deudor}`}>
+          <header class="pr__card-head">
+            <h2>{p.deudor}</h2>
+            <p class="pr__mono">{porcentaje(p.tasaEA)} E.A. · desde {fechaCorta(p.fechaInicio)}</p>
+          </header>
+          <dl class="pr__nums">
+            <div><dt>debe hoy</dt><dd>{formatCop(cuenta.saldo)}</dd></div>
+            <div><dt>capital</dt><dd>{formatCop(cuenta.capital)}</dd></div>
+            <div><dt>interés pendiente</dt><dd>{formatCop(cuenta.interesPendiente)}</dd></div>
+            <div><dt>por día</dt><dd>{formatCop(cuenta.interesPorDia)}</dd></div>
+            {cuenta.saldoAFavor > 0 && <div><dt>a favor</dt><dd>{formatCop(cuenta.saldoAFavor)}</dd></div>}
+          </dl>
+
+          {cuenta.filas.length > 1 && (
+            <ul class="pr__movs">
+              {cuenta.filas.slice(1).map((f) => (
+                <li class:list={{ anulado: f.anulado }}>
+                  <span class="pr__mono">{fechaCorta(f.fecha)}</span> abono {formatCop(f.monto)}
+                  {!f.anulado && <> → interés {formatCop(f.aInteres)}, capital {formatCop(f.aCapital)}</>}
+                  {f.nota && <> · {f.nota}</>}
+                  {f.anulado && <> · anulado: {f.anulado.motivo}</>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div class="pr__forms">
+            <form class="pr__form" data-accion="abono" data-id={p.id}>
+              <h3>registrar abono</h3>
+              <label>fecha <input name="fecha" type="date" value={hoy} min={p.fechaInicio} max={hoy} required /></label>
+              <label>monto <input name="monto" type="text" inputmode="numeric" placeholder="1.000.000" required /></label>
+              <label>nota <input name="nota" type="text" maxlength="200" placeholder="Nequi, efectivo…" /></label>
+              <button type="submit">registrar</button>
+              <p class="pr__msg" role="alert"></p>
+            </form>
+
+            {anulables.length > 0 && (
+              <form class="pr__form" data-accion="anular" data-id={p.id}>
+                <h3>anular abono</h3>
+                <label>abono
+                  <select name="movimientoId" required>
+                    {anulables.map((m) => m.tipo === 'abono' && (
+                      <option value={m.id}>{fechaCorta(m.fecha)} · {formatCop(m.monto)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>motivo <input name="motivo" type="text" minlength="3" maxlength="200" required /></label>
+                <button type="submit">anular</button>
+                <p class="pr__msg" role="alert"></p>
+              </form>
+            )}
+
+            <form class="pr__form" data-accion="enlace" data-id={p.id}>
+              <h3>enlace del deudor</h3>
+              <p class="pr__hint">Genera uno nuevo y apaga el anterior.</p>
+              <button type="submit">nuevo enlace</button>
+              <p class="pr__msg" role="alert"></p>
+            </form>
+          </div>
+        </section>
+      ))}
+
+      <section class="pr__card">
+        <h2>préstamo nuevo</h2>
+        <form class="pr__form pr__form--nuevo" data-accion="crear">
+          <label>deudor <input name="deudor" type="text" maxlength="80" required /></label>
+          <label>capital <input name="capitalInicial" type="text" inputmode="numeric" placeholder="5.000.000" required /></label>
+          <label>interés anterior <input name="interesAnterior" type="text" inputmode="numeric" placeholder="0" /></label>
+          <label>fecha de inicio <input name="fechaInicio" type="date" max={hoy} value={hoy} required /></label>
+          <label>tasa E.A. (%) <input name="tasaEA" type="text" inputmode="decimal" value="15,12" required /></label>
+          <label>fecha de consulta de la tasa <input name="tasaConsultada" type="date" max={hoy} value="2026-12-09" required /></label>
+          <label class="pr__ancho">fuente de la tasa <input name="tasaFuente" type="text" maxlength="200" value={fuenteSugerida} required /></label>
+          <button type="submit">crear préstamo</button>
+          <p class="pr__msg" role="alert"></p>
+        </form>
+      </section>
+    </main>
+  )}
+</Layout>
+
+<style>
+  .pr-locked { min-height: 70vh; display: grid; place-content: center; text-align: center; gap: 8px; }
+  .pr-locked h1 { margin: 0; font-family: var(--font-mono); font-size: 72px; }
+  .pr {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px clamp(20px, 4vw, 48px) 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    font-family: var(--font-sans);
+  }
+  .pr h1, .pr h2, .pr h3 { margin: 0; font-family: var(--font-mono); font-weight: 500; }
+  .pr h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -0.04em; }
+  .pr h2 { font-size: 20px; }
+  .pr h3 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+  .pr p { margin: 0; }
+  .pr__back, .pr__mono, .pr__sub, .pr__hint { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+  .pr__head { display: flex; flex-direction: column; gap: 10px; border-bottom: 0.5px solid var(--line); padding-bottom: 24px; }
+  .pr__card { border: 0.5px solid var(--line-hi); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .pr__card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .pr__nums { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .pr__nums dt { font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
+  .pr__nums dd { margin: 4px 0 0; font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+  .pr__movs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .pr__movs li.anulado { color: var(--mute); text-decoration: line-through; }
+  .pr__forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .pr__form { display: flex; flex-direction: column; gap: 10px; background: var(--bg-soft); padding: 16px; border-radius: 4px; }
+  .pr__form--nuevo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: transparent; padding: 0; }
+  .pr__ancho { grid-column: 1 / -1; }
+  .pr__form label { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
+  .pr__form input, .pr__form select, .pr__enlace input {
+    padding: 8px 10px;
+    border: 0.5px solid var(--line-hi);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .pr__form button, .pr__enlace button {
+    align-self: flex-start;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 0;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pr__form button[disabled] { opacity: 0.4; cursor: wait; }
+  .pr__msg { min-height: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--negative); }
+  .pr__error { color: var(--negative); font-family: var(--font-mono); font-size: 13px; }
+  .pr__enlace { border: 1px solid var(--positive); border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .pr__enlace[hidden] { display: none; }
+  .pr__enlace-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pr__enlace input { flex: 1 1 320px; }
+</style>
+
+<script>
+  const pesos = (value: FormDataEntryValue | null) => {
+    const digitos = String(value ?? '').replace(/\D/g, '');
+    return digitos ? Number(digitos) : undefined;
+  };
+
+  const caja = document.getElementById('pr-enlace');
+  const campo = document.getElementById('pr-enlace-url') as HTMLInputElement | null;
+
+  function mostrarEnlace(enlace: string) {
+    if (!caja || !campo) return;
+    campo.value = enlace;
+    caja.hidden = false;
+    caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    campo.select();
+  }
+
+  document.getElementById('pr-copiar')?.addEventListener('click', async () => {
+    if (!campo) return;
+    try {
+      await navigator.clipboard.writeText(campo.value);
+    } catch {
+      campo.select();
+    }
+  });
+  document.getElementById('pr-recargar')?.addEventListener('click', () => window.location.reload());
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-accion]')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const accion = form.dataset.accion!;
+      const datos = new FormData(form);
+      const msg = form.querySelector<HTMLElement>('.pr__msg');
+      const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+      if (accion === 'enlace' && !window.confirm('El enlace actual dejará de funcionar. ¿Generar uno nuevo?')) return;
+
+      let url = '/api/prestamo/movimiento';
+      let body: Record<string, unknown>;
+      if (accion === 'crear') {
+        url = '/api/prestamo/crear';
+        body = {
+          deudor: datos.get('deudor'),
+          capitalInicial: pesos(datos.get('capitalInicial')),
+          interesAnterior: pesos(datos.get('interesAnterior')) ?? 0,
+          fechaInicio: datos.get('fechaInicio'),
+          tasaEA: Number(String(datos.get('tasaEA')).replace(',', '.')),
+          tasaFuente: datos.get('tasaFuente'),
+          tasaConsultada: datos.get('tasaConsultada'),
+        };
+      } else if (accion === 'abono') {
+        body = { id: form.dataset.id, accion, fecha: datos.get('fecha'), monto: pesos(datos.get('monto')), nota: datos.get('nota') };
+      } else if (accion === 'anular') {
+        body = { id: form.dataset.id, accion, movimientoId: datos.get('movimientoId'), motivo: datos.get('motivo') };
+      } else {
+        body = { id: form.dataset.id, accion };
+      }
+
+      if (msg) msg.textContent = '';
+      if (boton) boton.disabled = true;
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const json = (await res.json().catch(() => ({}))) as { error?: string; enlace?: string };
+        if (!res.ok) {
+          if (msg) msg.textContent = res.status === 404 && !json.error ? 'La sesión venció: entra de nuevo por /admin.' : json.error || 'No se pudo guardar.';
+          return;
+        }
+        if (json.enlace) {
+          mostrarEnlace(json.enlace);
+          return;
+        }
+        window.location.reload();
+      } catch {
+        if (msg) msg.textContent = 'Error de red. Intenta de nuevo.';
+      } finally {
+        if (boton) boton.disabled = false;
+      }
+    });
+  }
+</script>
