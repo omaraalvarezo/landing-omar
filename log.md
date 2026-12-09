@@ -811,6 +811,14 @@ Títulos cortos de tres notas del 7 dic (Gemini 4 Live, dots de ChatGPT, Muse en
 
 ---
 
+## 2026-12-09 — `/cuenta`: préstamo con interés diario
+
+Omar prestó plata a una persona que no pudo pagar en la fecha y cambian las condiciones: mejor CDT a 360 días más 2 puntos, con interés que corre por día. Tasa acordada: 15,12% E.A. (13,12% de Bancamía según el reporte de la Superfinanciera con corte al 26 nov, citado por prensa, más 2 puntos), 0,03858% diario; usura de diciembre 29,27%. Sin tasa de mora por ahora. Entra `/cuenta/[token]` para el deudor y `/admin/prestamos` para registrar préstamo, abonos y anulaciones; datos solo en Upstash (`oa:prestamo:*`), nada personal en git. Cálculo en `src/lib/prestamo.ts` con pruebas del ejemplo del diseño. Probado en local con un Upstash falso en memoria: crear, abonar, anular, enlace inválido y móvil a 375 px. No se tocó el home, Wompi ni la consultoría.
+
+- Pendiente de Omar: publicar, entrar a `/admin/prestamos`, crear el préstamo real con su fecha y abonos, y mandarle el enlace al deudor.
+
+---
+
 ## 2026-12-09 — `npm audit` vuelve a verde
 
 El check «npm audit» de `security.yml` fallaba en `main` al menos desde el 7 dic. Al 9 dic eran 6 avisos (1 crítico, 1 alto, 4 moderados), todos en dependencias transitivas salvo Astro: astro 7.4.0 (XSS por nombres de etiqueta dinámicos), cross-spawn 7.0.6, glob 14.0.4 (con `@vercel/nft`), minimatch 11.0.7 y tar 7.5.22. `npm audit fix` sin `--force` (con npm 10) subió astro a 7.4.14, cross-spawn a 7.1.2, minimatch a 11.0.12 y `@vercel/nft` a 1.11.22, con sus parches dentro de rango (vite 8.4.2, rolldown 1.4.0, shiki 4.6.1). Quedaban dos. Glob: el override `"@vercel/nft": { "glob": "14.0.4" }` del 28 oct ahora fijaba una versión con aviso; se quitó, porque `@vercel/nft` 1.11.22 ya pide `glob ^14.0.7` (queda 14.0.9). Tar: toda la línea 7 tiene aviso (afecta ≤ 8.0.1) y `@mapbox/node-pre-gyp` 2.0.3, la última, pide `tar ^7.4.0`; se resolvió con el override `"@mapbox/node-pre-gyp": { "tar": "8.1.6" }`. Tar 8 pide Node ≥ 22, que es el del proyecto, y `@vercel/nft` solo usa de node-pre-gyp `find` y el versionado: tar no corre en el build. No se usó `--force` ni se subió el adaptador de Vercel a la 12. Verificado: `npx npm@10 ci --ignore-scripts` y `npm audit --audit-level=moderate` en 0, 229 pruebas, build, y `astro check` con los mismos 4 errores previos de `tests/directory-seo.test.ts`.

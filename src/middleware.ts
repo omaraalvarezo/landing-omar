@@ -7,7 +7,8 @@ import { getSecret } from 'astro:env/server';
 import { verify } from './lib/admin-session';
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  if (context.url.pathname === '/admin' || context.url.pathname === '/admin/') {
+  const path = context.url.pathname;
+  if (path === '/admin' || path === '/admin/' || path === '/admin/prestamos' || path === '/admin/prestamos/') {
     const cookie = context.cookies.get('__admin_session');
     const secret = getSecret('SESSION_SECRET');
 

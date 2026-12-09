@@ -300,6 +300,24 @@ que redesplegar y hacer un envío real de prueba. También falta sumar este form
 
 ---
 
+## `/cuenta`: préstamos personales de Omar (2026-12-09)
+
+Cuenta privada por enlace para un préstamo de Omar a una persona: el deudor ve cuánto debe hoy,
+la tasa con su fuente y cada abono partido en interés y capital. No es producto del sitio ni se
+enlaza desde ninguna página pública. Diseño en `docs/superpowers/specs/2026-12-09-cuenta-prestamo-design.md`.
+
+- **Datos solo en Upstash** (`oa:prestamo:*`): nombre, montos y movimientos nunca van a git. El
+  enlace lleva un token de 64 hex; en Redis queda su hash, así que se ve una sola vez al crear o
+  rotar.
+- **Cálculo** en `src/lib/prestamo.ts` (puro, con pruebas): tasa diaria `(1+EA)^(1/365) − 1`,
+  interés simple por tramo redondeado al peso, el abono paga primero interés (art. 1653 C.C.) y el
+  interés no genera interés (art. 2235). La tasa no puede pasar la usura (`USURA_EA`, 29,27% en
+  diciembre de 2026: actualízala si se crea un préstamo con otra usura vigente).
+- **Registro de solo agregar:** un abono no se edita ni se borra; se anula con un movimiento que
+  queda a la vista.
+- **Admin:** `/admin/prestamos`, con la misma sesión de `/admin` (el middleware la reconoce). Los
+  endpoints `/api/prestamo/crear` y `/api/prestamo/movimiento` responden 404 sin sesión.
+
 ## Medición
 
 Vercel Web Analytics por el mismo origen (`/_vercel/insights`, sin tocar la CSP). `<Analytics />`
@@ -335,7 +353,10 @@ src/
 │   ├── sistemas/pedido/[orderId].astro ← pedido del comprador (cookie o ?t=)
 │   ├── implementacion.astro            ← curso uno a uno (reglas y precios en lib/implementacion.ts)
 │   ├── terminos.astro · privacidad.astro
+│   ├── cuenta/[token].astro            ← cuenta de préstamo del deudor (solo lectura)
+│   ├── admin/prestamos.astro           ← crear préstamo, abonos, anular, rotar enlace
 │   └── api/
+│       ├── prestamo/crear.ts · prestamo/movimiento.ts ← solo con sesión de /admin
 │       ├── contacto.ts                 ← lista de espera → Resend → correo de Omar
 │       ├── implementacion.ts           ← solicitud del curso uno a uno → Resend → correo de Omar
 │       └── herramientas/
@@ -366,6 +387,7 @@ src/
     ├── track.ts · track-server.ts
     ├── framework.ts     ← 4C, solo para /recursos y /sobre-mi
     ├── wompi.ts · money.ts
+    ├── prestamo.ts · prestamo-store.ts · prestamo-api.ts ← cálculo, Upstash y validación de /cuenta
 
 scripts/notify-sistema-videos.mjs · scripts/list-kit-orders.mjs
 tests/**/*.test.ts       ← Vitest
