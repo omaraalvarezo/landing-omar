@@ -9,8 +9,8 @@ fuentes:
   - "[[../sintesis/posicionamiento-consultoria-dos-horas]]"
   - "[[../../../grupo-enzo/enzo-motorsport/site/index.html]]"
   - "[[../../../grupo-enzo/arkhe/components/ArkheSpaceWebsite.jsx]]"
-  - "[[../../../second-brain/projects/marca-personal-tiktok/serie-90-dias/01-reglas-de-voz.md]]"
-  - "[[../../../second-brain/projects/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md]]"
+  - "[[../../../cerebro/personal/marca-personal-tiktok/serie-90-dias/01-reglas-de-voz.md]]"
+  - "[[../../../cerebro/personal/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md]]"
 creado: 2026-08-20
 actualizado: 2026-08-20
 ---

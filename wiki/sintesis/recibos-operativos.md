@@ -4,13 +4,13 @@ tipo: sintesis
 dominio: [copy, conversion, brand]
 tags: [recibos, cifras, enzo, arkhe, sistema-de-enzo, entregas, evidencia]
 fuentes:
-  - "[[../../../second-brain/projects/cotizador-enzo/README.md]]"
-  - "[[../../../second-brain/projects/cotizador-enzo/log.md]]"
-  - "[[../../../second-brain/projects/cotizador-enzo/src/constants/taller.js]]"
-  - "[[../../../second-brain/projects/cotizador-enzo/supabase/migrations/20260819_tiempos_taller.sql]]"
+  - "[[../../../cotizador-enzo/README.md]]"
+  - "[[../../../cotizador-enzo/log.md]]"
+  - "[[../../../cotizador-enzo/src/constants/taller.js]]"
+  - "[[../../../cotizador-enzo/supabase/migrations/20260819_tiempos_taller.sql]]"
   - "[[../../../grupo-enzo/enzo-motorsport/log.md]]"
-  - "[[../../../second-brain/projects/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md]]"
-  - "[[../../../second-brain/CLAUDE.md]]"
+  - "[[../../../cerebro/personal/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md]]"
+  - "[[../../../cerebro/.respaldo-second-brain-20261126.tar.gz]]"
   - "[[../../../CLAUDE.md]]"
 creado: 2026-10-17
 actualizado: 2026-10-17
@@ -46,9 +46,9 @@ Cómo se presentan:
 - **Cómo se calculó:** el día que se agregaron los tiempos como KPI se midió el promedio de las
   órdenes entregadas en los 30 días anteriores con `taller_dashboard_stats`: recibido → listo =
   2,9 días; listo → entregado = 7,9 días. Redondeado a 3 y 8.
-- **Fuente:** `second-brain/projects/cotizador-enzo/README.md#L726-L734` ("Medición real al
+- **Fuente:** `cotizador-enzo/README.md#L726-L734` ("Medición real al
   implementarlo: 2,9 días de trabajo vs 7,9 esperando al cliente"); cálculo en
-  `second-brain/projects/cotizador-enzo/supabase/migrations/20260819_tiempos_taller.sql`
+  `cotizador-enzo/supabase/migrations/20260819_tiempos_taller.sql`
   (ventana `interval '30 days'`, `avg`).
 - **Fecha de la evidencia:** 2026-08-18.
 - **Para qué sirve en la página:** respalda la pieza de aviso y seguimiento. El cuello no era el
@@ -61,7 +61,7 @@ Cómo se presentan:
   fotos de salida ("las fotos de salida se tomaban en 2 de 78 entregas"). No es un conteo hecho
   para este recibo y el registro no fija la ventana. 78 redondeado a 80.
 - **Origen público:** "según una revisión del sistema de Enzo, sep 2026".
-- **Fuente:** `second-brain/projects/cotizador-enzo/log.md#L364`.
+- **Fuente:** `cotizador-enzo/log.md#L364`.
 - **Fecha de la evidencia:** 2026-09-24.
 - **Cuidado al redactar:** el registro no dice cuántas de esas 78 tienen acta firmada por el
   cliente; la etiqueta solo dice "registradas".
@@ -71,7 +71,7 @@ Cómo se presentan:
 - **Valor:** aprox. 3 % de las entregas tenía fotos de salida antes de que el sistema las pidiera.
 - **Cómo se calculó:** 2 de 78 = 2,6 %, redondeado a 3 %. Ese mismo cambio hizo que la entrega
   pida las tomas de salida que tienen foto de ingreso y que saltarlas exija motivo y PIN.
-- **Fuente:** `second-brain/projects/cotizador-enzo/log.md#L364`.
+- **Fuente:** `cotizador-enzo/log.md#L364`.
 - **Fecha de la evidencia:** 2026-09-24.
 - **Para qué sirve:** es una cifra del "antes", honesta. Muestra por qué la entrega con fotos tiene
   que estar en el flujo y no depender de la memoria.
@@ -82,8 +82,8 @@ Cómo se presentan:
 - **Cómo se calculó:** regla de diseño, no medición. La lista se armaba por servicio y llegaba a
   18 ítems (un polarizado sacaba 10, dos de ellos no aplicaban). Omar la reemplazó por los mismos
   5 puntos para todo vehículo. El 18 es el máximo que alcanzaba, por eso el valor dice "de hasta".
-- **Fuente:** `second-brain/projects/cotizador-enzo/src/constants/taller.js#L502-L505`; también
-  `second-brain/projects/cotizador-enzo/README.md#L633`.
+- **Fuente:** `cotizador-enzo/src/constants/taller.js#L502-L505`; también
+  `cotizador-enzo/README.md#L633`.
 - **Fecha de la evidencia:** 2026-08-03 (fecha del comentario; commit `6c66972f` del 2026-08-04).
 
 ### 5. Órdenes del taller · `ordenes-taller` · Enzo · inferido
@@ -93,7 +93,7 @@ Cómo se presentan:
   del 2026-09-17 ("46 de 106 ordenes del taller"). No es un conteo hecho para este recibo y no dice
   qué estados incluye. 106 redondeado a 100.
 - **Origen público:** "según una revisión del sistema de Enzo, sep 2026".
-- **Fuente:** `second-brain/projects/cotizador-enzo/log.md#L349`.
+- **Fuente:** `cotizador-enzo/log.md#L349`.
 - **Fecha de la evidencia:** 2026-09-17.
 
 ### 6. Garantías · `garantias-registradas` · Enzo · inferido
@@ -104,7 +104,7 @@ Cómo se presentan:
   hecho para este recibo. Incluye garantías históricas ingresadas a mano; no todas están aprobadas
   ni publicadas en enzomotorsport.co/garantia. 497 redondeado a 500.
 - **Origen público:** "según una revisión del sistema de Enzo, sep 2026".
-- **Fuente:** `second-brain/projects/cotizador-enzo/log.md#L349`.
+- **Fuente:** `cotizador-enzo/log.md#L349`.
 - **Fecha de la evidencia:** 2026-09-17.
 - **Cuidado al redactar:** no decir "publicadas" ni "por placa". La web solo muestra las aprobadas
   (`README.md#L600`).
@@ -129,7 +129,7 @@ afirmarlos con más fuerza, hace falta un conteo de solo lectura hecho a propós
 - **Cuidado al redactar:** no decir que el equipo entra al cotizador con su PIN. El inventario es de
   abril de 2026 y desde el 2026-08-12 los PINs del equipo de Enzo ya no abren la app: sirven para el
   kiosco y para firmar (`CLAUDE.md` raíz, §3.2).
-- **Fuente:** `second-brain/projects/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md#L17`.
+- **Fuente:** `cerebro/personal/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md#L17`.
 - **Fecha de la evidencia:** 2026-04-21 (fecha de actualización del inventario).
 
 ### 9. P&L de Arkhē de 1,5 h a 10 min · `pl-arkhe` · Arkhē (recibo actual del home)
@@ -137,7 +137,7 @@ afirmarlos con más fuerza, hace falta un conteo de solo lectura hecho a propós
 - **Valor:** aprox. 1,5 h → 10 min para leer el P&L del mes.
 - **Cómo se calculó:** número escrito por Omar en el inventario (caso A2): "El P&L de Arkhē lo leo
   en 10 min con Claude. Antes: 1.5 horas con el contador." Estimado propio, sin medición en sistema.
-- **Fuente:** `second-brain/projects/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md#L82`.
+- **Fuente:** `cerebro/personal/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md#L82`.
 - **Origen público:** "estimado de Omar sobre el P&L de Arkhē, abr 2026".
 - **Fecha de la evidencia:** 2026-04-21.
 - **Nota:** el home hoy lo escribe "1.5 h"; en español va "1,5 h".
@@ -149,7 +149,7 @@ afirmarlos con más fuerza, hace falta un conteo de solo lectura hecho a propós
 | "20 → 2 minutos" · cotización Enzo | enzo | Sí: inventario `#L17`. Es estimado de Omar, no medición | Se queda, con origen "estimado de Omar…". Ver recibo 8 |
 | "10 horas / semana" · reporte Grupo Enzo | grupo | Sí, pero vencida: inventario `#L29` ("2h/día ahorradas → 10h/semana") | **No publicar.** Ver abajo |
 | "1.5 h → 10 min" · P&L Arkhē | arkhe | Sí: inventario `#L82`. Estimado de Omar | Se queda como "aprox. 1,5 h → 10 min". Ver recibo 9 |
-| "$19,9M al mes" · dependencia/operación | enzo | Sí: `second-brain/CLAUDE.md#L265` (alerta 1) e inventario `#L54` | **No publicar.** Ver abajo |
+| "$19,9M al mes" · dependencia/operación | enzo | Sí: `second-brain/CLAUDE.md#L265` (versión del 2026-11; copia en `cerebro/.respaldo-second-brain-20261126.tar.gz`) (alerta 1) e inventario `#L54` | **No publicar.** Ver abajo |
 
 ## Cifras con fuente que no se recomiendan
 
@@ -159,11 +159,11 @@ afirmarlos con más fuerza, hace falta un conteo de solo lectura hecho a propós
   `enzo-telegram-report`). Mostrarla en presente describe un sistema que ya no corre. Además es un
   estimado (2 h/día) sin medición. Si se quiere un recibo de reportes, hace falta una medición nueva
   del tablero que lo reemplazó.
-- **"$19,9M al mes" (dependencia, enzo).** Tiene fuente (`second-brain/CLAUDE.md#L265`, alerta 1,
+- **"$19,9M al mes" (dependencia, enzo).** Tiene fuente (`second-brain/CLAUDE.md#L265` (versión del 2026-11; copia en `cerebro/.respaldo-second-brain-20261126.tar.gz`), alerta 1,
   e inventario `#L54`), pero describe a una persona del equipo y su facturación. Choca con "cero
   datos de empleados" y con no mostrar cifras internas. Tampoco trae fecha de medición.
 - **Respuestas NPS.** La ventana de julio a septiembre de 2026 dio 11 respuestas
-  (`second-brain/projects/cotizador-enzo/log.md#L397`; `README.md#L1131` dice que no llega a 20).
+  (`cotizador-enzo/log.md#L397`; `README.md#L1131` dice que no llega a 20).
   Es real, pero frente a las aprox. 80 entregas registradas a septiembre deja ver una muestra pequeña y
   una tasa de respuesta baja. No sirve como prueba de que el sistema funciona.
 - **37 órdenes con foto del baúl** (`README.md#L720`, 2026-09-10). Real, pero describe un bug
@@ -179,7 +179,7 @@ cifras aproximadas: ponerles "aprox." las falsearía. Si una página los quiere 
 con `kind: "exacto"`, como el recibo 4.
 
 - **8 fotos obligatorias en la recepción**, en una sola vuelta al carro:
-  `second-brain/projects/cotizador-enzo/src/components/taller/capturaSecuencia.js` y
+  `cotizador-enzo/src/components/taller/capturaSecuencia.js` y
   `README.md#L704-L716` (sesión 2026-09-10). Antes eran 7; el baúl entró el 2026-08-17.
 - **5 puntos de la inspección final:** `src/constants/taller.js#L512-L538` del cotizador.
 

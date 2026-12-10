@@ -7,7 +7,7 @@ fuentes:
   - "[[../../CLAUDE.md]]"
   - "[[../../../CLAUDE.md]]"
   - "[[../../../adjudika/CLAUDE.md]]"
-  - "[[../../../second-brain/projects/cotizador-enzo/README.md]]"
+  - "[[../../../cotizador-enzo/README.md]]"
 creado: 2026-08-19
 actualizado: 2026-08-20
 ---
