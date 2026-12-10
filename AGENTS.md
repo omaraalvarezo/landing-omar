@@ -436,9 +436,9 @@ Fuentes locales clave para decisiones del home:
 - Enzo: `../grupo-enzo/enzo-motorsport/site/index.html`
 - Arkhē web: `../arkhe/components/ArkheSpaceWebsite.jsx`
 - Arkhē brandbook: `../sara-wrapped/raw/media/00026246-Brandbook_Arkhé.pdf`
-- Voz TikTok: `../second-brain/projects/marca-personal-tiktok/serie-90-dias/01-reglas-de-voz.md`
-- Casos reales: `../second-brain/projects/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md`
-- Cotizador de Enzo (contenido y recibos del sistema): `../second-brain/projects/cotizador-enzo/`
+- Voz TikTok: `../cerebro/personal/marca-personal-tiktok/serie-90-dias/01-reglas-de-voz.md`
+- Casos reales: `../cerebro/personal/marca-personal-tiktok/serie-90-dias/07-inventario-casos.md`
+- Cotizador de Enzo (contenido y recibos del sistema): `../cotizador-enzo/`
 
 ---
 
