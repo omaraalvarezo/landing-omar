@@ -480,6 +480,11 @@ línea 7 de tar tiene aviso alto (afecta ≤ 8.0.1) y `@mapbox/node-pre-gyp` pid
 tar ≥ 8.0.2 (revisar con `npm view @mapbox/node-pre-gyp dependencies.tar`). `@vercel/nft` ya no
 necesita override de glob: desde la 1.11.22 pide `glob ^14.0.7`.
 
+El override `"css-what": "8.1.0"` existe desde el 2026-12-10 porque css-what < 8.1.0 tiene tres avisos
+moderados y svgo 4.1.0 (vía astro) pide `css-what ^7.0.0`. Va en el primer nivel: anidado bajo `svgo`
+deja una copia 7.0.0 para css-select. Quitarlo cuando svgo pida css-what ≥ 8.1.0 (revisar con
+`npm view svgo dependencies`).
+
 ## Comandos
 
 ```bash
