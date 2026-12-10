@@ -10,18 +10,14 @@ import type { APIRoute } from 'astro';
 import { getSecret } from 'astro:env/server';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
+import { upstashCredenciales } from '../../lib/upstash-env';
 import { CONTACT_BODY_MAX_BYTES, CONTACT_EMAIL } from '../../lib/consulting';
 import { validateWaitlist, WAITLIST_WANT_LABELS } from '../../lib/waitlist';
 import oficios from '../../data/oficios.json';
 import paises from '../../data/paises.json';
 
-const redis =
-  getSecret('UPSTASH_REDIS_REST_URL') && getSecret('UPSTASH_REDIS_REST_TOKEN')
-    ? new Redis({
-        url: getSecret('UPSTASH_REDIS_REST_URL'),
-        token: getSecret('UPSTASH_REDIS_REST_TOKEN'),
-      })
-    : null;
+const upstash = upstashCredenciales();
+const redis = upstash.url && upstash.token ? new Redis(upstash) : null;
 
 const ratelimit = redis
   ? new Ratelimit({

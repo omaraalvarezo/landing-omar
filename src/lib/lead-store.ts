@@ -1,5 +1,6 @@
 import { getSecret } from 'astro:env/server';
 import { Redis } from '@upstash/redis';
+import { upstashCredenciales } from './upstash-env';
 
 const TOKEN = /^[a-f0-9]{64}$/;
 const EMAIL_HASH = /^[a-f0-9]{64}$/;
@@ -23,10 +24,6 @@ interface DownloadGrant {
   uses: number;
 }
 
-function env(name: keyof ImportMetaEnv): string {
-  return String(getSecret(String(name)) || '').trim();
-}
-
 function storePrefix(): string {
   return `oa:lead:${STORE_ENVIRONMENT}`;
 }
@@ -35,8 +32,7 @@ let client: Redis | null = null;
 
 function redis(): Redis {
   if (client) return client;
-  const url = env('UPSTASH_REDIS_REST_URL');
-  const token = env('UPSTASH_REDIS_REST_TOKEN');
+  const { url, token } = upstashCredenciales();
   if (!url || !token) throw new Error('LEAD_STORE_NOT_CONFIGURED');
   client = new Redis({ url, token });
   return client;

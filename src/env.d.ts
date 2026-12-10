@@ -7,8 +7,12 @@
 interface ImportMetaEnv {
   readonly ADMIN_PASSWORD_HASH: string;
   readonly SESSION_SECRET: string;
-  readonly UPSTASH_REDIS_REST_URL: string;
-  readonly UPSTASH_REDIS_REST_TOKEN: string;
+  /** Base de Upstash creada por Vercel Marketplace (landing-omar-redis). Tiene prioridad. */
+  readonly KV_REST_API_URL?: string;
+  readonly KV_REST_API_TOKEN?: string;
+  /** Base anterior; solo se usa si faltan las KV_*. */
+  readonly UPSTASH_REDIS_REST_URL?: string;
+  readonly UPSTASH_REDIS_REST_TOKEN?: string;
   readonly PUBLIC_SITE_URL: string;
   readonly WOMPI_ENVIRONMENT: 'test' | 'production';
   readonly WOMPI_PUBLIC_KEY: string;
