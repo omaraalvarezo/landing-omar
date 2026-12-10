@@ -5,7 +5,7 @@
 //   oa:prestamo:ids         → set con todos los ids
 
 import { Redis } from '@upstash/redis';
-import { getSecret } from 'astro:env/server';
+import { upstashCredenciales } from './upstash-env';
 import type { Prestamo } from './prestamo';
 
 const PREFIX = 'oa:prestamo';
@@ -21,8 +21,7 @@ let client: Redis | null = null;
 
 function redis(): Redis {
   if (client) return client;
-  const url = String(getSecret('UPSTASH_REDIS_REST_URL') || '').trim();
-  const token = String(getSecret('UPSTASH_REDIS_REST_TOKEN') || '').trim();
+  const { url, token } = upstashCredenciales();
   if (!url || !token) throw new Error('PRESTAMO_STORE_NOT_CONFIGURED');
   client = new Redis({ url, token });
   return client;

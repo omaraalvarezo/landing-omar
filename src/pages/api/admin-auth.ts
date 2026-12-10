@@ -9,16 +9,12 @@ import { getSecret } from 'astro:env/server';
 import bcrypt from 'bcryptjs';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
+import { upstashCredenciales } from '../../lib/upstash-env';
 import { sign } from '../../lib/admin-session';
 
 // Redis solo se inicializa si las env vars están seteadas.
-const redis =
-  getSecret('UPSTASH_REDIS_REST_URL') && getSecret('UPSTASH_REDIS_REST_TOKEN')
-    ? new Redis({
-        url: getSecret('UPSTASH_REDIS_REST_URL'),
-        token: getSecret('UPSTASH_REDIS_REST_TOKEN'),
-      })
-    : null;
+const upstash = upstashCredenciales();
+const redis = upstash.url && upstash.token ? new Redis(upstash) : null;
 
 const ratelimit = redis
   ? new Ratelimit({

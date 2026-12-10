@@ -1,5 +1,6 @@
 import { getSecret } from 'astro:env/server';
 import { Redis } from '@upstash/redis';
+import { upstashCredenciales } from './upstash-env';
 import { getProduct, type ProductId } from './products';
 
 export type KitPaymentStatus = 'CREATED' | 'PENDING' | 'APPROVED' | 'DECLINED' | 'VOIDED' | 'ERROR';
@@ -47,10 +48,6 @@ const ORDER_ID = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a
 const STORE_ENVIRONMENT: 'test' | 'production' =
   getSecret('WOMPI_ENVIRONMENT') === 'production' ? 'production' : 'test';
 
-function env(name: keyof ImportMetaEnv): string {
-  return String(getSecret(String(name)) || '').trim();
-}
-
 function storePrefix(): string {
   return `oa:kit:${STORE_ENVIRONMENT}`;
 }
@@ -59,8 +56,7 @@ let client: Redis | null = null;
 
 function redis(): Redis {
   if (client) return client;
-  const url = env('UPSTASH_REDIS_REST_URL');
-  const token = env('UPSTASH_REDIS_REST_TOKEN');
+  const { url, token } = upstashCredenciales();
   if (!url || !token) throw new Error('KIT_STORE_NOT_CONFIGURED');
   client = new Redis({ url, token });
   return client;

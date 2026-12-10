@@ -59,7 +59,7 @@ const fuenteSugerida = 'Mejor CDT a 360 días: 13,12% E.A. (Bancamía; Superfina
         </div>
       </div>
 
-      {caido && <p class="pr__error">El almacén (Upstash) no está disponible: revisa las variables UPSTASH_REDIS_REST_*.</p>}
+      {caido && <p class="pr__error">El almacén (Upstash) no está disponible: revisa KV_REST_API_URL y KV_REST_API_TOKEN en Vercel.</p>}
 
       {filas.map(({ p, cuenta, anulables }) => (
         <section class="pr__card" aria-label={`Préstamo de ${p.deudor}`}>

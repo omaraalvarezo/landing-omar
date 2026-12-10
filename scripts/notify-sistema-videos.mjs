@@ -22,10 +22,10 @@ if (videos.length === 0) {
   process.exit(0);
 }
 
-const url = process.env.UPSTASH_REDIS_REST_URL || '';
-const token = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '';
+const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
 if (!url || !token) {
-  console.error('Faltan UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN.');
+  console.error('Faltan KV_REST_API_URL y KV_REST_API_TOKEN (o las UPSTASH_REDIS_REST_* de antes).');
   process.exit(1);
 }
 
