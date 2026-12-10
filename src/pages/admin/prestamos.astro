@@ -92,7 +92,7 @@ const fuenteSugerida = 'Mejor CDT a 360 días: 13,12% E.A. (Bancamía; Superfina
             <form class="pr__form" data-accion="abono" data-id={p.id}>
               <h3>registrar abono</h3>
               <label>fecha <input name="fecha" type="date" value={hoy} min={p.fechaInicio} max={hoy} required /></label>
-              <label>monto <input name="monto" type="text" inputmode="numeric" placeholder="1.000.000" required /></label>
+              <label>monto <input name="monto" type="text" inputmode="numeric" data-pesos autocomplete="off" placeholder="1.000.000" required /></label>
               <label>nota <input name="nota" type="text" maxlength="200" placeholder="Nequi, efectivo…" /></label>
               <button type="submit">registrar</button>
               <p class="pr__msg" role="alert"></p>
@@ -128,8 +128,8 @@ const fuenteSugerida = 'Mejor CDT a 360 días: 13,12% E.A. (Bancamía; Superfina
         <h2>préstamo nuevo</h2>
         <form class="pr__form pr__form--nuevo" data-accion="crear">
           <label>deudor <input name="deudor" type="text" maxlength="80" required /></label>
-          <label>capital <input name="capitalInicial" type="text" inputmode="numeric" placeholder="5.000.000" required /></label>
-          <label>interés anterior <input name="interesAnterior" type="text" inputmode="numeric" placeholder="0" /></label>
+          <label>capital <input name="capitalInicial" type="text" inputmode="numeric" data-pesos autocomplete="off" placeholder="5.000.000" required /></label>
+          <label>interés anterior <input name="interesAnterior" type="text" inputmode="numeric" data-pesos autocomplete="off" placeholder="0" /></label>
           <label>fecha de inicio <input name="fechaInicio" type="date" max={hoy} value={hoy} required /></label>
           <label>tasa E.A. (%) <input name="tasaEA" type="text" inputmode="decimal" value="15,12" required /></label>
           <label>fecha de consulta de la tasa <input name="tasaConsultada" type="date" max={hoy} value="2026-12-09" required /></label>
@@ -207,6 +207,25 @@ const fuenteSugerida = 'Mejor CDT a 360 días: 13,12% E.A. (Bancamía; Superfina
     const digitos = String(value ?? '').replace(/\D/g, '');
     return digitos ? Number(digitos) : undefined;
   };
+
+  // Los campos de pesos se escriben con punto de miles mientras se teclea (5.000.000).
+  // El cursor se queda detrás del mismo dígito aunque cambien los puntos.
+  const conMiles = (digitos: string) => digitos.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[data-pesos]')) {
+    input.addEventListener('input', () => {
+      const antes = input.value;
+      const cursor = input.selectionStart ?? antes.length;
+      const digitosAntesDelCursor = antes.slice(0, cursor).replace(/\D/g, '').length;
+      const nuevo = conMiles(antes.replace(/\D/g, '').replace(/^0+(?=\d)/, ''));
+      if (nuevo === antes) return;
+      input.value = nuevo;
+      let posicion = 0;
+      for (let vistos = 0; posicion < nuevo.length && vistos < digitosAntesDelCursor; posicion++) {
+        if (/\d/.test(nuevo[posicion])) vistos++;
+      }
+      input.setSelectionRange(posicion, posicion);
+    });
+  }
 
   const caja = document.getElementById('pr-enlace');
   const campo = document.getElementById('pr-enlace-url') as HTMLInputElement | null;
