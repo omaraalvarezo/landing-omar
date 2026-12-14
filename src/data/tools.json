@@ -448,7 +448,7 @@
     "nombre": "remove.bg",
     "url": "https://www.canva.com/features/background-remover/",
     "categoria": "diseno",
-    "desc": "El 7 dic 2026 la portada de remove.bg responde 301 y abre el quitafondos de Canva. La página de precios también redirige. Esta lectura no dejó un precio nuevo.",
+    "desc": "El 14 dic 2026 la portada de remove.bg sigue abriendo el quitafondos de Canva. La página de precios también redirige. Esta lectura no dejó un precio nuevo.",
     "featured": false,
     "featuredUntil": null,
     "sponsor": false,
@@ -622,5 +622,41 @@
     "sponsor": false,
     "sponsorUntil": null,
     "added": "2026-12-07"
+  },
+  {
+    "slug": "siigo",
+    "nombre": "Siigo",
+    "url": "https://www.siigo.com/",
+    "categoria": "productividad",
+    "desc": "Facturación en Colombia, con agente de consultas y factura por WhatsApp con IA. El 14 dic 2026, 24 documentos salen a 119.900 pesos al año.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-14"
+  },
+  {
+    "slug": "krea",
+    "nombre": "Krea",
+    "url": "https://www.krea.ai/",
+    "categoria": "diseno",
+    "desc": "Imagen y video con varios modelos, en un solo sitio. El 14 dic 2026 la FAQ lista el plan gratis en 0 dólares y Basic en 9 al mes o 5,25 con cobro anual.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-14"
+  },
+  {
+    "slug": "tldv",
+    "nombre": "tl;dv",
+    "url": "https://tldv.io/",
+    "categoria": "productividad",
+    "desc": "Notas de reuniones con transcripción. El 14 dic 2026 el plan gratis cuesta 0 dólares y Pro, cobrado al año, sale a 18 dólares por puesto al mes.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-14"
   }
 ]
