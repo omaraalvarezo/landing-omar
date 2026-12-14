@@ -6,7 +6,7 @@ tags: [directorio, contenido, newsletter, seo]
 fuentes:
   - "[[wiki/decisiones/directorio-herramientas-ia]]"
 creado: 2026-10-16
-actualizado: 2026-12-07
+actualizado: 2026-12-14
 ---
 
 # Rutina editorial del directorio de IA
@@ -38,6 +38,29 @@ el cuerpo y pasar `npm run content:check`.
 - Una noticia enlaza la guía “para” que le corresponde. La ficha de la herramienta muestra esas notas al revés.
 - Precios de un tercero se fechan. Si la fuente no trae el precio, el campo dice que no está publicado.
 - No se publica en TikTok, Instagram, X ni LinkedIn de Omar sin un pedido explícito de esa pieza.
+
+## Fuentes de la edición del 14 dic 2026
+
+Esas notas están en el repositorio. La siguiente edición vuelve a abrir la página, no el resumen:
+
+- Google, 8 dic 2026: `https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/`
+- Google, 9 dic 2026: `https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/`
+- Google, 10 dic 2026: `https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/`
+- Google, 10 dic 2026: `https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/`
+- OpenAI, 11 dic 2026: `https://openai.com/index/introducing-gpt-6-3-astra/`
+- OpenAI, notas de lanzamiento abiertas el 14 dic 2026, entradas del 8 al 11 dic: `https://help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- OpenAI, changelog de la API, 11 dic 2026: `https://developers.openai.com/api/docs/changelog`
+- Meta, 10 dic 2026: `https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/`
+- Photoroom, pestaña Yearly abierta el 14 dic 2026: `https://www.photoroom.com/pricing`
+- Siigo Colombia, portada y precios abiertos el 14 dic 2026: `https://www.siigo.com/` y `https://siigo.com/precios-siigo/`
+- Krea, portada y precios abiertos el 14 dic 2026: `https://www.krea.ai/` y `https://www.krea.ai/pricing`
+- tl;dv, portada y precios abiertos el 14 dic 2026: `https://tldv.io/` y `https://tldv.io/pricing`
+
+`https://www.siigo.com/precios/` respondió 404. Los pesos salen de `https://siigo.com/precios-siigo/`. En Facturación electrónica PRO la página dice a la vez que incluye el plan de 1500 documentos y que el tope es de 500. No se eligió una de las dos cifras. `https://klingai.com/pricing` respondió 200 y el texto visible no dejó un plan. `https://www.magnific.com/` y `https://leonardo.ai/` respondieron 403. No se agregaron. Las tarjetas de Krea muestran cifras distintas de la FAQ: la ficha cita la FAQ, que dice que esos montos son de lista, antes del descuento.
+
+Se abrieron y no se usaron como nota de pyme: comprar merchandising de ChatGPT Images del 10 dic, porque el pedido es solo en Estados Unidos; los resultados de laboratorio y las citas médicas del 9 dic, porque salen para cuentas de Estados Unidos; el plugin de bienes raíces del 8 dic, porque no cambia el taller; el comunicado de criptografía del 5 dic y el informe de riesgo de Anthropic del 10 dic, porque no son una herramienta del local; la reconstrucción de moléculas del 10 dic; el trabajo de Mazda con Astra del 9 dic, porque es diseño de una pieza en Siemens NX y no una orden de un taller; las apps conectadas de Gemini del 10 dic, porque los conectores nuevos no atienden el WhatsApp del negocio; y Gemini Transcribe 1 del 10 dic, porque el corte útil para una pyme no está en la app como una transcripción de la llamada del cliente, y los 1.000 términos y las 8 horas son de la API.
+
+`https://www.remove.bg/` sigue abriendo el quitafondos de Canva (`remove_bg_sunsetting`). La ficha del directorio ya apunta a esa página de Canva. `https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages` respondió 400 a un cliente automático y abrió en un navegador con la nota del 25 nov todavía publicada. No se cambió la URL. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
 
 ## Fuentes de la edición del 7 dic 2026
 
