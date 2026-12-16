@@ -1,6 +1,6 @@
 ---
 title: "IA para rotular un vehículo"
-description: "En rotulación, el texto del letrero lo aprueba quien lo encargó, no el chat. WhatsApp pide la frase y el vehículo, ChatGPT la copia y Canva la deja en el tamaño que tú fijaste. No inventa un lema, no cambia la placa y no da el carro por listo."
+description: "En rotulación, el texto del letrero lo aprueba quien lo encargó. El chat no inventa un lema, no cambia la placa y no da el carro por listo. WhatsApp pide la frase y el vehículo, ChatGPT la copia y Canva la deja en el tamaño que tú fijaste."
 published: 2026-12-14
 tools:
   - whatsapp-business
@@ -62,6 +62,7 @@ related:
   - pelicula-de-proteccion
   - detailing
   - contenido-para-redes
+  - responder-whatsapp
 ---
 
 La rotulación se traba cuando el primer mensaje ya mejora la frase. El cliente dictó un teléfono y el chat cambió un dígito, o inventó un lema que nadie aprobó.
@@ -76,4 +77,4 @@ Photoroom limpia el fondo de un trabajo que sí se puede mostrar. Si una letra c
 
 ## Lo que no hace esta página
 
-No inventa el lema, no mide el vinilo y no da el carro por listo. El editor de esta semana, en la [nota de Nano Banana 3](/herramientas-ia/noticias/nano-banana-3), tampoco escribe el teléfono.
+No inventa el lema, no mide el vinilo y no da el carro por listo. El editor de esta semana, en la [nota de Nano Banana 3](/herramientas-ia/noticias/nano-banana-3), tampoco escribe el teléfono. El mensaje de “lo estoy cortando”, si ya está escrito, sale por [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).

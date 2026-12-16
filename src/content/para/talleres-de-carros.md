@@ -2,7 +2,7 @@
 title: "IA para talleres de carros, sin memoria"
 description: "Un taller deja de depender de la memoria cuando la cotización, el WhatsApp y el recordatorio salen de un dato escrito. Esta guía usa ChatGPT, ManyChat, Notion, n8n, CapCut y HubSpot. No diagnostica el carro ni reemplaza un programa de taller."
 published: "2026-10-16"
-updated: 2026-12-09
+updated: 2026-12-16
 priority: 2
 tools:
   - chatgpt
@@ -98,7 +98,7 @@ El cliente compara con otro taller en el mismo chat. Necesita un texto corto: qu
 
 ## Seguimiento por WhatsApp
 
-“¿Cómo va?” es el mensaje que más se repite. La respuesta sale de un estado escrito: recibido, esperando repuesto o listo. Si el estado no está en Notion o en HubSpot, el mensaje vuelve a ser un audio improvisado.
+“¿Cómo va?” es el mensaje que más se repite. La respuesta sale de un estado escrito: recibido, esperando repuesto o listo. Si el estado no está en Notion o en [HubSpot](/herramientas-ia/hubspot), el mensaje vuelve a ser un audio improvisado. El seguimiento del contacto está en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm). Si nadie puede soltar la herramienta, el aviso que ya escribiste está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
 
 Desde el 1 oct 2026, la [nota de WhatsApp](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio) resume el cobro del mensaje de servicio. Automatizar no quita esa tarifa.
 

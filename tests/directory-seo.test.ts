@@ -65,8 +65,8 @@ describe('SEO del directorio', () => {
     expect(withFaqs.map((page) => page.id).sort()).toEqual(['indice', ...getCategories().map((category) => category.slug)].sort());
     for (const page of withFaqs) {
       const faqs = page.faqs ?? [];
-      expect(faqs.length).toBeGreaterThanOrEqual(3);
-      expect(faqs.length).toBeLessThanOrEqual(7);
+      expect(faqs.length, page.id).toBeGreaterThanOrEqual(3);
+      expect(faqs.length, page.id).toBeLessThanOrEqual(8);
       expect(new Set(faqs.map((faq) => faq.q)).size).toBe(faqs.length);
       for (const faq of faqs) {
         expect(faq.q.endsWith('?'), faq.q).toBe(true);
@@ -136,6 +136,8 @@ describe('SEO del directorio', () => {
     expect(seen.has('/herramientas-ia/para/barberias')).toBe(true);
     expect(seen.has('/herramientas-ia/para/lavanderias')).toBe(true);
     expect(seen.has('/herramientas-ia/para/talleres-de-carros')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/cobrar')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/armar-una-propuesta')).toBe(true);
     expect(seen.has('/sistemas/detailing')).toBe(true);
     expect(seen.has('/herramientas-ia/kit')).toBe(true);
     for (const tool of getTools()) {
@@ -198,6 +200,7 @@ describe('SEO del directorio', () => {
 
   it('las metas de las guías quedan en 155 caracteres sin cortar la primera frase útil', () => {
     const columns = ['para', 'noticias', 'prompts', 'semana', 'comparar', 'alternativas', 'casos', 'tendencias'];
+    const metas = new Map<string, string>();
     for (const column of columns) {
       for (const file of readdirSync(join('src/content', column)).filter((name) => name.endsWith('.md'))) {
         const data = frontmatter(readFileSync(join('src/content', column, file), 'utf8'));
@@ -205,6 +208,9 @@ describe('SEO del directorio', () => {
         expect(meta.length, file).toBeLessThanOrEqual(155);
         expect(meta.length, file).toBeGreaterThanOrEqual(70);
         expect(meta.endsWith('…'), `${file}: ${meta}`).toBe(false);
+        const previous = metas.get(meta);
+        expect(previous, `${column}/${file} repite la meta de ${previous}`).toBeUndefined();
+        metas.set(meta, `${column}/${file}`);
         expect(data.description.length, file).toBeGreaterThanOrEqual(80);
         expect(data.description.length, file).toBeLessThanOrEqual(320);
         if (column === 'para') {
@@ -218,7 +224,7 @@ describe('SEO del directorio', () => {
 
   it('las respuestas citables salen de las preguntas del índice y de las categorías', () => {
     expect(CITABLE_ANSWERS.length).toBeGreaterThanOrEqual(4);
-    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(15);
+    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(19);
     expect(new Set(CITABLE_ANSWERS.map((item) => item.q)).size).toBe(CITABLE_ANSWERS.length);
     for (const item of CITABLE_ANSWERS) {
       expect(item.href.startsWith('/herramientas-ia')).toBe(true);
@@ -239,6 +245,11 @@ describe('SEO del directorio', () => {
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.canva.com/pro/transparent-images/'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.canva.com/features/vectorizer/'))).toBe(true);
     expect(CITABLE_ANSWERS.filter((item) => item.a.startsWith('La mejor herramienta de IA gratis')).length).toBeGreaterThanOrEqual(3);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.camara.es/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('https://www.acelerapyme.gob.es/recursos/infografia/'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('manos ocupadas'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('contexto de mi negocio'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/armar-una-propuesta'))).toBe(true);
   });
 
   it('una URL suelta no se lleva la puntuación final ni un paréntesis de cierre sin pareja', () => {

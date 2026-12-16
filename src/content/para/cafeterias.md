@@ -1,6 +1,6 @@
 ---
 title: "IA para atender una cafetería"
-description: "En una cafetería, el producto y el precio salen de la carta de hoy, no del chat. WhatsApp responde horario y lo que sí hay, ChatGPT redacta con esa carta y Notion anota el pedido. No inventa un tamaño, un adicional ni un plato que no vendes."
+description: "En una cafetería, el producto y el precio salen de la carta de hoy. El chat no inventa un tamaño, un adicional ni un plato que no vendes. WhatsApp responde horario y lo que sí hay, ChatGPT redacta con esa carta y Notion anota el pedido."
 published: 2026-12-14
 tools:
   - whatsapp-business
@@ -62,6 +62,7 @@ related:
   - panaderias
   - cobrar
   - contenido-para-redes
+  - responder-whatsapp
 ---
 
 El pedido se traba cuando el primer mensaje ya arma un combo. El cliente pidió un café y el chat agregó un tamaño, un adicional y un precio que no están en la carta.
@@ -76,4 +77,4 @@ Photoroom limpia el fondo de un producto que sí vendes hoy. Si la imagen cambia
 
 ## Lo que no hace esta página
 
-No inventa la carta, no aparta una mesa y no emite la factura. [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) están en el directorio para facturar en Colombia: el ítem y el monto los escribes tú. Muse, en la [nota del 10 dic](/herramientas-ia/noticias/muse-pymes-en-brasil), no atiende esta barra desde Colombia.
+No inventa la carta, no aparta una mesa y no emite la factura. [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) están en el directorio para facturar en Colombia: el ítem y el monto los escribes tú. El horario y lo que sí hay, si nadie puede soltar la barra, salen por [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Muse, en la [nota del 10 dic](/herramientas-ia/noticias/muse-pymes-en-brasil), no atiende esta barra desde Colombia.

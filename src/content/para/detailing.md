@@ -2,7 +2,7 @@
 title: "IA para detailing: cotizar y entregar"
 description: "En detailing, la cita, la cotización del paquete y la foto de antes y después son el trabajo que el cliente ve. Esta guía usa CapCut, Canva, ChatGPT, ManyChat, Notion y n8n. No inventa reseñas ni publica un antes que no fotografiaste."
 published: "2026-10-16"
-updated: 2026-11-23
+updated: 2026-12-16
 priority: 1
 tools:
   - capcut
@@ -93,7 +93,7 @@ Los paquetes se escriben antes, con lo que incluyen y lo que no. ChatGPT solo re
 
 ## Seguimiento por WhatsApp
 
-El recordatorio del día anterior y el mensaje de entrega son los dos que más se repiten. Salen del dato de la cita, no de un texto nuevo cada vez. El cobro de los mensajes de servicio está en la [nota de WhatsApp](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio).
+El recordatorio del día anterior y el mensaje de entrega son los dos que más se repiten. Salen del dato de la cita, no de un texto nuevo cada vez. El cobro de los mensajes de servicio está en la [nota de WhatsApp](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio). Si tienes las manos en el carro, el canal escrito está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp) y el contacto de después, en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm).
 
 ## Recordatorio del trabajo hecho
 

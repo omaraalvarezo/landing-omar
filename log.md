@@ -831,6 +831,16 @@ El 9 dic, después del arreglo de la mañana, salieron tres avisos moderados de 
 
 ---
 
+## 2026-12-16 — SEO y respuestas citables del directorio
+
+Metas únicas en los prompts del 30 nov, del 7 dic y del 14 dic: la primera frase nombra la tanda, así el resultado no repite “Ocho prompts para ventas…”. Las guías del 14 dic (diagnóstico, mecánica a domicilio, película, rotulación y cafetería) y la nota de Gemini en Android Auto dejan en la meta la tarea y el límite. Títulos de ficha: Siigo (facturar lo ya cobrado), Krea (imagen y video) y tl;dv (notas de la reunión).
+
+Preguntas nuevas, con FAQPage: Cámaras IA (nota de la Cámara de España del 15 dic 2026: piloto con 60 pymes, Ceuta y otras catorce cámaras; no publica plazo, precio ni convocatoria abierta; este sitio no inscribe), WhatsApp con las manos ocupadas en el taller, contexto de ChatGPT o Claude (el dato que tú pegas; HubSpot o Notion guardan el siguiente paso) y el riesgo de conectar los datos (infografía de Acelera pyme del 20 nov 2026). No se llamó gratis a Cámaras IA: la nota oficial no lo dice.
+
+Enlaces entre WhatsApp, talleres, mecánica a domicilio, detailing, atención, ventas y CRM, y desde Siigo, Alegra, Claude y tl;dv hacia cobrar, cafeterías o la propuesta. `llms.txt` lista la tanda del 14 dic y esas respuestas. No se tocó Wompi, `/pedido`, Upstash ni la consultoría.
+
+---
+
 ## 2026-12-14 — Tanda editorial del directorio
 
 Edición semanal de `/herramientas-ia`. Cinco noticias (Nano Banana 3 del 8 dic, Gemini Notebook del 9 dic, correo del dot del 8 dic, Muse para pymes en Brasil del 10 dic, GPT-6.3 Astra del 11 dic), cinco guías (película de protección, diagnóstico con escáner, mecánica a domicilio, cafeterías, rotulación), herramienta de la semana Gemini, comparativa Gemini frente a Photoroom, alternativas a Photoroom y prompts del 14 dic. Entran Siigo, Krea y tl;dv, con ficha. Los pesos de Siigo salen de `precios-siigo`: `www.siigo.com/precios/` respondió 404. En el plan PRO la página dice 1.500 y 500 documentos a la vez; no se eligió una cifra. Los dólares de Krea salen de la FAQ de lista, no de la tarjeta cuando no coinciden. Los de tl;dv salen de la vista anual. La pestaña Yearly de Photoroom, releída este día, deja Pro, Max y Ultra con monto. `remove.bg` sigue abriendo el quitafondos de Canva. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
