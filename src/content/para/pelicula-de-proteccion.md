@@ -1,6 +1,6 @@
 ---
 title: "IA para cotizar película PPF"
-description: "En película de protección, el panel lo anota quien midió el carro, no el chat. WhatsApp pide el vehículo y la zona, ChatGPT redacta con el precio de tu lista y Notion guarda la orden. No cubre el capó entero por su cuenta, no inventa el rollo y no da el carro por listo."
+description: "En película de protección, el panel lo anota quien midió el carro. El chat no cubre el capó, no inventa el rollo y no da el carro por listo. WhatsApp pide el vehículo y la zona, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-14
 tools:
   - whatsapp-business
@@ -62,6 +62,7 @@ related:
   - polarizado
   - pintura-automotriz
   - lavaderos-de-carros
+  - responder-whatsapp
 ---
 
 La película se traba cuando el primer mensaje ya cubre el capó. El cliente dijo el modelo y el chat completó un frente, una marca y una duración que nadie midió.
@@ -76,4 +77,4 @@ Photoroom solo limpia el fondo de un rollo que sí vendes. Una marca cambiada no
 
 ## Lo que no hace esta página
 
-No elige el rollo, no mide un panel y no da el carro por listo. El editor de Gemini de esta semana, en la [nota de Nano Banana 3](/herramientas-ia/noticias/nano-banana-3), tampoco. Si al editar cambia el carro, esa foto no sale.
+No elige el rollo, no mide un panel y no da el carro por listo. El editor de Gemini de esta semana, en la [nota de Nano Banana 3](/herramientas-ia/noticias/nano-banana-3), tampoco. Si al editar cambia el carro, esa foto no sale. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).

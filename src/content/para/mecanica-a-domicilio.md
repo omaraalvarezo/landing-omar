@@ -1,6 +1,6 @@
 ---
 title: "IA para mecánica a domicilio"
-description: "En mecánica a domicilio, la dirección y la hora las anota una persona, no el chat. WhatsApp pide el síntoma y la zona, ChatGPT redacta con el precio de la visita y Notion guarda la cita. No promete la reparación en la calle ni publica la dirección."
+description: "En mecánica a domicilio, la dirección y la hora las anota una persona. El chat no promete la reparación en la calle ni publica la dirección. WhatsApp pide el síntoma y la zona, ChatGPT redacta con el precio de la visita y Notion guarda la cita."
 published: 2026-12-14
 tools:
   - whatsapp-business
@@ -62,6 +62,7 @@ related:
   - gruas
   - baterias-automotrices
   - cerrajeria-automotriz
+  - responder-whatsapp
 ---
 
 La salida se traba cuando el primer mensaje ya promete el arreglo. El cliente dijo el barrio y el chat completó una dirección, una pieza y una hora que nadie confirmó.
@@ -76,4 +77,4 @@ Photoroom limpia el fondo de una herramienta que sí llevas. No publica la casa 
 
 ## Lo que no hace esta página
 
-No confirma la calle, no nombra la pieza y no manda el aviso de llegada. Un correo del dot, en la [nota del 8 dic](/herramientas-ia/noticias/correo-del-dot), tampoco: puede comparar textos que tú reenviaste y no pone la visita en camino.
+No confirma la calle, no nombra la pieza y no manda el aviso de llegada. Un correo del dot, en la [nota del 8 dic](/herramientas-ia/noticias/correo-del-dot), tampoco: puede comparar textos que tú reenviaste y no pone la visita en camino. Si tienes las manos ocupadas, el mensaje que ya escribiste sale por [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).

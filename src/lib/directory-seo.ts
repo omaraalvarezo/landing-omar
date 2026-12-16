@@ -108,12 +108,16 @@ export const DIRECTORY_INDEX: DirectoryPageSeo = {
       q: '¿Puedo automatizar la atención y el seguimiento de leads?',
       a: 'Sí, en lo que ya tiene respuesta escrita: atención al cliente cubre el chat y WhatsApp, y ventas y CRM cubre el seguimiento. Una persona sigue cerrando quejas, precios y excepciones.',
     },
-    {
-      q: '¿Hay formación gratis de IA para una pyme en Latinoamérica?',
-      a: 'En Chile, la nota de [SENCE](https://sence.gob.cl/personas/noticias/sence-abre-2670-becas-gratuitas-en-programacion-datos-ciberseguridad-cloud-e-inteligencia-artificial) abre becas laborales con planes de inteligencia artificial: postula la persona que cumple los requisitos de esa página, no la empresa, hasta el 15 de diciembre. En Colombia, el [blog de Google](https://blog.google/intl/es-419/noticias-de-la-empresa/15-aniversario-google-colombia/) del 26 nov 2026 anuncia apoyos de Google.org por más de un millón de dólares en cuatro líneas, y una de ellas, con CENIA y la Fundación Futuro del Trabajo, capacitará a cerca de 15.000 pymes; el aliado local todavía no está anunciado. Este sitio no inscribe a nadie.',
-    },
-  ],
-};
+      {
+        q: '¿Hay formación gratis de IA para una pyme en Latinoamérica?',
+        a: 'En Chile, la nota de [SENCE](https://sence.gob.cl/personas/noticias/sence-abre-2670-becas-gratuitas-en-programacion-datos-ciberseguridad-cloud-e-inteligencia-artificial) abre becas laborales con planes de inteligencia artificial: postula la persona que cumple los requisitos de esa página, no la empresa, hasta el 15 de diciembre. En Colombia, el [blog de Google](https://blog.google/intl/es-419/noticias-de-la-empresa/15-aniversario-google-colombia/) del 26 nov 2026 anuncia apoyos de Google.org por más de un millón de dólares en cuatro líneas, y una de ellas, con CENIA y la Fundación Futuro del Trabajo, capacitará a cerca de 15.000 pymes; el aliado local todavía no está anunciado. Este sitio no inscribe a nadie.',
+      },
+      {
+        q: '¿Hay un programa de las Cámaras de Comercio para que una pyme pruebe IA?',
+        a: 'El 15 dic 2026 la [Cámara de España](https://www.camara.es/camara-de-comercio-de-ceuta-impulsa-junto-la-camara-de-espana-el-programa-nacional-camaras-ia-para) presentó Cámaras IA: un piloto con 60 pymes, en Ceuta y otras catorce cámaras, para diagnosticar necesidades y diseñar soluciones. Esa nota no publica plazo, precio ni una convocatoria abierta. Este sitio no inscribe a nadie.',
+      },
+    ],
+  };
 
 export const CATEGORY_SEO: Record<string, CategorySeo> = {
   asistentes: {
@@ -263,6 +267,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         a: 'Sirve si resuelve una tarea que ya haces, igual que cualquier ficha de esta lista. Lee qué no hace, quién guarda los datos y qué pasa si la agencia deja de operarla. El nombre IA no alcanza para elegirla.',
       },
       {
+        q: '¿Qué riesgo hay si conecto una IA a los datos de mi pyme?',
+        a: 'La [infografía de Acelera pyme](https://www.acelerapyme.gob.es/recursos/infografia/conectar-los-datos-de-tu-empresa-una-ia-los-riesgos-que-asumes-sin-saberlo-y) del 20 nov 2026 dice que esa IA también lee clientes, contratos y facturas, y que los planes Business, Team o Enterprise no entrenan por defecto. Pide además mirar dónde se guardan, si el conector solo lee o también modifica, quién más accede y si hay registro. No pegues claves ni datos de clientes en un chat personal.',
+      },
+      {
         q: '¿Hay ayudas públicas para digitalizar una pyme con IA?',
         a: KIT_DIGITAL_ANSWER,
       },
@@ -298,6 +306,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Qué herramienta de IA sirve para responder WhatsApp de mi negocio de noche?',
         a: 'WhatsApp Business trae mensajes de saludo y de ausencia; ManyChat o Respond.io envían el horario, la dirección y el estado que ya escribiste. La ausencia no confirma la cita: el precio, la queja y la hora los cierra una persona. La guía está en [responder WhatsApp](https://omaralvarezo.co/herramientas-ia/para/responder-whatsapp).',
       },
+      {
+        q: '¿Un agente de IA contesta el WhatsApp mientras el mecánico tiene las manos ocupadas?',
+        a: 'WhatsApp Business, ManyChat o Respond.io pueden enviar el horario, la dirección y el estado que ya escribiste, mientras nadie puede soltar la herramienta. No diagnostican el carro ni confirman la hora: eso lo cierra quien ve la bahía. La guía está en [talleres de carros](https://omaralvarezo.co/herramientas-ia/para/talleres-de-carros).',
+      },
     ],
   },
   'ventas-y-crm': {
@@ -321,6 +333,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿Cómo puede un taller mecánico usar IA para cotizaciones?',
         a: 'ChatGPT redacta la cotización con lo que el taller ya revisó y el precio que tú escribes; no diagnostica el carro. Notion guarda el estado, HubSpot el seguimiento y ManyChat avisa por WhatsApp si ese estado ya está escrito. La guía está en [talleres de carros](https://omaralvarezo.co/herramientas-ia/para/talleres-de-carros).',
+      },
+      {
+        q: '¿Cómo le doy a ChatGPT o a Claude el contexto de mi negocio?',
+        a: 'No conocen tu lista de precios ni tu cartera: el contexto es el texto, la hoja o el archivo que tú pegas, y un precio que no está ahí no se queda. HubSpot o Notion guardan el siguiente paso y [armar una propuesta](https://omaralvarezo.co/herramientas-ia/para/armar-una-propuesta) usa esas notas; el chat no cierra la venta. Antes de conectar el CRM o el correo, mira las comprobaciones de la [infografía de Acelera pyme](https://www.acelerapyme.gob.es/recursos/infografia/conectar-los-datos-de-tu-empresa-una-ia-los-riesgos-que-asumes-sin-saberlo-y).',
       },
     ],
   },
@@ -632,6 +648,10 @@ const CITABLE_SOURCES: { href: string; q: string }[] = [
   { href: categoryPath('atencion-al-cliente'), q: '¿Qué herramienta de IA sirve para responder WhatsApp de mi negocio de noche?' },
   { href: categoryPath('ventas-y-crm'), q: '¿Cómo puede un taller mecánico usar IA para cotizaciones?' },
   { href: categoryPath('diseno'), q: '¿Canva quita el fondo y pasa una foto a PNG o a vector?' },
+  { href: '/herramientas-ia', q: '¿Hay un programa de las Cámaras de Comercio para que una pyme pruebe IA?' },
+  { href: categoryPath('atencion-al-cliente'), q: '¿Un agente de IA contesta el WhatsApp mientras el mecánico tiene las manos ocupadas?' },
+  { href: categoryPath('ventas-y-crm'), q: '¿Cómo le doy a ChatGPT o a Claude el contexto de mi negocio?' },
+  { href: categoryPath('automatizacion'), q: '¿Qué riesgo hay si conecto una IA a los datos de mi pyme?' },
 ];
 
 function faqAnswer(href: string, q: string): string {
@@ -667,11 +687,19 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
     add('/herramientas-ia/kit', 'Kit para talleres');
   } else if (categoria === 'atencion-al-cliente' || slug === 'kommo') {
     add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
-    add('/herramientas-ia/prompts-gratis', 'PDF de prompts');
+    if (slug === 'whatsapp-business' || slug === 'respond-io') {
+      add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+    } else {
+      add('/herramientas-ia/prompts-gratis', 'PDF de prompts');
+    }
   }
   if (categoria === 'ventas-y-crm' && slug !== 'kommo') {
     add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
     add('/sistemas', 'Sistemas por oficio');
+    add('/herramientas-ia/para/responder-whatsapp', 'Responder WhatsApp');
+  }
+  if (slug === 'kommo') {
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
   }
   if (categoria === 'diseno' || slug === 'capcut') {
     add('/herramientas-ia/para/contenido-para-redes', 'Contenido para redes');
@@ -685,6 +713,14 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
   if (slug === 'chatgpt' || slug === 'notion' || slug === 'n8n') {
     add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
   }
+  if (slug === 'siigo' || slug === 'alegra') {
+    add('/herramientas-ia/para/cobrar', 'Cobrar lo ya escrito');
+    add('/herramientas-ia/para/cafeterias', 'Carta de una cafetería');
+  }
+  if (slug === 'claude' || slug === 'tldv') {
+    add('/herramientas-ia/para/armar-una-propuesta', 'Armar una propuesta');
+    add('/herramientas-ia/para/investigar-antes-de-vender', 'Investigar antes de vender');
+  }
   return links;
 }
 
@@ -694,6 +730,9 @@ export function toolPageTitle(slug: string, nombre: string, categoriaLabel: stri
     canva: 'Canva: quitar fondo, PNG y vector',
     capcut: 'CapCut: cortar el video que ya grabaste',
     'respond-io': 'Respond.io: WhatsApp con respuestas escritas',
+    siigo: 'Siigo: facturar lo que ya cobraste',
+    krea: 'Krea: imagen y video en un sitio',
+    tldv: 'tl;dv: notas de la reunión',
   };
   const fallback = `${nombre}: IA para ${categoriaLabel.toLowerCase()} en pymes`;
   const title = specific[slug] ?? fallback;

@@ -2,7 +2,7 @@
 title: "Mejor IA para atender clientes de pyme"
 description: Atender clientes con IA sirve para las preguntas que ya tienen respuesta escrita. Tidio e Intercom Fin cubren el chat de soporte; Respond.io y ManyChat entran cuando el mensaje llega por WhatsApp u otra red. Alguien del equipo sigue cerrando lo demás.
 published: 2026-10-16
-updated: 2026-11-18
+updated: 2026-12-16
 tools:
   - tidio
   - intercom-fin
@@ -24,6 +24,8 @@ faqs:
     a: Puedes, y suele salir peor. Empieza por las diez preguntas reales. Una política larga sin ejemplos hace que el bot invente un tono seguro sobre un caso que no vio.
 related:
   - responder-whatsapp
+  - talleres-de-carros
+  - detailing
 ---
 
 ## El problema
@@ -31,3 +33,5 @@ related:
 La atención se rompe cuando la misma respuesta vive en la cabeza de una persona. El cliente pregunta fuera de horario y al día siguiente el dueño reescribe lo que ya dijo ayer.
 
 La herramienta no crea la política. La política tiene que existir antes, en frases cortas, con los casos que se escalan.
+
+El mismo límite vale en un taller: el bot contesta lo escrito mientras nadie puede soltar la herramienta, y la hora la confirma quien ve la bahía. La guía está en [talleres de carros](/herramientas-ia/para/talleres-de-carros) y, si el trabajo es la estética, en [detailing](/herramientas-ia/para/detailing). El mensaje de WhatsApp está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). El contacto de después, en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm).

@@ -1,6 +1,6 @@
 ---
 title: Gemini resume el correo mientras manejas
-description: "El 1 dic 2026 Google dijo que Gemini en Android Auto puede resumir correos, marcarlos con estrella y mover una cita del calendario, con la voz y sin soltar el volante. Pide Android 11 o superior, en países donde Android Auto y Gemini estén disponibles. No confirma una cita del taller."
+description: "El 1 dic 2026 Google dijo que Gemini en Android Auto resume correos y mueve una cita con la voz, sin soltar el volante. No confirma una cita del taller. Pide Android 11 o superior, en países donde Android Auto y Gemini estén disponibles, y puede marcar el correo con estrella."
 published: 2026-12-07
 edition: 2026-12-07
 sourceDate: 2026-12-01
