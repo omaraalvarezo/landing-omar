@@ -2,11 +2,16 @@
 import EditorialFrame from '../../../components/directory/EditorialFrame.astro';
 import { breadcrumb, collectionNode, faqNode, SITE } from '../../../lib/editorial';
 
-const title = 'Calculadoras y plantillas gratis para talleres y pymes';
+const title = 'Calculadoras, plantillas y guías gratis para talleres y pymes';
 const description =
-  'Tres herramientas en el navegador: cuánto tiempo y dinero ahorras con los números que tú pones, respuestas a reseñas de Google y un cotizador de detailing sin tarifas de muestra.';
+  'Dos PDF para planear 2027 con IA y tres herramientas en el navegador: cuánto tiempo y dinero ahorras con los números que tú pones, respuestas a reseñas de Google y un cotizador de detailing sin tarifas de muestra.';
 const url = `${SITE}/herramientas-ia/recursos`;
 const items = [
+  {
+    href: '/herramientas-ia/recursos/planea-2027',
+    label: 'Planea tu 2027 con IA',
+    text: 'Dos PDF y un prompt maestro: el contexto económico de Colombia y una guía para tus precios, presupuesto y caja. Sin correo.',
+  },
   {
     href: '/herramientas-ia/recursos/ahorro',
     label: 'Ahorro de tiempo y dinero',

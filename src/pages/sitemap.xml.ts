@@ -93,6 +93,7 @@ export const GET: APIRoute = async () => {
     { loc: `${SITE}/herramientas-ia/prompts-gratis`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${SITE}/herramientas-ia/kit`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE}/herramientas-ia/recursos`, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE}/herramientas-ia/recursos/planea-2027`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE}/herramientas-ia/recursos/ahorro`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE}/herramientas-ia/recursos/resenas`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE}/herramientas-ia/recursos/cotizador-detailing`, changefreq: 'monthly', priority: '0.6' },

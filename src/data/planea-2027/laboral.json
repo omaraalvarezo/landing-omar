@@ -1,0 +1,67 @@
+{
+  "_nota": "Valores laborales del registro (consulta 2026-12-18). 2027 es ANUNCIO de Presidencia del 15 dic 2026, sin decreto publicado a esa fecha. Ver datos.json para fuentes.",
+  "2025": {
+    "smmlv": 1423500,
+    "auxilio": 200000
+  },
+  "2026": {
+    "smmlv": 1750905,
+    "auxilio": 249095
+  },
+  "2027": {
+    "smmlv": 1927746,
+    "auxilio": 294254
+  },
+  "jornada": {
+    "2025": [
+      {
+        "desde": "2025-01-01",
+        "horas": 46
+      },
+      {
+        "desde": "2025-07-15",
+        "horas": 44
+      }
+    ],
+    "2026": [
+      {
+        "desde": "2026-01-01",
+        "horas": 44
+      },
+      {
+        "desde": "2026-07-15",
+        "horas": 42
+      }
+    ],
+    "2027": [
+      {
+        "desde": "2027-01-01",
+        "horas": 42
+      }
+    ]
+  },
+  "tasas": {
+    "salud": 0.085,
+    "pension": 0.12,
+    "caja": 0.04,
+    "icbf": 0.03,
+    "sena": 0.02,
+    "arl": {
+      "I": 0.00522,
+      "II": 0.01044,
+      "III": 0.02436,
+      "IV": 0.0435,
+      "V": 0.0696
+    },
+    "interesesCesantias": 0.12,
+    "saludTrabajador": 0.04,
+    "pensionTrabajador": 0.04
+  },
+  "rescate": {
+    "_nota": "Texto aprobado por el Senado el 18 dic 2026 (Gaceta 2035, art. 23). NO es ley al corte: solo se usa como escenario.",
+    "exoneracionHastaSmmlv": 3,
+    "saludExceso": 0.15,
+    "icbfExceso": 0.05,
+    "senaExceso": 0.03
+  }
+}

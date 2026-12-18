@@ -1,0 +1,18 @@
+{
+  "corte": "18 de diciembre de 2026, 11:00 a. m. (hora de Colombia)",
+  "edicion": "2026-12-18",
+  "contexto": {
+    "paginas": 24,
+    "bytes": 1651625
+  },
+  "guia": {
+    "paginas": 14,
+    "bytes": 891568
+  },
+  "prompt": {
+    "palabras": 2446
+  },
+  "datos": {
+    "filas": 155
+  }
+}
