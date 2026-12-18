@@ -129,6 +129,7 @@ ${line('Herramientas de IA', '/herramientas-ia', DIRECTORY_INDEX.lead)}
 ${line('PDF de prompts', '/herramientas-ia/prompts-gratis', 'Cuarenta prompts para talleres, detailing y pymes. El PDF se entrega después del correo.')}
 ${line('Kit de IA', '/herramientas-ia/kit', 'Prompts, mensajes de WhatsApp, flujos y CSV. Pago único en COP.')}
 ${line('Calculadoras', '/herramientas-ia/recursos', 'Ahorro, reseñas y cotizador de detailing. Los números los escribe el visitante.')}
+${line('Planea tu 2027 con IA', '/herramientas-ia/recursos/planea-2027', 'Dos PDF gratis: contexto económico de Colombia 2027 con fuentes y una guía con prompts para precios, presupuesto y flujo de caja.')}
 ${line('Calculadora de ahorro', '/herramientas-ia/recursos/ahorro', 'Tiempo y dinero a partir de minutos, frecuencia y costo por hora escritos por el visitante.')}
 ${line('Respuestas a reseñas', '/herramientas-ia/recursos/resenas', 'Plantillas en el navegador. No usan una API de modelo.')}
 ${line('Cotizador de detailing', '/herramientas-ia/recursos/cotizador-detailing', 'Suma de precios escritos por el visitante. Sin tarifas precargadas.')}

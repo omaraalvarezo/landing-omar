@@ -17,10 +17,15 @@ export type TrackName =
   | 'lista_espera_enviada'
   | 'boletin_suscrito'
   | 'kit_checkout_iniciado'
-  | 'link_corto';
+  | 'link_corto'
+  // Campaña «Planea tu 2027» (/2027): solo conteos anónimos, nunca datos del visitante.
+  | 'planea_visita'
+  | 'planea_descarga'
+  | 'planea_prompt_copiado'
+  | 'planea_compartido';
 
 /** Eventos que se disparan al hacer clic en un elemento marcado con `data-track`. */
-const CLICK_EVENTS: ReadonlySet<string> = new Set<TrackName>(['escalon_click']);
+const CLICK_EVENTS: ReadonlySet<string> = new Set<TrackName>(['escalon_click', 'planea_descarga']);
 
 /** ¿Este valor de `data-track` lo mide el oyente de clics? Todo `data-track` del sitio debe serlo. */
 export function isClickEvent(name: string): boolean {

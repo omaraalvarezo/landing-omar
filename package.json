@@ -37,6 +37,7 @@
     "content:check": "node scripts/check-content.mjs",
     "test": "vitest run",
     "offers:check": "node --experimental-strip-types scripts/check-offers.mjs",
+    "planea:pdf": "node scripts/planea-2027/build.mjs",
     "lead:list": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/list-leads.mjs",
     "kit:pending": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/list-kit-orders.mjs",
     "sistema:avisar-videos": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/notify-sistema-videos.mjs",

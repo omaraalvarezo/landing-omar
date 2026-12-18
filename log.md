@@ -844,3 +844,17 @@ Enlaces entre WhatsApp, talleres, mecánica a domicilio, detailing, atención, v
 ## 2026-12-14 — Tanda editorial del directorio
 
 Edición semanal de `/herramientas-ia`. Cinco noticias (Nano Banana 3 del 8 dic, Gemini Notebook del 9 dic, correo del dot del 8 dic, Muse para pymes en Brasil del 10 dic, GPT-6.3 Astra del 11 dic), cinco guías (película de protección, diagnóstico con escáner, mecánica a domicilio, cafeterías, rotulación), herramienta de la semana Gemini, comparativa Gemini frente a Photoroom, alternativas a Photoroom y prompts del 14 dic. Entran Siigo, Krea y tl;dv, con ficha. Los pesos de Siigo salen de `precios-siigo`: `www.siigo.com/precios/` respondió 404. En el plan PRO la página dice 1.500 y 500 documentos a la vez; no se eligió una cifra. Los dólares de Krea salen de la FAQ de lista, no de la tarjeta cuando no coinciden. Los de tl;dv salen de la vista anual. La pestaña Yearly de Photoroom, releída este día, deja Pro, Max y Ultra con monto. `remove.bg` sigue abriendo el quitafondos de Canva. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
+
+---
+
+## 2026-12-18 — Planea tu 2027 con IA (/2027)
+
+Campaña gratis para TikTok. Dos PDF generados por código desde `src/data/planea-2027/` con
+`npm run planea:pdf`: «Colombia 2027» (24 págs., 155 datos con estado y fuente, costo laboral 2026→2027
+para 1, 3, 5, 10 y 20 personas) y «Planea tu negocio para 2027 con IA» (14 págs., 9 pasos, dos ejemplos
+ficticios que cuadran, prompt maestro v1.0). Página `/herramientas-ia/recursos/planea-2027` sin
+formulario ni registro, enlazada desde Recursos y `/tiktok`; enlace corto `/2027`. Eventos anónimos
+`planea_*`. Borradores de redes en `docs/planea-2027/redes.md`, sin publicar. Corte: 18 dic 2026,
+11:00 a. m. El informe original de Descargas no se tocó. No se tocaron Wompi, Upstash, formularios ni
+la consultoría. Decisión: [[wiki/decisiones/planea-2027]].
+

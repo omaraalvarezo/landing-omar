@@ -3,5 +3,6 @@
   { "slug": "prompts", "to": "/herramientas-ia/prompts-gratis", "label": "PDF de prompts gratis" },
   { "slug": "kit", "to": "/herramientas-ia/kit", "label": "Kit de $81.000" },
   { "slug": "junta", "to": "/prompt/junta", "label": "Prompt de la junta directiva" },
-  { "slug": "lista", "to": "/#contacto", "label": "Lista de espera" }
+  { "slug": "lista", "to": "/#contacto", "label": "Lista de espera" },
+  { "slug": "2027", "to": "/herramientas-ia/recursos/planea-2027", "label": "Planea tu 2027 con IA" }
 ]
