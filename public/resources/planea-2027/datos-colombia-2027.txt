@@ -1,4 +1,4 @@
-DATOS PARA PLANEAR 2027 · omaralvarezo.co/2027 · corte: 18 de diciembre de 2026, 11:00 a. m. (hora de Colombia)
+DATOS PARA PLANEAR 2027 · omaralvarezo.co/2027 · corte: 18 de diciembre de 2026, con la decisión de BanRep de ese día
 Estados: observado, preliminar, norma vigente, anuncio pendiente de formalización, proyección institucional, supuesto propio, pendiente.
 
 indicador	valor	unidad	periodo	estado	institucion	publicado	consultado	enlace	aplicacion
@@ -58,9 +58,9 @@ Tasa de desocupación Cúcuta A.M. (trimestre móvil)	10,24	%	ago–oct 2026	obs
 Proporción de informalidad nacional	54,5	% de ocupados	ago–oct 2026	observado	DANE	2026-12-11	2026-12-18	https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIHEISS-ago-oct2026.pdf	Más de la mitad compite sin pagar aportes: presión de precio para el negocio formal.
 Proporción de informalidad 13 ciudades	40,6	% de ocupados	ago–oct 2026	observado	DANE	2026-12-11	2026-12-18	https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIHEISS-ago-oct2026.pdf	—
 Proporción de informalidad Cúcuta A.M.	63,5	% de ocupados	ago–oct 2026	observado	DANE	2026-12-11	2026-12-18	https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIHEISS-ago-oct2026.pdf	Segunda ciudad más informal de las 23 medidas.
-Tasa de política monetaria del Banco de la República	12,25	% E.A.	vigente al 17 dic 2026	observado	BanRep (serie 59)	2026-12-17	2026-12-18	https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria/	Nivel desde el 1 de octubre de 2026 (ratificado el 30 de octubre). El crédito no se abarata a corto plazo.
-Tasa de política en 2026	9,25 → 12,25	% E.A.	ene–dic 2026	observado	BanRep (serie 59)	2026-12-17	2026-12-18	https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria/	Subió 300 puntos básicos en el año: las cuotas de crédito variable subieron.
-Decisión de la Junta del 18 de diciembre de 2026	pendiente al corte	% E.A.	18 dic 2026	pendiente	BanRep	—	2026-12-18		Presupuesta con 12,25% y un escenario de 12,50%. Confírmala en banrep.gov.co.
+Tasa de política monetaria del Banco de la República	12,50	% E.A.	desde el 21 dic 2026	observado	BanRep, comunicado de la Junta Directiva	2026-12-18	2026-12-19	https://www.banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026	Rige desde el 21 de diciembre. El crédito no se abarata a corto plazo.
+Tasa de política en 2026	9,25 → 12,50	% E.A.	ene–dic 2026	observado	BanRep (serie 59 y comunicado del 18 dic)	2026-12-18	2026-12-19	https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria/	Subió 325 puntos básicos en el año: las cuotas de crédito variable subieron.
+Decisión de la Junta del 18 de diciembre de 2026	+25 pb, a 12,50% (votación 4-2-1)	% E.A.	18 dic 2026	observado	BanRep, comunicado de la Junta Directiva	2026-12-18	2026-12-19	https://www.banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026	Rige desde el 21 dic. BanRep no dio fecha para bajarla: presupuesta tu crédito variable desde 12,50%.
 Tasa de colocación total	16,73	% E.A.	nov 2026	observado	BanRep (serie 15125)	2026-12-11	2026-12-18	https://suameca.banrep.gov.co/	El crédito promedio cuesta cerca de 17% E.A.
 Tasa de crédito comercial ordinario	15,65	% E.A.	nov 2026	observado	BanRep (serie 15128)	2026-12-11	2026-12-18	https://suameca.banrep.gov.co/	Capital de trabajo de una pyme formal: 15–16% E.A.
 Tasa de crédito de consumo (sin tarjeta)	21,49	% E.A.	nov 2026	observado	BanRep (serie 15126)	2026-12-11	2026-12-18	https://suameca.banrep.gov.co/	A tus clientes les cuesta más comprar a crédito.

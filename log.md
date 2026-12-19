@@ -858,3 +858,9 @@ formulario ni registro, enlazada desde Recursos y `/tiktok`; enlace corto `/2027
 11:00 a. m. El informe original de Descargas no se tocó. No se tocaron Wompi, Upstash, formularios ni
 la consultoría. Decisión: [[wiki/decisiones/planea-2027]].
 
+---
+
+## 2026-12-19 — Planea 2027: decisión de BanRep
+
+La Junta del Banco de la República subió la tasa de política 25 pb, de 12,25% a 12,50%, el 18 dic (votación 4-2-1; rige desde el 21 dic). Se contrastó con el comunicado oficial; la frase de prensa sobre que «no hay calendario de recortes» se dejó con las palabras del comunicado («las decisiones futuras dependerán de la nueva información»). Cambian `tpm`, `tpm_trayectoria` y `tpm_decision_dic` en `datos.json`, el gráfico y el texto de tasas, la fila de tasa en los escenarios (≈ 11,00% / 12,50% / 14,50%) y el corte. Los ejemplos no cambian: usan su propia tasa de crédito ficticia. Inflación (6,6%), alimentos (8,3%), regulados (7,3%) y básica (5,9%) del comunicado coinciden con lo publicado.
+

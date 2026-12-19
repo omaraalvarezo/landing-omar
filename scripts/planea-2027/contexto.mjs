@@ -81,7 +81,7 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
     ${tile('c1', `${R.v('ipc_anual')}%`, 'Inflación anual a noviembre. Hace un año era 5,30%.', 'DANE · observado')}
     ${tile('c2', `${R.v('pib_anual')}%`, 'Crecimiento del PIB en el III trimestre de 2026. En el II fue 3,6%.', 'DANE · preliminar')}
     ${tile('c3', `+${num(L.smmlv[2027] / L.smmlv[2026] * 100 - 100, 1)}%`, `Salario mínimo 2027: ${cop(L.smmlv[2027])}. Costo total de un trabajador: +${pct(p0.deltaPct)}.`, 'Presidencia · anuncio')}
-    ${tile('c4', `${R.v('tpm')}%`, 'Tasa del Banco de la República. Subió 3 puntos en 2026.', 'BanRep · observado')}
+    ${tile('c4', `${R.v('tpm')}%`, 'Tasa del Banco de la República desde el 21 de diciembre. Subió 3,25 puntos en 2026.', 'BanRep · observado')}
     ${tile('c1', `$${R.v('trm')}`, 'Dólar (TRM) del 18 de diciembre. Bajó 7,9% en el año.', 'Superfinanciera · observado')}
     ${tile('c2', '1,5–2,6%', 'Rango de pronósticos de PIB 2027. El centro está cerca de 1,7–1,8%.', 'Varias fuentes · proyección')}
   </div>
@@ -143,10 +143,10 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
   <h3>Tasas de interés y crédito</h3>
   <div class="cols2">
     <div>${fig('Tasa de política monetaria en 2026 (% E.A.)', escalones([
-      { etiqueta: 'dic 2025', valor: 9.25 }, { etiqueta: 'feb', valor: 10.25 }, { etiqueta: 'abr', valor: 11.25 }, { etiqueta: 'jul', valor: 12 }, { etiqueta: 'oct', valor: 12.25 }, { etiqueta: 'dic', valor: 12.25 },
-    ], { titulo: 'Tasa de política', ancho: 330, alto: 180, min: 8.5, max: 13 }), `Fuente: ${R.fuente('tpm', 'BanRep, serie 59')}. Observado al 17 de diciembre.`)}</div>
+      { etiqueta: '2025', valor: 9.25 }, { etiqueta: 'feb', valor: 10.25 }, { etiqueta: 'abr', valor: 11.25 }, { etiqueta: 'jul', valor: 12 }, { etiqueta: 'oct', valor: 12.25 }, { etiqueta: '21 dic', valor: 12.5 },
+    ], { titulo: 'Tasa de política', ancho: 330, alto: 180, min: 8.5, max: 13 }), `Fuente: ${R.fuente('tpm_trayectoria', 'BanRep, serie 59')} y ${R.fuente('tpm_decision_dic', 'comunicado del 18 de diciembre')}.`)}</div>
     <div>
-      <p>El Banco de la República subió su tasa de 9,25% a ${R.v('tpm')}% en 2026. Ese nivel rige desde el 1 de octubre y se ratificó el 30 de octubre. La Junta se reunía el 18 de diciembre: ${caja('alerta', 'Decisión del 18 de diciembre', `<p>${esc(R.get('tpm_decision_dic').valor)}. ${esc(R.get('tpm_decision_dic').aplicacion)}</p>`)}</p>
+      <p>El Banco de la República subió su tasa de 9,25% a 12,25% entre febrero y octubre de 2026, y el 18 de diciembre la llevó a ${R.v('tpm')}%, por mayoría. La inflación de noviembre (6,6%), los alimentos y los regulados pesaron en la decisión. ${caja('alerta', 'Decisión del 18 de diciembre', `<p>${esc(R.get('tpm_decision_dic').valor)}. ${esc(R.get('tpm_decision_dic').aplicacion)}</p>`)}</p>
     </div>
   </div>
   ${tablaDatos(['colocacion', 'comercial_ordinario', 'consumo_tasa', 'productivo', 'ibr_on', 'ibc', 'usura', 'eme_tasa'])}
@@ -335,7 +335,7 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
       ${fila('Crecimiento del PIB 2027', '2,6%', '1,7%', '0,5% o menos', 'Banco Mundial / BanRep y OCDE / repetir el III trimestre de 2026')}
       ${fila('Inflación a diciembre de 2027', pct(ESC.favorable.ipc), pct(ESC.base.ipc), pct(ESC.adverso.ipc), 'BanRep IPM / encuesta EME / quedarse en el nivel de noviembre de 2026')}
       ${fila('IPC de 2026 (reajustes de enero)', pct(ESC.favorable.ipcArriendo), pct(ESC.base.ipcArriendo), pct(ESC.adverso.ipcArriendo), 'Rango de expectativas para el dato que publica el DANE en enero')}
-      ${fila('Tasa de política, promedio de 2027', '≈ 10,75%', '≈ 12,25%', '≈ 14,25%', 'Recortes desde el primer semestre / sin cambio / dos alzas más')}
+      ${fila('Tasa de política, promedio de 2027', '≈ 11,00%', '≈ 12,50%', '≈ 14,50%', 'Recortes desde el primer semestre / sin cambio desde el 12,50% de diciembre / dos alzas más')}
       ${fila('Dólar frente al promedio de 2026 (3.461)', pct(ESC.favorable.fx, 0), 'sin cambio', '+' + pct(ESC.adverso.fx, 0), 'EME dic 2026 (3.300) / EME 2027 (3.445) / choque externo')}
       ${fila('Energía eléctrica', '+' + pct(ESC.favorable.energia, 0), '+' + pct(ESC.base.energia, 0), '+' + pct(ESC.adverso.energia, 0), 'Supuesto propio con el IPC de electricidad (11,15%) y la bolsa')}
       ${fila('Salario mínimo', '+10,1%', '+10,1%', '+10,1%', 'Anuncio del 15 de diciembre: igual en los tres')}

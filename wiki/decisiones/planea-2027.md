@@ -7,7 +7,7 @@ fuentes:
   - "[[wiki/decisiones/ofertas-directorio-herramientas-ia]]"
   - "[[wiki/decisiones/sistema-vivo-control-room]]"
 creado: 2026-12-18
-actualizado: 2026-12-18
+actualizado: 2026-12-19
 ---
 
 # Planea tu 2027 con IA
@@ -93,6 +93,9 @@ Descargas. Se cambió:
 5. `npm test`, `npm run astro -- check`, `npm run build`. Si un test de cifras falla, es a propósito:
    actualiza el valor esperado solo si el cambio es correcto.
 
-Pendientes al corte (18 dic 2026, 11:00 a. m.): decisión de BanRep del 18 dic, IPC de diciembre
+Edición del 19 dic 2026: entra la decisión de BanRep del 18 dic (tasa a 12,50% desde el 21 dic, votación 4-2-1),
+contrastada con el comunicado oficial; el resto de cifras conserva la consulta del 18 dic.
+
+Pendientes al corte: IPC de diciembre
 (enero), decreto del mínimo 2027, resolución de la UVT 2027, calendario tributario DIAN 2027, sanción de
 la Ley de Rescate y tarifas ICA de Cúcuta confirmadas en el acuerdo.

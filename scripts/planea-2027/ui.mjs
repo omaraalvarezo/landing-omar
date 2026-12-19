@@ -125,7 +125,9 @@ export function escalones(puntos, { titulo, formato = (v) => num(v, 2) + '%', an
   let s = `<path d="${d}" fill="none" stroke="${COLOR.cobalt}" stroke-width="2.5"/>`;
   puntos.forEach((p, i) => {
     s += `<circle cx="${xv(i)}" cy="${yv(p.valor)}" r="4.5" fill="${COLOR.cobalt}" stroke="${COLOR.papel}" stroke-width="2"/>`;
-    s += t(xv(i), yv(p.valor) - 10, formato(p.valor), { anchor: i === 0 ? 'start' : i === puntos.length - 1 ? 'end' : 'middle', size: 10.5, weight: 600, font: 'Mono' });
+    // El último valor va a la derecha del punto (hay margen `der`) para no chocar con el anterior.
+    const ultimo = i === puntos.length - 1;
+    s += t(xv(i) + (ultimo ? 7 : 0), yv(p.valor) - (ultimo ? 4 : 10), formato(p.valor), { anchor: i === 0 || ultimo ? 'start' : 'middle', size: 10.5, weight: 600, font: 'Mono' });
     s += t(xv(i), alto - 10, p.etiqueta, { anchor: i === 0 ? 'start' : i === puntos.length - 1 ? 'end' : 'middle', size: 10.5, fill: COLOR.gris });
   });
   return envolver(ancho, alto, s, titulo);
