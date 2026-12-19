@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-18",
-  "corte": "18 de diciembre de 2026, 11:00 a. m. (hora de Colombia)",
+  "version": "2026-12-19",
+  "corte": "18 de diciembre de 2026, con la decisión de BanRep de ese día",
   "nota": "Registro de las cifras usadas en «Colombia 2027» y en la guía. Estados: observado, preliminar, norma vigente, anuncio pendiente de formalización, proyección institucional, supuesto propio, ejemplo hipotético, pendiente.",
   "datos": [
     {
@@ -791,43 +791,43 @@
       "id": "tpm",
       "seccion": "tasas",
       "indicador": "Tasa de política monetaria del Banco de la República",
-      "valor": "12,25",
+      "valor": "12,50",
       "unidad": "% E.A.",
-      "periodo": "vigente al 17 dic 2026",
-      "publicado": "2026-12-17",
-      "consultado": "2026-12-18",
-      "institucion": "BanRep (serie 59)",
-      "enlace": "https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria/",
+      "periodo": "desde el 21 dic 2026",
+      "publicado": "2026-12-18",
+      "consultado": "2026-12-19",
+      "institucion": "BanRep, comunicado de la Junta Directiva",
+      "enlace": "https://www.banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026",
       "estado": "observado",
-      "aplicacion": "Nivel desde el 1 de octubre de 2026 (ratificado el 30 de octubre). El crédito no se abarata a corto plazo."
+      "aplicacion": "Rige desde el 21 de diciembre. El crédito no se abarata a corto plazo."
     },
     {
       "id": "tpm_trayectoria",
       "seccion": "tasas",
       "indicador": "Tasa de política en 2026",
-      "valor": "9,25 → 12,25",
+      "valor": "9,25 → 12,50",
       "unidad": "% E.A.",
       "periodo": "ene–dic 2026",
-      "publicado": "2026-12-17",
-      "consultado": "2026-12-18",
-      "institucion": "BanRep (serie 59)",
+      "publicado": "2026-12-18",
+      "consultado": "2026-12-19",
+      "institucion": "BanRep (serie 59 y comunicado del 18 dic)",
       "enlace": "https://suameca.banrep.gov.co/estadisticas-economicas/informacionSerie/59/tasas_interes_politica_monetaria/",
       "estado": "observado",
-      "aplicacion": "Subió 300 puntos básicos en el año: las cuotas de crédito variable subieron."
+      "aplicacion": "Subió 325 puntos básicos en el año: las cuotas de crédito variable subieron."
     },
     {
       "id": "tpm_decision_dic",
       "seccion": "tasas",
       "indicador": "Decisión de la Junta del 18 de diciembre de 2026",
-      "valor": "pendiente al corte",
+      "valor": "+25 pb, a 12,50% (votación 4-2-1)",
       "unidad": "% E.A.",
       "periodo": "18 dic 2026",
-      "publicado": "—",
-      "consultado": "2026-12-18",
-      "institucion": "BanRep",
-      "enlace": null,
-      "estado": "pendiente",
-      "aplicacion": "Presupuesta con 12,25% y un escenario de 12,50%. Confírmala en banrep.gov.co."
+      "publicado": "2026-12-18",
+      "consultado": "2026-12-19",
+      "institucion": "BanRep, comunicado de la Junta Directiva",
+      "enlace": "https://www.banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026",
+      "estado": "observado",
+      "aplicacion": "Rige desde el 21 dic. BanRep no dio fecha para bajarla: presupuesta tu crédito variable desde 12,50%."
     },
     {
       "id": "colocacion",

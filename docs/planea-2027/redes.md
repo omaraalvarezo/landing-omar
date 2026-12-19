@@ -3,13 +3,14 @@
 Borradores para que Omar los grabe y publique. **Nada de esto está publicado ni programado.** Antes de
 publicar, confirma que `https://omaralvarezo.co/2027` abre la página y que los dos PDF se descargan.
 
-Cifras que se dicen en voz alta (todas salen de los PDF, corte del 18 dic 2026, 11:00 a. m.):
+Cifras que se dicen en voz alta (todas salen de los PDF, corte del 18 dic 2026, con la decisión de BanRep de ese día):
 
 | Dato | Valor | Estado al corte |
 |---|---|---|
 | Salario mínimo 2027 | $1.927.746 (+10,1%) | anunciado, sin decreto |
 | Costo mensual de un trabajador de mínimo (ARL I, empresa exonerada) | $2.642.619 → $2.933.057 (+10,99%) | cálculo propio sobre el anuncio |
 | Inflación anual a noviembre 2026 | 6,62% | observado (DANE) |
+| Tasa de BanRep desde el 21 dic 2026 | 12,50% (subió 25 pb el 18 dic) | observado (comunicado de la Junta) |
 | Inflación de servicios sin alimentos ni regulados | 7,28% | observado (BanRep con datos DANE) |
 | Alza de precio para conservar el margen, escenario base | servicio con mucha mano de obra 8,3% · comercio 4,6% · restaurante 7,8% | supuesto propio (estructuras típicas) |
 | Ferretería que gana ~$101,8 millones en 2027 y queda en caja negativa desde marzo | ejemplo B de la guía | ejemplo hipotético: dilo como ejemplo |

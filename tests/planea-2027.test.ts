@@ -173,7 +173,16 @@ describe('registro de datos', () => {
 
   it('se consultó el día del corte', () => {
     expect(datos.corte).toMatch(/^18 de diciembre de 2026/);
-    for (const d of filas) expect(d.consultado, d.id).toBe('2026-12-18');
+    // La decisión de BanRep salió el 18 dic a la 1:29 p. m. y se incorporó el 19.
+    const decisionBanrep = new Set(['tpm', 'tpm_trayectoria', 'tpm_decision_dic']);
+    for (const d of filas) expect(d.consultado, d.id).toBe(decisionBanrep.has(d.id) ? '2026-12-19' : '2026-12-18');
+  });
+
+  it('trae la decisión de BanRep del 18 de diciembre', () => {
+    const porId = Object.fromEntries(filas.map((d) => [d.id, d]));
+    expect(porId.tpm.valor).toBe('12,50');
+    expect(porId.tpm_decision_dic.estado).toBe('observado');
+    expect(porId.tpm_decision_dic.enlace).toMatch(/^https:\/\/www\.banrep\.gov\.co\//);
   });
 
   it('lo que no estaba firme al corte no aparece como norma', () => {
