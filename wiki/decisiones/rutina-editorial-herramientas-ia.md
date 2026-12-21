@@ -6,7 +6,7 @@ tags: [directorio, contenido, newsletter, seo]
 fuentes:
   - "[[wiki/decisiones/directorio-herramientas-ia]]"
 creado: 2026-10-16
-actualizado: 2026-12-14
+actualizado: 2026-12-21
 ---
 
 # Rutina editorial del directorio de IA
@@ -38,6 +38,31 @@ el cuerpo y pasar `npm run content:check`.
 - Una noticia enlaza la guía “para” que le corresponde. La ficha de la herramienta muestra esas notas al revés.
 - Precios de un tercero se fechan. Si la fuente no trae el precio, el campo dice que no está publicado.
 - No se publica en TikTok, Instagram, X ni LinkedIn de Omar sin un pedido explícito de esa pieza.
+
+## Fuentes de la edición del 21 dic 2026
+
+Esas notas están en el repositorio. La siguiente edición vuelve a abrir la página, no el resumen:
+
+- OpenAI, 18 dic 2026: `https://openai.com/index/introducing-gpt-live-1-2`
+- OpenAI, notas de lanzamiento abiertas el 21 dic 2026, entradas del 14 al 18 dic: `https://help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- OpenAI, Chat y Work juntos, ayuda abierta el 21 dic 2026: `https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt`
+- OpenAI, post de Work con actualización del 14 dic 2026: `https://openai.com/index/chatgpt-for-your-most-ambitious-work/`
+- Google, 16 dic 2026: `https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/`
+- Google, 18 dic 2026: `https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/`
+- Google, 14 dic 2026, abierto para el corte del agente y de Live: `https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/`
+- Anthropic, 17 dic 2026: `https://claude.com/resources/articles/talk-instead-of-type`
+- Anthropic, changelog del 17 dic 2026: `https://claude.com/changelog/dictate-with-quick-write`
+- Siigo Colombia, precios abiertos el 21 dic 2026: `https://siigo.com/precios-siigo/`
+- Alegra Colombia, precios abiertos el 21 dic 2026: `https://www.alegra.com/colombia/precios/`
+- Chatbase, portada y precios abiertos el 21 dic 2026: `https://www.chatbase.com/` y `https://www.chatbase.com/pricing`
+- Wati, portada y precios abiertos el 21 dic 2026: `https://www.wati.io/` y `https://www.wati.io/pricing/`
+- Krisp, portada y precios abiertos el 21 dic 2026: `https://krisp.ai/` y `https://krisp.ai/pricing/`
+
+El post de Live 1.2 deja el video en Plus, Pro, Business y Enterprise. La ayuda del mismo día nombra Plus y Pro para compartir cámara o pantalla. No se eligió una de las dos frases. Chat y Work juntos, en la ayuda abierta el 21 dic, están en Pro y Business, se despliegan en Plus y en Enterprise son beta. El post del 14 dic nombra Plus, Pro y Business. El agente nuevo de Gemini, el 14 dic, arranca en Estados Unidos, Canadá, Australia y Corea del Sur: no se publicó como nota de pyme en Colombia. Live sí entra al celular. Gemini Decision 2, Titanium y Helium como API no se usaron de nota aparte: Helium sí, porque entra a la app. Claude Conjectures y los bloqueos de investigación de Anthropic no cambian el chat del local. Notion Custom Blocks, el 16 dic, dejó un párrafo corto: no alcanzó para una nota. ChatGPT for Marketing, del 18 dic, dice que la disponibilidad cambia por plan y región: no se publicó. Skydive, del 14 dic, queda fuera de la EEE, el Reino Unido y Suiza para Pro.
+
+`https://www.chatbase.co` redirige a `https://www.chatbase.com/`. En la vista anual, Hobby muestra 32 dólares al mes con 40 tachado. Wati cobra Growth a 64 dólares al mes, por trimestre. Krisp muestra Core a 16 y 8 dólares por usuario al mes: no se separó cuál es el mes y cuál es el año. Suno no se agregó: la portada y la página de precios no coinciden en el cupo gratis ni en el modelo. Leonardo y Magnific respondieron 403. Kling redirige de `klingai.com` a `kling.ai` y no se agregó esta semana.
+
+`https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages` respondió 400 a un cliente automático y abrió con la nota del 25 nov todavía publicada. No se cambió la URL. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
 
 ## Fuentes de la edición del 14 dic 2026
 

@@ -860,6 +860,12 @@ la consultoría. Decisión: [[wiki/decisiones/planea-2027]].
 
 ---
 
+## 2026-12-21 — Tanda editorial del directorio
+
+Edición semanal de `/herramientas-ia`. Cinco noticias (Live 1.2 de ChatGPT del 18 dic, Gemini Live 1 del 16 dic, Gemini Helium del 18 dic, dictado de Claude del 17 dic, Chat y Work juntos del 14 dic), cinco guías (latonería y enderezado, vinilo automotriz, suspensión, talleres de celulares, droguerías), herramienta de la semana ChatGPT, comparativas ChatGPT frente a Gemini en vivo y Siigo frente a Alegra, y prompts del 21 dic. Entran Chatbase, Wati y Krisp, con ficha. Chatbase, en la vista anual, muestra Hobby a 32 dólares al mes con 40 tachado. Wati cobra Growth a 64 dólares al mes, por trimestre. Krisp muestra Core a 16 y 8 dólares por usuario al mes: no se separó el cobro. El post de Live 1.2 y la ayuda de ChatGPT no coinciden en Business y Enterprise para el video: se dejaron las dos frases. De los enlaces https revisados, ninguno respondió 404. Los 403 se trataron como bloqueo de bot.
+
+---
+
 ## 2026-12-19 — Planea 2027: decisión de BanRep
 
 La Junta del Banco de la República subió la tasa de política 25 pb, de 12,25% a 12,50%, el 18 dic (votación 4-2-1; rige desde el 21 dic). Se contrastó con el comunicado oficial; la frase de prensa sobre que «no hay calendario de recortes» se dejó con las palabras del comunicado («las decisiones futuras dependerán de la nueva información»). Cambian `tpm`, `tpm_trayectoria` y `tpm_decision_dic` en `datos.json`, el gráfico y el texto de tasas, la fila de tasa en los escenarios (≈ 11,00% / 12,50% / 14,50%) y el corte. Los ejemplos no cambian: usan su propia tasa de crédito ficticia. Inflación (6,6%), alimentos (8,3%), regulados (7,3%) y básica (5,9%) del comunicado coinciden con lo publicado.
