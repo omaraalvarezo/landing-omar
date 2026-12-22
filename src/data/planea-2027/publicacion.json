@@ -1,18 +1,18 @@
 {
-  "corte": "18 de diciembre de 2026, con la decisión de BanRep de ese día",
-  "edicion": "2026-12-19",
+  "corte": "21 de diciembre de 2026",
+  "edicion": "2026-12-21",
   "contexto": {
     "paginas": 24,
-    "bytes": 1657916
+    "bytes": 1675231
   },
   "guia": {
     "paginas": 14,
-    "bytes": 891673
+    "bytes": 892034
   },
   "prompt": {
     "palabras": 2446
   },
   "datos": {
-    "filas": 155
+    "filas": 157
   }
 }

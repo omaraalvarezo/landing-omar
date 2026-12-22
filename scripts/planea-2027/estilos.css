@@ -203,7 +203,7 @@ figure svg { display: block; }
 .prompt.corto { break-inside: avoid; font-size: 7.9pt; line-height: 1.34; padding: 7pt 9pt; margin: 5pt 0 8pt; }
 .paso h2 { font-size: 17pt; margin-bottom: 4pt; }
 .paso + p, .paso ~ ul.checklist { margin-top: 2pt; }
-table.ficha td { word-break: normal; }
+table.ficha td { word-break: normal; padding-top: 1.8pt; padding-bottom: 1.8pt; }
 .prompt-cab { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10pt; break-after: avoid; }
 .prompt-cab .t { font: 700 10.5pt var(--sans); }
 .prompt-cab .d { font: 500 7.8pt var(--mono); color: var(--gris); }

@@ -1,0 +1,27 @@
+DATOS DE PRÁCTICA. EMPRESA FICTICIA: ESTUDIO DE DETAILING
+
+Es una empresa inventada para probar la guía.
+
+CÓMO USARLO
+1. Pega el prompt maestro y adjunta este archivo y el PDF de contexto.
+2. Cuando la IA te pregunte, respóndele:
+   «Sí, usa los datos ficticios. Haz las etapas 0 a 3 seguidas y deja pendiente lo que falte».
+
+NEGOCIO
+- Estudio de detailing en Colombia. Sociedad (SAS), responsable de IVA, exonerada de salud, SENA e ICBF.
+- 4 detailers de salario mínimo, ARL clase II. Ningún precio de la tabla incluye IVA, tampoco el de la competencia.
+- Ocupación real de los detailers: 78% de las horas disponibles.
+- Horas de la tabla: horas de trabajo de una persona por servicio.
+- Margen objetivo: 55% después de insumos, mano de obra y comisiones. De ahí falta pagar arriendo y administración.
+- Datáfono: 2,85% sobre el precio con IVA (19%), en el 60% de las ventas.
+- En el cerámico pago además 5% de comisión de venta sobre el precio sin IVA.
+
+SERVICIO                          HORAS  INSUMOS 2027  PRECIO 2026  COMPETENCIA
+Lavado detallado                   1,5   $9.540        $85.000      $95.000
+Limpieza interior profunda         4,0   $29.680       $240.000     $290.000
+Pulida y encerado                  5,0   $47.160       $360.000     $420.000
+Corrección + cerámico 2 años      16,0   $301.020      $1.450.000   $1.600.000
+
+LO QUE QUIERO
+Saber a cuánto debo cobrar cada servicio en 2027 y en cuáles no llego a mi margen sin salirme del mercado.
+Estos son todos los datos que tengo.

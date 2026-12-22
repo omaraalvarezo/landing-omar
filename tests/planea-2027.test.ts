@@ -3,6 +3,7 @@
 // `npm run planea:pdf` y luego estos tests.
 import { describe, expect, it } from 'vitest';
 import { calcularTodo } from '../src/lib/planea-2027/calculos.mjs';
+import { detailing } from '../src/lib/planea-2027/ejemplos.mjs';
 import datos from '../src/data/planea-2027/datos.json';
 import laboral from '../src/data/planea-2027/laboral.json';
 import publicacion from '../src/data/planea-2027/publicacion.json';
@@ -93,6 +94,8 @@ describe('costo laboral 2026 → 2027', () => {
   it('la Ley de Rescate solo aplica como escenario y desde 3 mínimos', () => {
     expect(laboral.rescate._nota).toMatch(/NO es ley/);
     expect(L.tresSmmlv2027).toBe(3 * 1927746);
+    // Persona natural con 6 o más empleados: 13,5% del mínimo por trabajador.
+    expect(Math.abs(L.sinExoneracion - 1927746 * 0.135)).toBeLessThanOrEqual(1);
   });
 });
 
@@ -171,11 +174,11 @@ describe('registro de datos', () => {
     }
   });
 
-  it('se consultó el día del corte', () => {
-    expect(datos.corte).toMatch(/^18 de diciembre de 2026/);
-    // La decisión de BanRep salió el 18 dic a la 1:29 p. m. y se incorporó el 19.
-    const decisionBanrep = new Set(['tpm', 'tpm_trayectoria', 'tpm_decision_dic']);
-    for (const d of filas) expect(d.consultado, d.id).toBe(decisionBanrep.has(d.id) ? '2026-12-19' : '2026-12-18');
+  it('cada fila dice cuándo se consultó, y lo pendiente se revisó el día del corte', () => {
+    expect(datos.corte).toBe('21 de diciembre de 2026');
+    for (const d of filas) expect(['2026-12-18', '2026-12-19', '2026-12-21'], d.id).toContain(d.consultado);
+    const revisadas = ['trm', 'tpm', 'smmlv27', 'decreto27', 'uvt27', 'calendario', 'ley_rescate', 'rescate_aportes', 'rescate_natural', 'rescate_contratistas'];
+    for (const id of revisadas) expect(filas.find((d) => d.id === id)?.consultado, id).toBe(datos.version);
   });
 
   it('trae la decisión de BanRep del 18 de diciembre', () => {
@@ -203,6 +206,7 @@ describe('archivos publicados', () => {
     'planea-tu-negocio-2027-con-ia.pdf',
     'prompt-maestro-planea-2027.txt',
     'datos-colombia-2027.txt',
+    'datos-de-practica.txt',
     'portada-contexto.png',
     'portada-guia.png',
     'og.png',
@@ -221,6 +225,16 @@ describe('archivos publicados', () => {
     expect(publicacion.contexto.paginas).toBeLessThanOrEqual(25);
     expect(publicacion.guia.paginas).toBeGreaterThanOrEqual(8);
     expect(publicacion.guia.paginas).toBeLessThanOrEqual(14);
+  });
+
+  it('los datos de práctica son los del ejemplo A de la guía', () => {
+    const texto = archivo('datos-de-practica.txt');
+    expect(texto).toContain('EMPRESA FICTICIA');
+    for (const p of (detailing() as any).productos) {
+      for (const n of [p.precio[2026], p.competencia]) {
+        expect(texto, p.id).toContain(`$${new Intl.NumberFormat('es-CO').format(n)}`);
+      }
+    }
   });
 
   it('el prompt en texto es el mismo del repositorio', () => {
