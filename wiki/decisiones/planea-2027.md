@@ -7,7 +7,7 @@ fuentes:
   - "[[wiki/decisiones/ofertas-directorio-herramientas-ia]]"
   - "[[wiki/decisiones/sistema-vivo-control-room]]"
 creado: 2026-12-18
-actualizado: 2026-12-19
+actualizado: 2026-12-21
 ---
 
 # Planea tu 2027 con IA
@@ -22,7 +22,8 @@ Campaña gratis de diciembre 2026. El video de TikTok pide escribir «2027»; Om
 | PDF 1 · «Colombia 2027» | `public/resources/planea-2027/colombia-2027-contexto-economico.pdf` | 24 págs. Secciones A–I: resumen, macro, sector y costos, costo laboral (capítulo central), impuestos, escenarios, precios, ficha para IA, referencias. |
 | PDF 2 · «Planea tu negocio para 2027 con IA» | `public/resources/planea-2027/planea-tu-negocio-2027-con-ia.pdf` | 14 págs. 9 pasos con prompt, ejemplo A (detailing), ejemplo B (ferretería con utilidad y déficit de caja), errores de la IA y anexo con el prompt maestro. |
 | Prompt maestro | `src/data/planea-2027/prompts/maestro.md` → `prompt-maestro-planea-2027.txt` | v1.1, 2.446 palabras, autocontenido. |
-| Registro de datos | `src/data/planea-2027/datos.json` → `datos-colombia-2027.txt` | 155 filas con indicador, valor, unidad, periodo, publicación, consulta, institución, enlace, estado y aplicación. |
+| Registro de datos | `src/data/planea-2027/datos.json` → `datos-colombia-2027.txt` | 157 filas con indicador, valor, unidad, periodo, publicación, consulta, institución, enlace, estado y aplicación. |
+| Datos de práctica | `src/data/planea-2027/practica.txt` → `datos-de-practica.txt` | Empresa ficticia (ejemplo A) para probar el prompt sin datos propios. |
 | Página | `src/pages/herramientas-ia/recursos/planea-2027.astro` | Sin formulario, sin correo, sin `fetch`. |
 | Enlace corto | `src/data/short-links.json` (`2027`) | 302 a la página con `?ref=2027`; `/2027/` también. |
 | Redes | `docs/planea-2027/redes.md` | Borradores. No se publica nada desde el repositorio. |
@@ -32,7 +33,10 @@ Campaña gratis de diciembre 2026. El video de TikTok pide escribir «2027»; Om
 - **Gratis y sin registro.** No hay formulario ni almacenamiento. La página no puede recibir estados
   financieros: el visitante los sube a su propia herramienta de IA. Eventos de Vercel Web Analytics
   anónimos y sin props personales: `planea_visita`, `planea_descarga` (`id` = contexto | guia | prompt
-  | datos), `planea_prompt_copiado`, `planea_compartido` (`via` = nativo | copia).
+  | datos | practica), `planea_prompt_copiado`, `planea_compartido` (`via` = nativo | copia).
+- **Salida hacia Omar.** La página y los dos PDF llevan a la lista de espera (`/?quiero=sesion#contacto`
+  y `/lista`). La página dice que hoy no hay cupos. El clic se mide con `escalon_click`
+  (`id` = lista, `placement` = planea-2027). Descargar sigue sin pedir correo.
 - **Cada cifra trae estado.** Observado, preliminar, norma vigente, anuncio pendiente de
   formalización, proyección institucional, supuesto propio, ejemplo hipotético o pendiente. El
   mínimo 2027, la UVT 2027 y la Ley de Rescate figuran como anuncio. La Ley de Rescate solo entra

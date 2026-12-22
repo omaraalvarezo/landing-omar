@@ -58,7 +58,7 @@
     "pensionTrabajador": 0.04
   },
   "rescate": {
-    "_nota": "Texto aprobado por el Senado el 18 dic 2026 (Gaceta 2035, art. 23). NO es ley al corte: solo se usa como escenario.",
+    "_nota": "Texto conciliado que el Congreso aprobó el 21 dic 2026 (art. 23). NO es ley al corte: falta la sanción presidencial. Solo se usa como escenario.",
     "exoneracionHastaSmmlv": 3,
     "saludExceso": 0.15,
     "icbfExceso": 0.05,

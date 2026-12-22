@@ -870,3 +870,10 @@ Edición semanal de `/herramientas-ia`. Cinco noticias (Live 1.2 de ChatGPT del 
 
 La Junta del Banco de la República subió la tasa de política 25 pb, de 12,25% a 12,50%, el 18 dic (votación 4-2-1; rige desde el 21 dic). Se contrastó con el comunicado oficial; la frase de prensa sobre que «no hay calendario de recortes» se dejó con las palabras del comunicado («las decisiones futuras dependerán de la nueva información»). Cambian `tpm`, `tpm_trayectoria` y `tpm_decision_dic` en `datos.json`, el gráfico y el texto de tasas, la fila de tasa en los escenarios (≈ 11,00% / 12,50% / 14,50%) y el corte. Los ejemplos no cambian: usan su propia tasa de crédito ficticia. Inflación (6,6%), alimentos (8,3%), regulados (7,3%) y básica (5,9%) del comunicado coinciden con lo publicado.
 
+---
+
+## 2026-12-21 — Planea 2027: Ley de Rescate conciliada y página más directa
+
+Senado (55-36) y Cámara (111-42) aprobaron la conciliación de la Ley de Rescate el 21 dic. Falta la sanción, así que sigue como «anuncio pendiente». Las filas se pasaron del texto del Senado al texto conciliado que publica la Cámara. Los aportes sobre el exceso de 3 SMMLV no cambiaron. Entran dos filas: la exoneración para personas naturales queda solo con 2 a 5 trabajadores (art. 23; $260.245 al mes por trabajador de mínimo si se pierde) y la seguridad social de los contratistas la paga quien contrata desde el 1 abr 2027 (art. 161). El IVA de 19% a licores empieza cuatro meses después de que rija la ley. TRM del 21 dic: 3.445,69. El decreto del mínimo, la resolución de la UVT 2027 y el calendario de la DIAN seguían sin salir.
+
+En la página: las dos descargas y el salto al prompt quedan en la primera pantalla, hay datos de práctica de una empresa ficticia y un enlace a la lista de espera. PDF 1: 24 págs.; PDF 2: 14. Decisión: [[wiki/decisiones/planea-2027]].

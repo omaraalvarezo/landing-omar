@@ -53,8 +53,8 @@ export function calcularLaboral(legal, { ocupacion = 0.8 } = {}) {
 
   // Salarios por encima del mínimo (2027, ARL I, exonerada) y techo del cambio propuesto a la exoneración.
   const smmlv27 = legal[2027].smmlv;
-  // Texto aprobado por el Senado (Gaceta 2035, art. 23): sobre el exceso de 3 SMMLV, salud 15%, ICBF 5% y
-  // SENA 3%. Está pendiente de conciliación y sanción: la guía lo muestra como escenario, no como norma.
+  // Texto conciliado del Congreso (21 dic 2026, art. 23): sobre el exceso de 3 SMMLV, salud 15%, ICBF 5% y
+  // SENA 3%. Está pendiente de sanción: la guía lo muestra como escenario, no como norma.
   const tasasRescate = legal.rescate.saludExceso + legal.rescate.icbfExceso + legal.rescate.senaExceso;
   const otrosSalarios = [2500000, 4500000, 8000000, 15000000].map((salario) => {
     const c = trabajador(legal, 2027, { salario });
@@ -84,6 +84,8 @@ export function calcularLaboral(legal, { ocupacion = 0.8 } = {}) {
     perfiles, nominas, calendario10: cal, otrosSalarios, recargos, horaOrdinaria2027,
     tresSmmlv2027: 3 * smmlv27,
     tasasRescate,
+    // Lo que sube un trabajador de mínimo si el empleador pierde la exoneración (salud, ICBF y SENA).
+    sinExoneracion: trabajador(legal, 2027, { exonerado: false }).costoMensual - trabajador(legal, 2027).costoMensual,
   };
 }
 

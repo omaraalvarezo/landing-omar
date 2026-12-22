@@ -28,6 +28,7 @@ const documentos = [
     archivo: `${BASE}/colombia-2027-contexto-economico.pdf`,
     portada: `${BASE}/portada-contexto.png`,
     nombre: 'Colombia 2027',
+    corto: 'contexto',
     subtitulo: 'El contexto económico que necesitas para planear tu negocio',
     paginas: publicacion.contexto.paginas,
     peso: mb(publicacion.contexto.bytes),
@@ -44,6 +45,7 @@ const documentos = [
     archivo: `${BASE}/planea-tu-negocio-2027-con-ia.pdf`,
     portada: `${BASE}/portada-guia.png`,
     nombre: 'Planea tu negocio para 2027 con IA',
+    corto: 'guía',
     subtitulo: 'Guía paso a paso para tus precios, presupuesto, rentabilidad y flujo de caja',
     paginas: publicacion.guia.paginas,
     peso: mb(publicacion.guia.bytes),
@@ -70,7 +72,7 @@ const pasos = [
   {
     titulo: 'Pega el prompt maestro',
     texto:
-      'En ChatGPT, Claude o Gemini: adjunta los archivos y pega el prompt de abajo. Responde sus preguntas y avanza etapa por etapa.',
+      'En ChatGPT, Claude o Gemini: adjunta el PDF de contexto y tus archivos, pega el prompt de abajo y envía. Te hace unas preguntas; responde y avanza etapa por etapa.',
   },
 ];
 
@@ -145,11 +147,19 @@ const jsonLd = {
         No lo que subió el mínimo ni lo que subió el IPC: lo que suben <em>tus</em> costos. Dos documentos y un prompt
         para calcularlo con ChatGPT, Claude o Gemini, junto con tu presupuesto y tu flujo de caja.
       </p>
-      <ul class="pl-chips" aria-label="Qué recibes">
-        <li>2 PDF</li>
-        <li>Prompt maestro</li>
-        <li>Sin correo ni tarjeta</li>
+      <ul class="pl-chips" aria-label="Descarga directa">
+        {documentos.map((doc, i) => (
+          <li>
+            <a href={doc.archivo} download data-track="planea_descarga" data-track-id={doc.id} data-track-placement="arriba">
+              <span aria-hidden="true">↓</span> PDF {i + 1}: {doc.corto}
+            </a>
+          </li>
+        ))}
+        <li><a href="#prompt-maestro"><span aria-hidden="true">→</span> Copiar el prompt</a></li>
       </ul>
+      <p class="pl-note pl-hero__nota">
+        ¿No descarga dentro de TikTok o Instagram? Abre el menú de los tres puntos y elige abrir en el navegador.
+      </p>
     </header>
 
     <section class="pl-docs" aria-labelledby="pl-docs-titulo">
@@ -187,6 +197,15 @@ const jsonLd = {
           </li>
         ))}
       </ol>
+      <p class="pl-note">
+        La IA empieza con unas preguntas. Respóndelas y, si quieres llegar rápido a los precios, agrega:
+        <strong>«Haz las etapas 0 a 3 seguidas y deja pendiente lo que falte»</strong>.
+      </p>
+      <p class="pl-note">
+        ¿Quieres probar antes de subir tus números? Descarga los
+        <a class="source-link" href={`${BASE}/datos-de-practica.txt`} download data-track="planea_descarga" data-track-id="practica" data-track-placement="txt">datos de práctica</a>:
+        una empresa inventada, la misma del ejemplo A de la guía. Compara la respuesta de la IA con la página 9.
+      </p>
     </section>
 
     <section class="pl-prompt" aria-labelledby="pl-prompt-titulo" id="prompt-maestro">
@@ -221,6 +240,15 @@ const jsonLd = {
       </div>
     </section>
 
+    <section class="pl-ayuda" aria-labelledby="pl-ayuda-titulo">
+      <h2 class="block-title" id="pl-ayuda-titulo">¿Quieres revisarlo conmigo?</h2>
+      <p>
+        Hoy no estoy tomando sesiones. Si te anotas en la lista de espera, te escribo cuando abra un cupo. Cuéntame qué
+        vendes y en qué paso te trabaste. No me mandes tus estados financieros.
+      </p>
+      <a class="dir-button" href="/?quiero=sesion#contacto" data-track="escalon_click" data-track-id="lista" data-track-placement="planea-2027">Anotarme en la lista</a>
+    </section>
+
     <h2 class="block-title">Preguntas frecuentes</h2>
     <div class="faq">
       {faqs.map((faq) => (
@@ -243,8 +271,8 @@ const jsonLd = {
       <div>
         <h2>Actualización</h2>
         <p>
-          Cifras con corte al {publicacion.corte}. El IPC de diciembre, el decreto del salario mínimo 2027 y la UVT 2027
-          no estaban publicados ese día: antes de decidir, revisa la fecha de corte y la fuente de cada cifra.
+          Cifras con corte al {publicacion.corte}. El IPC de diciembre, el decreto del salario mínimo 2027, la UVT 2027 y
+          la sanción de la Ley de Rescate faltaban ese día: antes de decidir, revisa la fecha de corte y la fuente de cada cifra.
         </p>
       </div>
       <div>
@@ -317,14 +345,21 @@ const jsonLd = {
     padding: 0;
     list-style: none;
   }
-  .pl-chips li {
-    padding: 6px 10px;
+  .pl-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
     border: 1px solid var(--ink);
+    color: var(--ink);
     font-family: var(--data);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 13px;
+    text-decoration: none;
   }
+  .pl-chips a:hover { background: var(--lime); }
+  .pl-chips a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  .pl-hero__nota { margin-top: 12px; }
 
   .pl-docs { margin-top: 44px; }
   .pl-doc {
@@ -393,6 +428,7 @@ const jsonLd = {
 
   .pl-prompt { margin-top: 12px; }
   .pl-note { max-width: 68ch; margin: 10px 0 0; }
+  .pl-steps .pl-note { margin-top: 18px; }
   .pl-prompt__card pre {
     max-height: 440px;
     overflow: auto;
@@ -425,6 +461,10 @@ const jsonLd = {
   .pl-share button { border: 0; cursor: pointer; color: var(--ink); background: var(--lime); }
   .pl-share button:hover { color: var(--ink); background: var(--bone); }
   .pl-share__status { min-height: 1.2em; margin-top: 8px !important; font-size: 14px; color: var(--sky); }
+
+  .pl-ayuda { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--ink); }
+  .pl-ayuda .block-title { margin-top: 0; }
+  .pl-ayuda p { max-width: 60ch; margin: 0 0 18px; }
 
   .pl-legal {
     display: grid;

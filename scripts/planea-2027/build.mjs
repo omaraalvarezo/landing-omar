@@ -106,6 +106,8 @@ try {
   writeFileSync(destino1, readFileSync(pdf1));
   writeFileSync(destino2, readFileSync(pdf2));
   writeFileSync(join(SALIDA, 'prompt-maestro-planea-2027.txt'), prompts.maestro + '\n');
+  // Empresa ficticia para probar el prompt sin datos propios: es el ejemplo A de la guía.
+  writeFileSync(join(SALIDA, 'datos-de-practica.txt'), readFileSync(join(RAIZ, 'src/data/planea-2027/practica.txt')));
   // Registro completo para adjuntar a la IA: texto separado por tabulaciones, una fila por dato.
   const columnasFicha = ['indicador', 'valor', 'unidad', 'periodo', 'estado', 'institucion', 'publicado', 'consultado', 'enlace', 'aplicacion'];
   const limpiar = (x) => String(x ?? '').replace(/[\t\n]+/g, ' ');

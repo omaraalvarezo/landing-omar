@@ -271,7 +271,7 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
       <tr><td>Inventa un dato que faltaba.</td><td>Aparece una cifra sin [REAL], [ESTIMADO], [SUPUESTO] ni [FUENTE], o usa una [PROPUESTA] que no aprobaste.</td></tr>
     </tbody>
   </table>
-  ${caja('oscura', 'Lo que la IA no reemplaza', `<p>Tu contador valida impuestos, régimen y nómina. Tu abogado, contratos y temas laborales. Tu banco, el crédito. La IA te ayuda a llegar a esas conversaciones con números claros y preguntas concretas.</p>
+  ${caja('oscura', 'Lo que la IA no reemplaza', `<p>Tu contador valida impuestos, régimen y nómina. Tu abogado, contratos y temas laborales. Tu banco, el crédito. La IA te ayuda a llegar a esas conversaciones con números claros y preguntas concretas. Si quieres revisarlo conmigo, anótate en la lista de espera: <a style="color:inherit" href="https://omaralvarezo.co/lista">omaralvarezo.co/lista</a>.</p>
   <p><strong>Planear no es adivinar: es decidir antes.</strong> Si haces esto en enero, vuelve en abril con tus números reales del primer trimestre y repite los pasos 6 a 9. Un presupuesto sirve si lo comparas cada mes.</p>`)}
 </section>
 <section class="salto" id="maestro">
