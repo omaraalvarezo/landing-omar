@@ -252,6 +252,25 @@ describe('archivos publicados', () => {
     }
   });
 
+  it('los seis textos individuales coinciden con los pasos 4 a 9 de la guía', () => {
+    const pasos = import.meta.glob('../src/data/planea-2027/prompts/paso*.md', {
+      query: '?raw', import: 'default', eager: true,
+    }) as Record<string, string>;
+    expect(Object.keys(pasos)).toHaveLength(6);
+    for (let numero = 4; numero <= 9; numero++) {
+      const ruta = Object.keys(pasos).find((path) => path.includes('/paso' + numero + '-'));
+      expect(ruta).toBeDefined();
+      expect(pasos[ruta!]).toMatch(new RegExp('^PASO ' + numero + ' · '));
+      expect(pagina).toContain(ruta!.split('/').pop() + '?raw');
+    }
+  });
+
+  it('el archivo de práctica solo lleva los datos y la confirmación se da desde el chat', () => {
+    const practica = archivo('datos-de-practica.txt');
+    expect(practica).not.toContain('Haz las etapas');
+    expect(pagina).toContain('Sí, usa los datos ficticios.');
+  });
+
   it('el prompt en texto es el mismo del repositorio', () => {
     expect(archivo('prompt-maestro-planea-2027.txt').trim()).toBe(fuenteMaestro.trim());
   });

@@ -2,11 +2,6 @@ DATOS DE PRÁCTICA. EMPRESA FICTICIA: ESTUDIO DE DETAILING
 
 Es una empresa inventada para probar la guía.
 
-CÓMO USARLO
-1. Pega el prompt maestro y adjunta este archivo y el PDF de contexto.
-2. Cuando la IA te pregunte, respóndele:
-   «Sí, usa los datos ficticios. Haz las etapas 0 a 3 seguidas y deja pendiente lo que falte».
-
 NEGOCIO
 - Estudio de detailing en Colombia. Sociedad (SAS), responsable de IVA, exonerada de salud, SENA e ICBF.
 - 4 detailers de salario mínimo, ARL clase II. Ningún precio de la tabla incluye IVA, tampoco el de la competencia.

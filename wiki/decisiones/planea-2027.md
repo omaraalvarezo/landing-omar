@@ -75,6 +75,17 @@ y pruebas de estrés. Si Astra en Plus solo muestra Ligero y Medio, usa Medio po
 El ejemplo A permite comprobar la respuesta con los mismos supuestos. Solo lavado y cerámico
 requieren un precio superior al de la competencia para alcanzar el margen objetivo.
 
+## Recorrido de la página y el PDF 2
+
+La web usa los nueve pasos de la guía. El PDF 1 se adjunta al chat y el PDF 2 queda para consulta.
+En la práctica, la confirmación del dueño se copia desde la web. Se retiró del archivo de ejemplo porque
+el prompt maestro pide tratar los adjuntos como datos. Se empieza en otro chat al pasar a cifras propias.
+
+El paso 3 inicia el chat (etapa 0). El paso 4 revisa la información (etapa 1) y el 5 reúne costos y
+precios (etapas 2 y 3). Los pasos 6 a 9 corresponden a las etapas 4 a 7. Cada instrucción individual
+se puede abrir y copiar desde la web para retomar ese punto en el mismo chat. Su fuente es el mismo
+archivo de `src/data/planea-2027/prompts/` que usa el PDF 2.
+
 ## Prueba del prompt maestro
 
 Se simuló un asistente sin internet con tres casos: el detailing (ER mensual 2026 + precios), la

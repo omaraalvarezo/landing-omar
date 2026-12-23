@@ -896,3 +896,7 @@ La página y el paso 3 de la guía recomiendan pagar un mes de una sola herramie
 elegir el modelo y el esfuerzo. Precios, ajustes y enlaces oficiales en `src/data/planea-2027/modelos.json`.
 Los archivos siguen gratis. La guía conserva sus 14 páginas y el ejemplo A sigue en la 9.
 El prompt maestro y las cifras económicas conservan su versión. [[wiki/decisiones/planea-2027]].
+
+## 2026-12-23 — Nueve pasos para la web y la guía de 2027
+
+La práctica y el negocio propio tienen instrucciones separadas. La web muestra cómo adjuntar el PDF de contexto, qué responder al chat y cómo comprobar cada resultado. La guía y la página comparten las instrucciones de los pasos 4 a 9. La versión 1.1 del prompt maestro se conserva.

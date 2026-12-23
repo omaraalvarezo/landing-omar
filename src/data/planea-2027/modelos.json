@@ -7,27 +7,30 @@
       "precio": "$79.000 COP",
       "modelo": "Gemini 4 Neon",
       "ajuste": "Razonamiento alto",
-      "instruccion": "Cambia Automático por Neon y selecciona Alto.",
+      "instruccion": "Toca el modelo junto al cuadro de mensaje. Cambia Automático por Neon y elige Alto.",
       "tarifa": "https://gemini.google/co/subscriptions/?hl=es-419",
-      "ayuda": "https://support.google.com/gemini/answer/18648722?hl=es-419"
+      "ayuda": "https://support.google.com/gemini/answer/18648722?hl=es-419",
+      "app": "gemini"
     },
     {
       "plan": "ChatGPT Plus",
       "precio": "USD 20",
       "modelo": "GPT-6.3 Astra",
       "ajuste": "Razonamiento alto",
-      "instruccion": "Si ves dos pestañas, abre Work. Elige Astra por nombre y busca Alto (High). Si solo ves Ligero y Medio, usa Medio y pide una etapa a la vez.",
+      "instruccion": "Si ves dos pestañas, entra en Work (Trabajo). Toca el nombre del modelo, elige Astra y mueve el control a Alto (High). Si solo ves Ligero y Medio, usa Medio y pide una etapa a la vez.",
       "tarifa": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
-      "ayuda": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
+      "ayuda": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+      "app": "chatgpt"
     },
     {
       "plan": "Claude Pro",
       "precio": "USD 20",
       "modelo": "Claude Opus 5.6",
       "ajuste": "Esfuerzo alto",
-      "instruccion": "Toca el nombre del modelo y elige Alto (High) en Esfuerzo (Effort).",
+      "instruccion": "Toca el modelo junto a Enviar. Elige Opus 5.6, abre Esfuerzo (Effort) y selecciona Alto (High).",
       "tarifa": "https://claude.com/pricing",
-      "ayuda": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+      "ayuda": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+      "app": "claude"
     }
   ]
 }

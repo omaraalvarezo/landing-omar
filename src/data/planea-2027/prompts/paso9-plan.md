@@ -1,4 +1,4 @@
-PROMPT 6 · DAME MI PLAN DE ACCIÓN 2027
+PASO 9 · DAME MI PLAN DE ACCIÓN 2027
 
 Con todo lo que construimos, entrégame un informe ejecutivo corto:
 1. Diagnóstico de la empresa en 5 líneas.

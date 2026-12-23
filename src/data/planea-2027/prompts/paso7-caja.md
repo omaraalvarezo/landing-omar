@@ -1,4 +1,4 @@
-PROMPT 4 · CONSTRUYE MI FLUJO DE CAJA
+PASO 7 · CONSTRUYE MI FLUJO DE CAJA
 
 Con el presupuesto aprobado, construye:
 1. Flujo de caja mensual de enero a diciembre de 2027 para los tres escenarios.
