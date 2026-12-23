@@ -114,6 +114,8 @@ const year = new Date().getFullYear();
         // se deja el prompt seleccionado para copiarlo a mano.
         const pre = card?.querySelector('[data-prompt-text]');
         if (!copied && pre && status) {
+          const details = pre.closest('details');
+          if (details) details.open = true;
           const range = document.createRange();
           range.selectNodeContents(pre);
           window.getSelection()?.removeAllRanges();

@@ -1,4 +1,4 @@
-PROMPT 3 · CONSTRUYE MI PRESUPUESTO 2027
+PASO 6 · CONSTRUYE MI PRESUPUESTO 2027
 
 Con los precios aprobados, construye mi presupuesto mensual de enero a diciembre de 2027 en tres escenarios: favorable, base y adverso. Usa los supuestos del PDF «Colombia 2027» como punto de partida y ajústalos a mi negocio; cada supuesto nuevo, pídemelo antes de usarlo.
 

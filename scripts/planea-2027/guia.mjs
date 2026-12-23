@@ -3,6 +3,7 @@
 // Los ejemplos son empresas ficticias calculadas por código (src/lib/planea-2027/), no negocios reales.
 import { esc, num, cop, pct, mill, COLOR, columnas, lineas } from './ui.mjs';
 import { caja, portada, documento } from './comun.mjs';
+import modelos from '../../src/data/planea-2027/modelos.json' with { type: 'json' };
 import { costoUnitario } from '../../src/lib/planea-2027/empresa.mjs';
 
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -22,6 +23,7 @@ export const PASOS = [
 ];
 
 export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
+  const consulta = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(modelos.consulta));
   const ej = calc.ejemplos;
   const F = ej.ferreteria, D = ej.detailing, ESC = ej.escenarios;
   const pag = (k) => paginas[k] ?? '–';
@@ -59,8 +61,9 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
       <li>Un Excel con fórmulas para seguirlo cada mes.</li>
     </ul>
   </div>
-  <p><strong>Qué necesitas:</strong> dos o tres horas, tus números de 2025 y 2026 y una cuenta en ChatGPT, Claude o Gemini. Funciona con las versiones gratuitas, pero las de pago aceptan archivos más grandes y conversaciones más largas.</p>
-  <p><strong>Cómo usar esta guía:</strong> el camino corto es el paso 3: adjuntas tus archivos, pegas el prompt maestro y la IA te lleva por todo. Los pasos 4 a 9 traen un prompt por etapa, por si prefieres ir por partes o la conversación se vuelve muy larga.</p>
+  <p>Reserva dos o tres horas. En <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a> descarga el PDF 1 «Colombia 2027» para adjuntarlo al chat. Este PDF 2 es para que tú lo consultes. Ambos son gratis.</p>
+  <p><strong>Para practicar,</strong> descarga los <a href="https://omaralvarezo.co/resources/planea-2027/datos-de-practica.txt">datos de práctica</a> y pasa al paso 3. Cuando la IA pregunte, responde «Sí, usa los datos ficticios. Haz las etapas 0 a 3 con los supuestos del PDF de contexto y deja pendiente lo que falte». Compara los precios sin IVA con la página ${pag('ejA')}. Abre otro chat para tu negocio.</p>
+  <p><strong>Para tu negocio,</strong> empieza en el paso 1. El prompt maestro del paso 3 ya incluye los pasos 4 a 9. Usa las instrucciones individuales solo si necesitas retomar uno de ellos.</p>
   <ol class="indice">
     ${PASOS.map(([n, t]) => `<li><span class="l">${n}</span><a href="#paso-${n}">${esc(t)}</a><span class="p">${pag(`paso${n}`)}</span></li>`).join('')}
     <li><span class="l">A</span><a href="#ejemplo-a">Ejemplo resuelto: estudio de detailing</a><span class="p">${pag('ejA')}</span></li>
@@ -108,40 +111,46 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
   <p class="pequeno">Ni esta guía ni omaralvarezo.co reciben tus archivos: todo pasa entre tú y la herramienta de IA que elijas.</p>`)}</div>
 </section>
 <section style="margin-top:14pt">${paso(3, `
+  <p>${esc(modelos.recomendacion)}</p>
+  <table>
+    <thead><tr><th>Plan</th><th>Precio al mes</th><th>Modelo</th><th>Ajuste recomendado</th></tr></thead>
+    <tbody>${modelos.opciones.map(opcion => `<tr>
+      <td><a href="${esc(opcion.tarifa)}">${esc(opcion.plan)}</a></td><td>${esc(opcion.precio)}</td>
+      <td><a href="${esc(opcion.ayuda)}">${esc(opcion.modelo)}</a></td><td><strong>${esc(opcion.ajuste)}</strong></td>
+    </tr>`).join('')}</tbody>
+  </table>
+  <p class="pequeno">Consulta del ${esc(consulta)}. Confirma el precio en tu cuenta. <a href="https://omaralvarezo.co/herramientas-ia/recursos/planea-2027#configurar-ia">Cómo elegir el modelo y el nivel en cada app</a>.</p>
   <ol>
-    <li>Abre una conversación nueva en ChatGPT, Claude o Gemini.</li>
-    <li>Adjunta el PDF «Colombia 2027» y tus archivos. Sirven Excel, CSV o PDF exportados de tu software contable. Si son muchos, empieza por el estado de resultados y la lista de precios.</li>
-    <li>Pega el prompt maestro completo (anexo de esta guía). Para copiarlo sin saltos de página, cópialo desde <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>, donde tiene botón de copiar.</li>
-    <li>Responde las preguntas. Son máximo cinco por bloque. Si no sabes algo, di «no sé» y la IA te propone cómo estimarlo.</li>
-    <li>Avanza etapa por etapa. La IA no debe seguir sin tu confirmación.</li>
+    <li>Abre un chat nuevo y toca el nombre del modelo. Usa Medio para ordenar archivos y Alto para calcular. Si Astra solo ofrece Ligero y Medio, usa Medio y pide una etapa a la vez.</li>
+    <li>Toca «+» o «Adjuntar». En Descargas elige el PDF 1 y agrega los datos de práctica o tus cifras sin datos personales (Excel, CSV o PDF). Si la IA no abre un archivo, pega la tabla.</li>
+    <li>En <a href="https://omaralvarezo.co/herramientas-ia/recursos/planea-2027#prompt-maestro">omaralvarezo.co/2027</a> toca «Copiar prompt». Pega el texto en el chat y pulsa Enviar. Confirma qué archivos leyó y responde sus preguntas. Si te falta un dato, di «no sé».</li>
   </ol>
-  ${caja('ejemplo', 'Así arranca la conversación', `<p><strong>Tú:</strong> [adjuntas 3 archivos y pegas el prompt maestro]</p>
-  <p><strong>IA:</strong> Recibí tu estado de resultados 2025–2026, tu lista de precios y el PDF de contexto. No tengo navegación: trabajo con el PDF. Antes de empezar: 1) ¿vendes al detal, a empresas o ambas? 2) ¿cuántas personas tienes en nómina? …</p>`)}
-  <p><strong>Si la conversación se pone larga:</strong> pide «Resume en una tabla lo que ya validamos y los supuestos que aprobé». Abre un chat nuevo con los mismos archivos y ese resumen, y pega el prompt del paso donde ibas. Si la IA no puede abrir un archivo, conviértelo a CSV o pega la tabla en el chat.</p>`)}
+  <p>El chat empieza con preguntas (etapa 0). Revisa cada resultado y responde, por ejemplo, «Acepto el supuesto 1. Deja el 2 pendiente y explícame cómo lo calculaste».</p>
+  <p>Si el chat se alarga, pide «Resume en una tabla lo que validamos y los supuestos que aprobé». En un chat nuevo, adjunta el resumen y los archivos y pega el prompt del paso donde ibas.</p>`)}
   ${paso(4, `
   <p>Antes de proyectar, la IA tiene que entender tus números y avisarte si algo no cuadra: totales que no suman, gastos duplicados, retiros mezclados con gastos.</p>
-  ${promptBloque('Prompt · paso 4', prompts.paso4)}
+  ${promptBloque('Paso 4 · etapa 1 del chat', prompts.paso4)}
   <ul class="checklist"><li>¿Marcó cada cifra como [REAL] o [ESTIMADO]?</li><li>¿Te mostró cómo estimó diciembre?</li><li>¿Te avisó de algo raro en tus números?</li></ul>`)}
 </section>`;
 
   // ---------------------------------------------------------------- Pasos 5 a 9
   const p5a9 = `<section style="margin-top:14pt">${paso(5, `
-  <p>Aquí está la plata. El error más caro es subir todo con el mismo porcentaje. Cada producto tiene su costo, su competencia y su margen.</p>
-  ${promptBloque('Prompt · paso 5', prompts.paso5)}
+  <p>Escoge un producto y revisa su costo, las comisiones y cuánto te queda al venderlo. Repite la cuenta con cada producto antes de aceptar los precios.</p>
+  ${promptBloque('Paso 5 · etapas 2 y 3 del chat', prompts.paso5)}
   <div class="bloque-formula">Precio neto para un margen m = costo ÷ (1 − m)<br>Con comisiones c sobre el precio = costo ÷ (1 − m − c)<br>Volumen que puedes perder sin ganar menos = 1 − contribución vieja ÷ contribución nueva</div>`)}
   <div style="margin-top:12pt">${paso(6, `
   <p>El presupuesto traduce tus precios en ventas, costos y utilidad de cada mes, en tres escenarios.</p>
-  ${promptBloque('Prompt · paso 6', prompts.paso6)}
+  ${promptBloque('Paso 6 · etapa 4 del chat', prompts.paso6)}
   <ul class="checklist"><li>¿Separó el efecto del precio y el del volumen?</li><li>¿Revisó si tienes capacidad para vender lo que proyecta?</li><li>¿Te dio una tabla con todos los supuestos?</li></ul>`)}
   </div><div style="margin-top:12pt">${paso(7, `
-  <p>La utilidad dice si el negocio gana plata; la caja dice si te alcanza para pagar el viernes. Este paso es el que más sorpresas da.</p>
-  ${promptBloque('Prompt · paso 7', prompts.paso7)}`)}</div>
+  <p>Busca la primera semana en que te falte plata. Verifica que el saldo final de cada mes sea el inicial del siguiente.</p>
+  ${promptBloque('Paso 7 · etapa 5 del chat', prompts.paso7)}`)}</div>
   <div style="margin-top:12pt">${paso(8, `
-  <p>Un plan que solo funciona si todo sale bien no es un plan. Este paso responde: ¿cuánto aguanto?</p>
-  ${promptBloque('Prompt · paso 8', prompts.paso8)}`)}
+  <p>Si te pagan 15 días tarde, ¿todavía te alcanza para la nómina? Compara el saldo más bajo con el del plan original.</p>
+  ${promptBloque('Paso 8 · etapa 6 del chat', prompts.paso8)}`)}
   </div><div style="margin-top:12pt">${paso(9, `
-  ${promptBloque('Prompt · paso 9', prompts.paso9)}
-  ${caja('decision', 'Pide el Excel', `<p>Si tu herramienta crea archivos, pide: «Entrégame un Excel con una hoja por tabla y fórmulas, no valores pegados. Que las celdas de supuestos estén en amarillo». Si no crea archivos, pide «tablas separadas por tabulaciones»: las copias y las pegas en Excel o Google Sheets y cada dato cae en su celda.</p>`)}`)}</div>
+  ${promptBloque('Paso 9 · etapa 7 del chat', prompts.paso9)}
+  ${caja('decision', 'Pide el Excel', `<p>Descarga el Excel. Cambia una venta en una copia y verifica que se actualicen las fórmulas. Si la IA no crea archivos, pide «Dame las tablas separadas por tabulaciones y dime dónde va cada fórmula». Pega cada tabla en la celda A1 de una hoja vacía. Elige una acción para esta semana.</p>`)}`)}</div>
 </section>`;
 
   // ---------------------------------------------------------------- Ejemplo A · detailing

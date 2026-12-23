@@ -6,6 +6,7 @@ import { calcularTodo } from '../src/lib/planea-2027/calculos.mjs';
 import { detailing } from '../src/lib/planea-2027/ejemplos.mjs';
 import datos from '../src/data/planea-2027/datos.json';
 import laboral from '../src/data/planea-2027/laboral.json';
+import modelos from '../src/data/planea-2027/modelos.json';
 import publicacion from '../src/data/planea-2027/publicacion.json';
 import { SHORT_LINKS, shortLinkRedirects } from '../src/lib/short-links';
 
@@ -235,6 +236,39 @@ describe('archivos publicados', () => {
         expect(texto, p.id).toContain(`$${new Intl.NumberFormat('es-CO').format(n)}`);
       }
     }
+  });
+
+  it('solo el lavado y el cerámico quedan por debajo del margen al precio de la competencia', () => {
+    const filas: { id: string; precioObjetivo: number; competencia: number }[] = calc.ejemplos.detailing.precios.filas;
+    expect(filas.filter((p) => p.precioObjetivo > p.competencia).map((p) => p.id)).toEqual(['lavado', 'ceramico']);
+  });
+
+  it('la guía descargable enlaza la tarifa y el selector de cada plan que recomienda la página', () => {
+    const guia = archivo('planea-tu-negocio-2027-con-ia.pdf');
+    expect(modelos.opciones.map((o) => o.plan).sort()).toEqual(['ChatGPT Plus', 'Claude Pro', 'Google AI Pro']);
+    for (const { tarifa, ayuda } of modelos.opciones) {
+      expect(guia.includes(tarifa), tarifa).toBe(true);
+      expect(guia.includes(ayuda), ayuda).toBe(true);
+    }
+  });
+
+  it('los seis textos individuales coinciden con los pasos 4 a 9 de la guía', () => {
+    const pasos = import.meta.glob('../src/data/planea-2027/prompts/paso*.md', {
+      query: '?raw', import: 'default', eager: true,
+    }) as Record<string, string>;
+    expect(Object.keys(pasos)).toHaveLength(6);
+    for (let numero = 4; numero <= 9; numero++) {
+      const ruta = Object.keys(pasos).find((path) => path.includes('/paso' + numero + '-'));
+      expect(ruta).toBeDefined();
+      expect(pasos[ruta!]).toMatch(new RegExp('^PASO ' + numero + ' · '));
+      expect(pagina).toContain(ruta!.split('/').pop() + '?raw');
+    }
+  });
+
+  it('el archivo de práctica solo lleva los datos y la confirmación se da desde el chat', () => {
+    const practica = archivo('datos-de-practica.txt');
+    expect(practica).not.toContain('Haz las etapas');
+    expect(pagina).toContain('Sí, usa los datos ficticios.');
   });
 
   it('el prompt en texto es el mismo del repositorio', () => {

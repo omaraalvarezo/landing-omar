@@ -1,4 +1,4 @@
-PROMPT 2 · CALCULA MIS PRECIOS DE 2027
+PASO 5 · CALCULA MIS PRECIOS DE 2027
 
 Con la información que ya validamos, analiza cada producto o servicio por separado. No subas todos los precios en el mismo porcentaje del salario mínimo o del IPC.
 

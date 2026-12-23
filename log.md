@@ -887,3 +887,16 @@ Enlaces entre Chatbase, Wati y Krisp, las cinco guías nuevas, las dos comparati
 Senado (55-36) y Cámara (111-42) aprobaron la conciliación de la Ley de Rescate el 21 dic. Falta la sanción, así que sigue como «anuncio pendiente». Las filas se pasaron del texto del Senado al texto conciliado que publica la Cámara. Los aportes sobre el exceso de 3 SMMLV no cambiaron. Entran dos filas: la exoneración para personas naturales queda solo con 2 a 5 trabajadores (art. 23; $260.245 al mes por trabajador de mínimo si se pierde) y la seguridad social de los contratistas la paga quien contrata desde el 1 abr 2027 (art. 161). El IVA de 19% a licores empieza cuatro meses después de que rija la ley. TRM del 21 dic: 3.445,69. El decreto del mínimo, la resolución de la UVT 2027 y el calendario de la DIAN seguían sin salir.
 
 En la página: las dos descargas y el salto al prompt quedan en la primera pantalla, hay datos de práctica de una empresa ficticia y un enlace a la lista de espera. PDF 1: 24 págs.; PDF 2: 14. Decisión: [[wiki/decisiones/planea-2027]].
+
+---
+
+## 2026-12-23 — Qué IA usar para planear 2027
+
+La página y el paso 3 de la guía recomiendan pagar un mes de una sola herramienta y explican cómo
+elegir el modelo y el esfuerzo. Precios, ajustes y enlaces oficiales en `src/data/planea-2027/modelos.json`.
+Los archivos siguen gratis. La guía conserva sus 14 páginas y el ejemplo A sigue en la 9.
+El prompt maestro y las cifras económicas conservan su versión. [[wiki/decisiones/planea-2027]].
+
+## 2026-12-23 — Nueve pasos para la web y la guía de 2027
+
+La práctica y el negocio propio tienen instrucciones separadas. La web muestra cómo adjuntar el PDF de contexto, qué responder al chat y cómo comprobar cada resultado. La guía y la página comparten las instrucciones de los pasos 4 a 9. La versión 1.1 del prompt maestro se conserva.

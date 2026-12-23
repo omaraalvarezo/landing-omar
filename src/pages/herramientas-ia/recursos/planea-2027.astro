@@ -7,6 +7,14 @@ import Layout from '../../../layouts/Layout.astro';
 import DirectoryChrome from '../../../components/directory/DirectoryChrome.astro';
 import JsonLd from '../../../components/directory/JsonLd.astro';
 import maestro from '../../../data/planea-2027/prompts/maestro.md?raw';
+import herramientas from '../../../data/tools.json';
+import validar from '../../../data/planea-2027/prompts/paso4-validar.md?raw';
+import precios from '../../../data/planea-2027/prompts/paso5-precios.md?raw';
+import presupuesto from '../../../data/planea-2027/prompts/paso6-presupuesto.md?raw';
+import caja from '../../../data/planea-2027/prompts/paso7-caja.md?raw';
+import estres from '../../../data/planea-2027/prompts/paso8-estres.md?raw';
+import plan from '../../../data/planea-2027/prompts/paso9-plan.md?raw';
+import modelos from '../../../data/planea-2027/modelos.json';
 import publicacion from '../../../data/planea-2027/publicacion.json';
 import { breadcrumb, faqNode, SITE } from '../../../lib/editorial';
 import { formatDirectoryDate } from '../../../lib/directory';
@@ -50,7 +58,7 @@ const documentos = [
     paginas: publicacion.guia.paginas,
     peso: mb(publicacion.guia.bytes),
     trae: [
-      'Nueve pasos, cada uno con su prompt listo para copiar.',
+      'Nueve pasos, un prompt maestro y seis instrucciones para retomar el trabajo.',
       'Cómo proteger tus datos antes de subirlos a la IA.',
       'Dos empresas ficticias resueltas: un detailing y una ferretería.',
       'Un caso con utilidad positiva y caja negativa, y cómo se arregla.',
@@ -59,27 +67,31 @@ const documentos = [
   },
 ];
 
-const pasos = [
-  {
-    titulo: 'Descarga los dos PDF',
-    texto: 'El de contexto le da a la IA las cifras de 2027. La guía te dice qué pedirle y en qué orden.',
-  },
-  {
-    titulo: 'Reúne tus números',
-    texto:
-      'Ventas y gastos de 2025 y 2026 por mes, tu lista de precios y tu nómina. Si no tienes contabilidad, la guía trae una ruta simple.',
-  },
-  {
-    titulo: 'Pega el prompt maestro',
-    texto:
-      'En ChatGPT, Claude o Gemini: adjunta el PDF de contexto y tus archivos, pega el prompt de abajo y envía. Te hace unas preguntas; responde y avanza etapa por etapa.',
-  },
+const opciones = modelos.opciones.map((opcion) => {
+  const app = herramientas.find(({ slug }) => slug === opcion.app);
+  if (!app) throw new Error(`Falta la herramienta ${opcion.app} en el directorio`);
+  return { ...opcion, app };
+});
+
+const revisiones = [
+  { paso: 4, etapa: 'Etapa 1', titulo: 'Valida tus números', texto: validar,
+    control: 'Compara las ventas del año con la suma de los meses. Si falta diciembre, revisa cómo lo estimó.' },
+  { paso: 5, etapa: 'Etapas 2 y 3', titulo: 'Calcula tus precios', texto: precios,
+    control: 'Escoge un producto. Revisa cuánto cuesta, qué comisiones pagas y cuánto te queda al venderlo.' },
+  { paso: 6, etapa: 'Etapa 4', titulo: 'Arma el presupuesto', texto: presupuesto,
+    control: 'Revisa los doce meses en los escenarios base, favorable y adverso. ¿Puedes atender todas las ventas previstas?' },
+  { paso: 7, etapa: 'Etapa 5', titulo: 'Proyecta tu flujo de caja', texto: caja,
+    control: 'Comprueba que cada mes empiece con el saldo final del anterior. En las primeras 13 semanas, busca cuándo podría faltarte plata.' },
+  { paso: 8, etapa: 'Etapa 6', titulo: 'Pon tu plan a prueba', texto: estres,
+    control: 'Pide que simule un retraso de 15 días en los cobros. Compara el saldo más bajo con el del plan original.' },
+  { paso: 9, etapa: 'Etapa 7', titulo: 'Guarda tu plan de acción', texto: plan,
+    control: 'Elige una acción para esta semana. Guarda el plan de 30, 60 y 90 días y descarga el Excel. Cambia una venta en una copia y verifica que las fórmulas se actualicen.' },
 ];
 
 const faqs = [
   {
     q: '¿Cuesta algo o tengo que dejar el correo?',
-    a: 'No. Los dos PDF y el prompt se descargan directo. No hay registro, correo, WhatsApp ni tarjeta.',
+    a: 'Los dos PDF y el prompt son gratis y se descargan sin registro. La suscripción a la IA es opcional y se paga directamente al proveedor.',
   },
   {
     q: '¿Esta página guarda mis números?',
@@ -95,7 +107,7 @@ const faqs = [
   },
   {
     q: '¿Con qué IA funciona?',
-    a: 'Con ChatGPT, Claude o Gemini. Si tu herramienta crea archivos, pídele un Excel con fórmulas; si no, tablas separadas por tabulaciones que pegas en Excel o Google Sheets.',
+    a: 'Con ChatGPT, Claude o Gemini. Pídele un Excel con fórmulas. Si no puede crear archivos, pídele tablas separadas por tabulaciones para pegarlas en Excel o Google Sheets.',
   },
   {
     q: '¿Esto reemplaza a mi contador?',
@@ -144,10 +156,11 @@ const jsonLd = {
       <p class="dir-kicker">Gratis · sin registro · edición del {edicion}</p>
       <h1 class="dir-title">¿Cuánto deberías subir tus precios en 2027?</h1>
       <p class="dir-lead">
-        No lo que subió el mínimo ni lo que subió el IPC: lo que suben <em>tus</em> costos. Dos documentos y un prompt
-        para calcularlo con ChatGPT, Claude o Gemini, junto con tu presupuesto y tu flujo de caja.
+        Calcula tus precios con <em>tus costos</em>. Luego arma tu presupuesto y revisa si te alcanza para pagar cada mes.
+        Puedes practicar con una empresa inventada. <a class="source-link" href="#configurar-ia">¿Qué IA uso?</a>
       </p>
-      <ul class="pl-chips" aria-label="Descarga directa">
+      <ul class="pl-chips" aria-label="Descargas y guía rápida">
+        <li><a href="#paso-a-paso">Empezar paso a paso</a></li>
         {documentos.map((doc, i) => (
           <li>
             <a href={doc.archivo} download data-track="planea_descarga" data-track-id={doc.id} data-track-placement="arriba">
@@ -161,6 +174,115 @@ const jsonLd = {
         ¿No descarga dentro de TikTok o Instagram? Abre el menú de los tres puntos y elige abrir en el navegador.
       </p>
     </header>
+
+    <section class="pl-steps" id="paso-a-paso" aria-labelledby="pl-pasos-titulo">
+      <h2 class="block-title" id="pl-pasos-titulo">Empieza aquí</h2>
+      <p class="pl-note">
+        Descarga el <a class="source-link" href={documentos[0].archivo} download data-track="planea_descarga" data-track-id="contexto" data-track-placement="pasos">PDF 1 de contexto</a> para adjuntarlo a la IA.
+        El <a class="source-link" href={documentos[1].archivo} download data-track="planea_descarga" data-track-id="guia" data-track-placement="pasos">PDF 2</a> es tu guía de consulta. Puedes dejarlo abierto o seguir aquí los mismos nueve pasos.
+      </p>
+      <div class="pl-preparar">
+        <div>
+          <h3><span class="pl-steps__n">1</span>Reúne tus datos</h3>
+          <p><strong>Para practicar,</strong> descarga los
+            <a class="source-link" href={`${BASE}/datos-de-practica.txt`} download data-track="planea_descarga" data-track-id="practica" data-track-placement="txt">datos de práctica</a>
+            y ve al <a href="#configurar-ia">paso 3</a>. Solo necesitas ese archivo y el PDF&nbsp;1.</p>
+          <p><strong>Para tu negocio,</strong> empieza con ventas y gastos por mes de 2025 y 2026, precios y costos. Si llevas las cuentas en un cuaderno, copia en el chat lo que tengas después de proteger tus datos.</p>
+        </div>
+        <div>
+          <h3><span class="pl-steps__n">2</span>Protege tu información</h3>
+          <p>Trabaja sobre una copia. Quita cédulas, NIT, direcciones y números de cuenta. Cambia los nombres por «Cliente A» o «Cargo 1».</p>
+          <p>Revisa la privacidad de tu cuenta de IA. Evita subir extractos completos, documentos de identidad o contraseñas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pl-ia" id="configurar-ia" aria-labelledby="pl-ia-titulo">
+      <h2 class="block-title" id="pl-ia-titulo"><span class="pl-steps__n">3</span>Abre un chat nuevo y elige el modelo</h2>
+      <p class="pl-note">{modelos.recomendacion}</p>
+      <dl>
+        {opciones.map((opcion) => (
+          <div>
+            <dt>
+              <a class="source-link" href={opcion.tarifa}>{opcion.plan}</a>
+              <span>{opcion.precio} al mes</span>
+            </dt>
+            <dd>
+              <a class="source-link" href={opcion.ayuda}>{opcion.modelo}</a>
+              <strong>{opcion.ajuste}</strong>
+            </dd>
+            <dd>
+              <a class="source-link" href={opcion.app.url} target="_blank" rel="noopener noreferrer">Abrir {opcion.app.nombre}<span class="sr-only"> en otra pestaña</span> ↗</a>
+              {opcion.instruccion}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="pl-ia__fecha">
+        Precios y opciones consultados el {formatDirectoryDate(modelos.consulta)}. Confirma el valor final en tu cuenta.
+      </p>
+      <p class="pl-note">
+        Usa <strong>Medio</strong> para ordenar archivos o resumir lo que ya aprobaste.
+        Pasa a <strong>Alto</strong> para cruzar nómina y costos, calcular precios, armar el presupuesto y probar qué pasa con la caja si te pagan tarde.
+      </p>
+    </section>
+
+    <section class="pl-prompt" aria-labelledby="pl-prompt-titulo" id="prompt-maestro">
+      <h2 class="block-title" id="pl-prompt-titulo">Adjunta los archivos y pega el prompt</h2>
+      <p class="pl-note">
+        Si ya <a class="source-link" href="#configurar-ia">elegiste el modelo</a>, toca <strong>+</strong> o <strong>Adjuntar</strong>.
+        Busca en Descargas el PDF 1 y añade los datos de práctica o tus archivos sin datos personales. Si el chat no lee el archivo de práctica, ábrelo y pega su contenido en el mensaje.
+      </p>
+      <article class="prompt pl-prompt__card" data-prompt>
+        <header>
+          <h3>Prompt maestro · versión 1.1</h3>
+          <button type="button" data-copy data-planea-copy>Copiar prompt</button>
+        </header>
+        <p class="pl-prompt__status" data-copy-status role="status" aria-live="polite"></p>
+        <p>Este texto le explica a la IA qué hacer con tus cifras. Toca «Copiar prompt», vuelve al chat, pega el texto en el cuadro del mensaje y pulsa Enviar una sola vez.</p>
+        <details>
+          <summary>Leer las {new Intl.NumberFormat('es-CO').format(publicacion.prompt.palabras)} palabras o copiar a mano</summary>
+          <pre data-prompt-text tabindex="0" aria-label="Texto completo del prompt maestro">{prompt}</pre>
+        </details>
+      </article>
+      <p class="pl-note">
+        Si el botón falla, descarga el <a class="source-link" href={`${BASE}/prompt-maestro-planea-2027.txt`} download data-track="planea_descarga" data-track-id="prompt" data-track-placement="txt">prompt en texto</a>.
+        Ábrelo, selecciona todo y copia el contenido.
+      </p>
+      <h3>Qué responder en el chat</h3>
+      <p class="pl-note">La IA debe decirte qué archivos recibió y hacerte hasta cinco preguntas. Si falta un archivo, vuelve a adjuntarlo antes de seguir.</p>
+      <div class="pl-practica" data-prompt>
+        <h4>Si estás practicando, responde esto</h4>
+        <p data-prompt-text>Sí, usa los datos ficticios. Haz las etapas 0 a 3 con los supuestos del PDF de contexto. Deja pendiente lo que falte y muéstrame los precios sin IVA.</p>
+        <button class="dir-button" type="button" data-copy>Copiar respuesta de práctica</button>
+        <span data-copy-status role="status" aria-live="polite"></span>
+        <p><strong>Compara con la página 9 del PDF 2.</strong> Al precio de la competencia, el lavado y el cerámico quedan por debajo del margen objetivo. Si te sale otra cosa, revisa las horas y las comisiones.</p>
+        <p>Para trabajar con tus cifras, abre otro chat y vuelve al <a href="#paso-a-paso">paso 1</a>. Así mantienes separados los dos negocios.</p>
+      </div>
+      <p class="pl-note"><strong>Si usas tus cifras,</strong> responde con lo que sabes. Si falta un dato, di «No sé, ayúdame a estimarlo». Aprueba solo los supuestos que entiendas. Por ejemplo, «Acepto el supuesto 1. Deja el 2 pendiente y muéstrame cómo lo calculaste».</p>
+    </section>
+
+    <section class="pl-revisar" aria-labelledby="pl-revisar-titulo">
+      <h2 class="block-title" id="pl-revisar-titulo">Qué revisar antes de avanzar</h2>
+      <p class="pl-note">Sigue en el mismo chat. El prompt maestro ya incluye estos pasos. La IA los llama «etapas» y empieza en cero con las preguntas iniciales. Si la IA se salta alguno, abre ese paso y copia solo la instrucción que necesitas.</p>
+      <ol start="4">
+        {revisiones.map(({ paso, etapa, titulo, texto, control }) => (
+          <li>
+            <h3><span class="pl-steps__n">{paso}</span>{titulo}</h3>
+            <div>
+              <p><strong>{etapa} del chat.</strong> {control}</p>
+              <details class="prompt pl-prompt__card" data-prompt>
+                <summary>Ver y copiar la instrucción del paso {paso}</summary>
+                <button type="button" data-copy>Copiar paso {paso}</button>
+                <span data-copy-status role="status" aria-live="polite"></span>
+                <pre data-prompt-text tabindex="0" aria-label={titulo}>{texto.trim()}</pre>
+              </details>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="pl-note">Si la IA no crea un Excel, pídele «Dame la tabla separada por tabulaciones y explícame dónde va cada fórmula». Copia la tabla y pégala en la celda A1 de una hoja vacía.</p>
+    </section>
 
     <section class="pl-docs" aria-labelledby="pl-docs-titulo">
       <h2 class="block-title" id="pl-docs-titulo">Los dos documentos</h2>
@@ -184,50 +306,9 @@ const jsonLd = {
       ))}
     </section>
 
-    <section class="pl-steps" aria-labelledby="pl-pasos-titulo">
-      <h2 class="block-title" id="pl-pasos-titulo">Cómo usarlos en tres pasos</h2>
-      <ol>
-        {pasos.map((paso, i) => (
-          <li>
-            <span class="pl-steps__n" aria-hidden="true">{i + 1}</span>
-            <div>
-              <h3>{paso.titulo}</h3>
-              <p>{paso.texto}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="pl-note">
-        La IA empieza con unas preguntas. Respóndelas y, si quieres llegar rápido a los precios, agrega:
-        <strong>«Haz las etapas 0 a 3 seguidas y deja pendiente lo que falte»</strong>.
-      </p>
-      <p class="pl-note">
-        ¿Quieres probar antes de subir tus números? Descarga los
-        <a class="source-link" href={`${BASE}/datos-de-practica.txt`} download data-track="planea_descarga" data-track-id="practica" data-track-placement="txt">datos de práctica</a>:
-        una empresa inventada, la misma del ejemplo A de la guía. Compara la respuesta de la IA con la página 9.
-      </p>
-    </section>
-
-    <section class="pl-prompt" aria-labelledby="pl-prompt-titulo" id="prompt-maestro">
-      <h2 class="block-title" id="pl-prompt-titulo">El prompt maestro</h2>
-      <p class="pl-note">
-        {new Intl.NumberFormat('es-CO').format(publicacion.prompt.palabras)} palabras. Cópialo entero: si lo cortas, la IA
-        pierde las reglas que le impiden inventar cifras. Es el mismo que viene en el anexo de la guía.
-      </p>
-      <article class="prompt pl-prompt__card" data-prompt>
-        <header>
-          <h3>Planea tu 2027 · versión 1.1</h3>
-          <button type="button" data-copy data-planea-copy>Copiar prompt</button>
-        </header>
-        <p class="pl-prompt__status" data-copy-status role="status" aria-live="polite"></p>
-        <pre data-prompt-text tabindex="0" aria-label="Texto completo del prompt maestro">{prompt}</pre>
-      </article>
-      <p class="pl-note">
-        ¿El botón no copia en el navegador de TikTok o Instagram? Mantén presionado el texto y elige «Seleccionar todo», o
-        descarga el <a class="source-link" href={`${BASE}/prompt-maestro-planea-2027.txt`} download data-track="planea_descarga" data-track-id="prompt" data-track-placement="txt">prompt en texto plano</a>.
-        También está el <a class="source-link" href={`${BASE}/datos-colombia-2027.txt`} download data-track="planea_descarga" data-track-id="datos" data-track-placement="txt">registro completo de {publicacion.datos.filas} datos</a> con su fuente y fecha, para adjuntarlo a la IA.
-      </p>
-    </section>
+    <p class="pl-note">Si la IA no puede leer el PDF 1, adjunta el
+      <a class="source-link" href={`${BASE}/datos-colombia-2027.txt`} download data-track="planea_descarga" data-track-id="datos" data-track-placement="txt">registro en texto de los {publicacion.datos.filas} datos</a> con sus fuentes y fechas.
+    </p>
 
     <section class="pl-share" aria-labelledby="pl-share-titulo">
       <div>
@@ -402,16 +483,26 @@ const jsonLd = {
   .pl-doc li { margin-bottom: 6px; }
   .pl-doc__btn { border: 0; }
 
-  .pl-steps ol {
+  .pl-chips li:first-child a { background: var(--lime); font-weight: 600; }
+  .pl-preparar {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin: 24px 0;
   }
-  .pl-steps li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+  .pl-preparar > div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .pl-preparar h3, .pl-revisar h3, .pl-ia h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font: 750 24px/1.1 var(--display);
+    letter-spacing: -0.035em;
+  }
+  .pl-preparar p { margin: 12px 0 0; }
   .pl-steps__n {
+    flex-shrink: 0;
+    letter-spacing: 0;
     display: grid;
     place-items: center;
     width: 40px;
@@ -423,12 +514,57 @@ const jsonLd = {
     font-weight: 760;
     font-size: 20px;
   }
-  .pl-steps h3 { margin: 6px 0 6px; font-size: 18px; }
-  .pl-steps p { margin: 0; }
+
+  .pl-steps, .pl-ia, .pl-prompt { scroll-margin-top: 94px; }
+  .pl-ia { padding-top: 16px; border-top: 2px solid var(--ink); }
+  .pl-ia dl { margin: 20px 0 0; border-top: 2px solid var(--ink); }
+  .pl-ia dl > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(19, 17, 24, 0.18);
+  }
+  .pl-ia dd { margin: 0; }
+  .pl-hero .source-link, .pl-ia a, .pl-steps a, .pl-prompt a, .pl-note .source-link { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+  .pl-ia a { font-weight: 650; }
+  .pl-ia a[target] { display: block; width: fit-content; margin-bottom: 4px; }
+  .pl-ia dt span, .pl-ia dl strong { display: block; font-size: 15px; }
+  .pl-ia dl strong { width: fit-content; background: var(--lime); padding: 0 3px; }
+  .pl-ia__fecha { margin: 10px 0 18px; font-size: 14px; color: #514b43; }
 
   .pl-prompt { margin-top: 12px; }
   .pl-note { max-width: 68ch; margin: 10px 0 0; }
-  .pl-steps .pl-note { margin-top: 18px; }
+  .pl-prompt > h3 { font: 750 24px/1.1 var(--display); margin: 24px 0 10px; }
+  .pl-prompt__card > p { margin: 0; max-width: 70ch; }
+  .pl-prompt__card summary {
+    cursor: pointer;
+    padding: 10px 0;
+    color: var(--cobalt);
+    font-weight: 600;
+  }
+  .pl-practica {
+    margin: 18px 0;
+    padding: clamp(16px, 3vw, 28px);
+    border-left: 5px solid var(--ink);
+    background: #eaf3f2;
+  }
+  .pl-practica h4 { margin: 0; font-size: 18px; }
+  .pl-practica p { max-width: 68ch; margin: 12px 0 0; }
+  .pl-practica [data-prompt-text] { font-size: 18px; }
+  .pl-practica button { margin-top: 12px; border: 1px solid; cursor: pointer; text-transform: none; font-size: 15px; }
+  .pl-revisar ol { list-style: none; margin: 20px 0; padding: 0; border-top: 2px solid var(--ink); }
+  .pl-revisar li {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px 32px;
+    padding: 18px 0 10px;
+    border-bottom: 1px solid rgba(19, 17, 24, 0.18);
+  }
+  .pl-revisar p { margin: 0; }
+  .pl-revisar details { margin: 0; background: transparent; padding: 0; border: 0; }
+  .pl-prompt [data-copy-status], .pl-revisar [data-copy-status] { font-size: 14px; margin-left: 6px; }
   .pl-prompt__card pre {
     max-height: 440px;
     overflow: auto;
@@ -441,7 +577,8 @@ const jsonLd = {
   .pl-doc__btn:focus-visible,
   .pl-share button:focus-visible,
   .pl-prompt__card button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
-  .pl-prompt__card button { min-height: 44px; padding: 0 16px; }
+  .pl-prompt__card button { min-height: 44px; padding: 0 16px; font-size: 13px; }
+  .pl-prompt__card [data-planea-copy] { background: var(--lime); color: var(--ink); border: 1px solid; }
   .pl-prompt__status { min-height: 1.2em; color: #2f6b1f; }
 
   .pl-share {
@@ -488,8 +625,11 @@ const jsonLd = {
 
   @media (max-width: 760px) {
     .pl-doc { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 18px; }
-    .pl-steps ol,
+    .pl-ia dl > div { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pl-ia dd:last-child { grid-column: 1 / -1; }
+    .pl-preparar, .pl-revisar li,
     .pl-legal { grid-template-columns: 1fr; }
+    .pl-preparar h3, .pl-ia h2, .pl-revisar h3 { font-size: 21px; }
     .pl-prompt__card pre { max-height: 360px; font-size: 12px; }
   }
   @media (max-width: 480px) {

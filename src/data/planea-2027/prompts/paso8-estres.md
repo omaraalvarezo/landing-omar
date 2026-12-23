@@ -1,4 +1,4 @@
-PROMPT 5 · SOMETE MI NEGOCIO A PRUEBAS DE ESTRÉS
+PASO 8 · SOMETE MI NEGOCIO A PRUEBAS DE ESTRÉS
 
 Toma el presupuesto y el flujo de caja del escenario base y simula, una por una y después combinadas:
 1. Ventas 10% y 20% por debajo.
