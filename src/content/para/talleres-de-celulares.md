@@ -1,7 +1,8 @@
 ---
 title: "IA para un taller de celulares"
-description: "En un taller de celulares, el daño y el repuesto los anota quien abrió el equipo. El chat no cambia una pantalla, no inventa el modelo y no da el equipo por listo. WhatsApp pide el modelo, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+description: "Atender un taller de celulares pide el daño ya visto. El chat no cambia una pantalla, no inventa el modelo y no da el equipo por listo. WhatsApp pide el modelo, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-21
+updated: 2026-12-23
 tools:
   - whatsapp-business
   - chatgpt
@@ -77,4 +78,4 @@ Jotform puede recoger el modelo antes de que lleguen. No pide la clave. Si el tr
 
 ## Lo que no hace esta página
 
-No diagnostica un equipo, no elige el repuesto y no da el celular por listo. Un dictado, como el de la [nota de Claude](/herramientas-ia/noticias/claude-dictado-quick-write), puede escribir el aviso. Una persona lo revisa y lo envía. El aviso de recibido o listo está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
+No diagnostica un equipo, no elige el repuesto y no da el celular por listo. Un dictado, como el de la [nota de Claude](/herramientas-ia/noticias/claude-dictado-quick-write), puede escribir el aviso. Una persona lo revisa y lo envía. El aviso de recibido o listo está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Si el equipo ve el mismo chat, mira [Wati](/herramientas-ia/wati); si el horario ya está en el sitio, mira [Chatbase](/herramientas-ia/chatbase). Ninguno de los dos pide la clave ni cierra el precio. La atención de lo ya escrito está en [atender clientes](/herramientas-ia/para/atender-clientes).

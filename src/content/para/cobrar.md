@@ -2,7 +2,7 @@
 title: "IA para cobrar facturas de una pyme"
 description: "Cobrar una factura vencida es un mensaje con el monto, el número y la fecha que ya están escritos, no un descuento inventado. Esta guía usa ChatGPT, Notion, WhatsApp Business, n8n, HubSpot y Jotform para el texto y el recordatorio. No calcula intereses ni promete un plazo que no diste."
 published: 2026-10-19
-updated: 2026-11-18
+updated: 2026-12-23
 tools:
   - chatgpt
   - notion
@@ -69,6 +69,7 @@ related:
   - armar-una-propuesta
   - responder-whatsapp
   - talleres-de-carros
+  - droguerias
 ---
 
 Cobrar se vuelve incómodo cuando el mensaje no tiene el número de la factura. La herramienta no lo recuerda por ti. Lo copia de una fila.
@@ -87,4 +88,4 @@ Jotform recibe la foto y el número. Una persona mira el PDF antes de marcar pag
 
 ## Lo que no hace esta página
 
-No calcula mora, no reemplaza la factura electrónica y no enciende los agentes de HubSpot el primer día. Si todavía no hay una propuesta escrita, empieza por la [guía para armar una propuesta](/herramientas-ia/para/armar-una-propuesta).
+No calcula mora, no reemplaza la factura electrónica y no enciende los agentes de HubSpot el primer día. Si todavía no hay una propuesta escrita, empieza por la [guía para armar una propuesta](/herramientas-ia/para/armar-una-propuesta). Si facturas en Colombia, la [comparativa de Siigo y Alegra](/herramientas-ia/comparar/siigo-vs-alegra) separa el corte de documentos y el de ingresos. Una [droguería](/herramientas-ia/para/droguerias) factura el pedido que ya armó, con el monto de la lista de hoy.

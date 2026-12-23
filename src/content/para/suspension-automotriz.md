@@ -1,7 +1,8 @@
 ---
-title: "IA para suspensión del carro"
-description: "En suspensión, el ruido y la pieza los anota quien revisó el carro. El chat no cambia un amortiguador, no inventa la referencia y no da el carro por listo. WhatsApp pide el síntoma, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para suspensión: ruido y pieza"
+description: "Cotizar suspensión con IA pide la pieza que una persona ya revisó. El chat no cambia un amortiguador, no inventa la referencia y no da el carro por listo. WhatsApp pide el síntoma, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-21
+updated: 2026-12-23
 tools:
   - whatsapp-business
   - chatgpt
@@ -63,6 +64,7 @@ related:
   - talleres-de-carros
   - llanterias
   - diagnostico-electronico
+  - responder-whatsapp
 ---
 
 La suspensión se traba cuando el primer mensaje ya cambia un amortiguador. El cliente describió un ruido y el chat completó una pieza, una referencia y un plazo que nadie vio.
@@ -77,4 +79,4 @@ Jotform puede recoger el síntoma antes de la cita. No confirma la pieza. Si el 
 
 ## Lo que no hace esta página
 
-No diagnostica un ruido, no elige la referencia y no da el carro por listo. El video de ChatGPT de esta semana, en la [nota de Live 1.2](/herramientas-ia/noticias/chatgpt-live-1-2), tampoco lee un código ni confirma una pieza. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
+No diagnostica un ruido, no elige la referencia y no da el carro por listo. El video de ChatGPT de esta semana, en la [nota de Live 1.2](/herramientas-ia/noticias/chatgpt-live-1-2) y en la [comparativa en vivo](/herramientas-ia/comparar/chatgpt-vs-gemini-en-vivo), tampoco lee un código ni confirma una pieza. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). El taller completo está en la [guía de talleres](/herramientas-ia/para/talleres-de-carros).

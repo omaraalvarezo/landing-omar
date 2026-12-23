@@ -872,6 +872,16 @@ La Junta del Banco de la República subió la tasa de política 25 pb, de 12,25%
 
 ---
 
+## 2026-12-23 — SEO y respuestas citables del directorio
+
+Títulos de ficha para Chatbase (el horario, no el precio), Wati (el mismo chat del equipo) y Krisp (la llamada sin el ruido). Las guías del 21 dic (latonería, vinilo, suspensión, talleres de celulares y droguerías) y las comparativas ChatGPT frente a Gemini en vivo y Siigo frente a Alegra dejan en la meta la tarea y el límite. Los prompts del 21 dic nombran el golpe, el video y el producto que no se receta.
+
+Preguntas nuevas, con FAQPage: llamadas de un taller fuera de horario (el saludo escrito; Chatbase describe voz en Basic; Krisp no es un contestador), fotos e IA para un borrador de latonería con revisión del jefe de taller, pasar de Excel a un flujo de WhatsApp con el dato que ya está en la hoja, y atención de un taller de celulares sin pedir la clave ni cerrar el precio. No se inventó un contestador 24/7 ni una valoración automática.
+
+Enlaces entre Chatbase, Wati y Krisp, las cinco guías nuevas, las dos comparativas, talleres, detailing, WhatsApp, atención y facturación. `llms.txt` lista la tanda del 21 dic y esas respuestas. No se tocó Wompi, `/pedido`, Upstash ni la consultoría.
+
+---
+
 ## 2026-12-21 — Planea 2027: Ley de Rescate conciliada y página más directa
 
 Senado (55-36) y Cámara (111-42) aprobaron la conciliación de la Ley de Rescate el 21 dic. Falta la sanción, así que sigue como «anuncio pendiente». Las filas se pasaron del texto del Senado al texto conciliado que publica la Cámara. Los aportes sobre el exceso de 3 SMMLV no cambiaron. Entran dos filas: la exoneración para personas naturales queda solo con 2 a 5 trabajadores (art. 23; $260.245 al mes por trabajador de mínimo si se pierde) y la seguridad social de los contratistas la paga quien contrata desde el 1 abr 2027 (art. 161). El IVA de 19% a licores empieza cuatro meses después de que rija la ley. TRM del 21 dic: 3.445,69. El decreto del mínimo, la resolución de la UVT 2027 y el calendario de la DIAN seguían sin salir.

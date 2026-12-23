@@ -21,8 +21,8 @@ alternatives:
     when: "si la app gratis todavía alcanza para el horario, las respuestas rápidas y las etiquetas."
   - tool: respond-io
     when: "si ya comparaste otra bandeja con API de WhatsApp y quieres leer esa ficha el día que pagues."
-  - tool: treble
-    when: "si buscas flujos de WhatsApp con IA y ya abriste la portada de Treble. El precio de Treble no quedó publicado en la lectura de octubre."
+  - tool: chatbase
+    when: "si el chat que se atasca es el del sitio y no la bandeja de WhatsApp del equipo."
 beforePaying:
   - "Anota el cobro trimestral. El 21 dic 2026 Growth salía a 64 dólares al mes, cobrado por trimestre, no mes a mes en esa vista."
   - "Suma las plantillas de Meta. El precio de Wati no las incluye."

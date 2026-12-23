@@ -1,6 +1,6 @@
 ---
 title: "Siigo o Alegra para facturar"
-description: "Al 21 dic 2026 Siigo y Alegra publican facturación en Colombia, con precios en pesos. No hacen el mismo corte. Siigo cobra por documentos al año. Alegra cobra por ingresos mensuales. Aquí no hay puntaje."
+description: "Elegir Siigo o Alegra sirve para facturar en Colombia un trabajo que ya cobraste. Siigo corta por documentos al año y Alegra por ingresos mensuales. Ninguno factura un trabajo que no se hizo."
 published: 2026-12-21
 checked: 2026-12-21
 left: siigo
@@ -28,4 +28,4 @@ La tabla sale de páginas abiertas el 21 dic 2026: `https://siigo.com/precios-si
 
 En Siigo, Facturación electrónica PRO sigue diciendo a la vez el plan de 1.500 documentos y un tope de 500. No elijo una de las dos cifras. En Alegra, el certificado digital está titulado como gratis e incluido, y la misma página muestra 0 al lado de 150.000 al año. Esta página no cobra el certificado a 150.000 porque no queda dicho a qué corresponde esa cifra.
 
-Las fichas de [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) guardan el detalle. Si el encargo es el mensaje de cobro y no la factura, la [guía para cobrar](/herramientas-ia/para/cobrar) sigue con el monto escrito.
+Las fichas de [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) guardan el detalle. Si el encargo es el mensaje de cobro y no la factura, la [guía para cobrar](/herramientas-ia/para/cobrar) sigue con el monto escrito. Si el local es una droguería, el pedido y la lista de hoy están en la [guía de droguerías](/herramientas-ia/para/droguerias).

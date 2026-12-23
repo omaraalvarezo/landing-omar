@@ -21,8 +21,8 @@ alternatives:
     when: "si el chat del sitio ya te alcanza y Lyro responde con la página del negocio, sin abrir otra cuenta esta semana."
   - tool: whatsapp-business
     when: "si el aviso cabe en la app gratis de WhatsApp y no necesitas un agente en el sitio."
-  - tool: respond-io
-    when: "si ya atiendes por la API de WhatsApp y la ficha de esa bandeja te alcanza para el horario y el estado."
+  - tool: wati
+    when: "si el equipo necesita ver el mismo WhatsApp y ya leíste el cobro trimestral de Wati."
 beforePaying:
   - "Anota el precio de la vista que vas a pagar. El 21 dic 2026 el interruptor anual mostraba Hobby a 32 dólares al mes, con 40 tachado."
   - "No cuentes WhatsApp de salida dentro de Hobby. La tabla de ese día lo deja fuera."

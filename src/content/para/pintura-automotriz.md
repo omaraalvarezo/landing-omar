@@ -70,6 +70,7 @@ related:
   - detailing
   - lavaderos-de-carros
   - venta-de-carros-usados
+  - latoneria-y-enderezado
 ---
 
 La pintura se traba en el color y en la promesa de fecha. Si el código se contesta de memoria, se pide el tono que no es. Si el «ya quedó» sale antes de que la pieza salga de cabina, el cliente llega a un carro que no está.

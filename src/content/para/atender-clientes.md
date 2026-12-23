@@ -2,7 +2,7 @@
 title: "Mejor IA para atender clientes de pyme"
 description: Atender clientes con IA sirve para las preguntas que ya tienen respuesta escrita. Tidio e Intercom Fin cubren el chat de soporte; Respond.io y ManyChat entran cuando el mensaje llega por WhatsApp u otra red. Alguien del equipo sigue cerrando lo demás.
 published: 2026-10-16
-updated: 2026-12-16
+updated: 2026-12-23
 tools:
   - tidio
   - intercom-fin
@@ -26,6 +26,8 @@ related:
   - responder-whatsapp
   - talleres-de-carros
   - detailing
+  - talleres-de-celulares
+  - droguerias
 ---
 
 ## El problema
@@ -34,4 +36,4 @@ La atención se rompe cuando la misma respuesta vive en la cabeza de una persona
 
 La herramienta no crea la política. La política tiene que existir antes, en frases cortas, con los casos que se escalan.
 
-El mismo límite vale en un taller: el bot contesta lo escrito mientras nadie puede soltar la herramienta, y la hora la confirma quien ve la bahía. La guía está en [talleres de carros](/herramientas-ia/para/talleres-de-carros) y, si el trabajo es la estética, en [detailing](/herramientas-ia/para/detailing). El mensaje de WhatsApp está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). El contacto de después, en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm).
+El mismo límite vale en un taller: el bot contesta lo escrito mientras nadie puede soltar la herramienta, y la hora la confirma quien ve la bahía. La guía está en [talleres de carros](/herramientas-ia/para/talleres-de-carros) y, si el trabajo es la estética, en [detailing](/herramientas-ia/para/detailing). Un [taller de celulares](/herramientas-ia/para/talleres-de-celulares) no cierra el precio con la foto; una [droguería](/herramientas-ia/para/droguerias) no receta. El mensaje de WhatsApp está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). El chat del sitio, con el horario ya escrito, está en [Chatbase](/herramientas-ia/chatbase). El contacto de después, en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm).

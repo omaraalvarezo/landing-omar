@@ -138,6 +138,9 @@ describe('SEO del directorio', () => {
     expect(seen.has('/herramientas-ia/para/talleres-de-carros')).toBe(true);
     expect(seen.has('/herramientas-ia/para/cobrar')).toBe(true);
     expect(seen.has('/herramientas-ia/para/armar-una-propuesta')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/talleres-de-celulares')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/droguerias')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/atender-clientes')).toBe(true);
     expect(seen.has('/sistemas/detailing')).toBe(true);
     expect(seen.has('/herramientas-ia/kit')).toBe(true);
     for (const tool of getTools()) {
@@ -224,7 +227,7 @@ describe('SEO del directorio', () => {
 
   it('las respuestas citables salen de las preguntas del índice y de las categorías', () => {
     expect(CITABLE_ANSWERS.length).toBeGreaterThanOrEqual(4);
-    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(19);
+    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(23);
     expect(new Set(CITABLE_ANSWERS.map((item) => item.q)).size).toBe(CITABLE_ANSWERS.length);
     for (const item of CITABLE_ANSWERS) {
       expect(item.href.startsWith('/herramientas-ia')).toBe(true);
@@ -250,6 +253,12 @@ describe('SEO del directorio', () => {
     expect(CITABLE_ANSWERS.some((item) => item.q.includes('manos ocupadas'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.q.includes('contexto de mi negocio'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/armar-una-propuesta'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('fuera de horario'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('latonería'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('vive en Excel'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('taller de celulares'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/latoneria-y-enderezado'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/talleres-de-celulares'))).toBe(true);
   });
 
   it('una URL suelta no se lleva la puntuación final ni un paréntesis de cierre sin pareja', () => {
