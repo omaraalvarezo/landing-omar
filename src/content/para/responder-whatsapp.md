@@ -2,7 +2,7 @@
 title: "IA para responder el WhatsApp de una pyme"
 description: Responder WhatsApp con IA exige la API de WhatsApp Business y a una persona para lo que el bot no cierra. En este directorio, ManyChat y Respond.io cubren ese canal; Tidio e Intercom Fin entran si el cliente también escribe en la web.
 published: 2026-10-16
-updated: 2026-12-16
+updated: 2026-12-23
 tools:
   - manychat
   - respond-io
@@ -35,6 +35,8 @@ related:
   - veterinarias
   - restaurantes
   - lavanderias
+  - talleres-de-celulares
+  - droguerias
 ---
 
 ## El problema
@@ -43,7 +45,7 @@ El dueño contesta el mismo “¿siguen abiertos?” entre un pedido y una queja
 
 Si escriben de noche, WhatsApp Business puede dejar el saludo y la ausencia: dice a qué hora vuelven a contestar y no confirma la cita. La hora de una [barbería](/herramientas-ia/para/barberias), la cita de una [veterinaria](/herramientas-ia/para/veterinarias) o la reserva de un [restaurante](/herramientas-ia/para/restaurantes) la cierra quien ve el día. Una [lavandería](/herramientas-ia/para/lavanderias) usa el mismo canal para el ticket, no para prometer que la mancha sale.
 
-Si tienes las manos en el carro y no puedes abrir el chat, puede salir el mensaje que ya escribiste: horario, dirección o el estado de la orden. No diagnostica y no confirma la hora. El taller está en la [guía de talleres](/herramientas-ia/para/talleres-de-carros), la visita en la calle en [mecánica a domicilio](/herramientas-ia/para/mecanica-a-domicilio) y la estética en la [guía de detailing](/herramientas-ia/para/detailing). El contacto de después vive en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm).
+Si tienes las manos en el carro y no puedes abrir el chat, puede salir el mensaje que ya escribiste: horario, dirección o el estado de la orden. No diagnostica y no confirma la hora. El taller está en la [guía de talleres](/herramientas-ia/para/talleres-de-carros), la visita en la calle en [mecánica a domicilio](/herramientas-ia/para/mecanica-a-domicilio) y la estética en la [guía de detailing](/herramientas-ia/para/detailing). Un [taller de celulares](/herramientas-ia/para/talleres-de-celulares) pide el modelo y el daño; una [droguería](/herramientas-ia/para/droguerias) responde lo que sí hay. El contacto de después vive en [ventas y CRM](/herramientas-ia/categoria/ventas-y-crm). Si el equipo necesita ver el mismo WhatsApp, la ficha es [Wati](/herramientas-ia/wati). Si el chat es el del sitio, la ficha es [Chatbase](/herramientas-ia/chatbase).
 
 WhatsApp no es un chat pegado al sitio. Meta cobra el uso de la plataforma. Antes de elegir herramienta, mira el volumen del número. La [nota del 16 oct](/herramientas-ia/noticias/whatsapp-mensajes-de-servicio) resume el cambio del 1 oct 2026 y enlaza la FAQ oficial.
 

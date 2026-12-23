@@ -1,6 +1,6 @@
 ---
-title: "ChatGPT o Gemini para hablar"
-description: "Al 21 dic 2026 ChatGPT anunció Live 1.2 con video en iOS y Android, y Gemini anunció Live 1 en el celular. No hacen la misma cuenta. Uno muestra la cámara en ChatGPT. El otro actualiza Gemini Live. Aquí no hay puntaje."
+title: "ChatGPT o Gemini en vivo"
+description: "Elegir ChatGPT o Gemini para hablar en vivo sirve si el video o Live ya está en el celular. Ninguno escribe el precio ni da un carro por listo. Al 21 dic 2026 ChatGPT anunció Live 1.2 y Gemini anunció Live 1."
 published: 2026-12-21
 checked: 2026-12-21
 left: chatgpt
@@ -28,4 +28,4 @@ La tabla sale de páginas abiertas para esta edición: el anuncio de ChatGPT del
 
 El post de ChatGPT y la ayuda no dicen lo mismo sobre Business y Enterprise. Esta página deja las dos frases. No elige cuál manda. Si el botón no está, la [herramienta de la semana](/herramientas-ia/semana/chatgpt-2026-12-21) se detiene ahí.
 
-Helium, del 18 dic, es otro anuncio: está en la [nota de Helium](/herramientas-ia/noticias/gemini-helium). El dictado de Claude es otra cuenta, en la [nota del 17 dic](/herramientas-ia/noticias/claude-dictado-quick-write). Si el encargo es un texto con datos que tú pegas, la [comparativa general](/herramientas-ia/comparar/chatgpt-vs-gemini) sigue en el directorio.
+Helium, del 18 dic, es otro anuncio: está en la [nota de Helium](/herramientas-ia/noticias/gemini-helium). El dictado de Claude es otra cuenta, en la [nota del 17 dic](/herramientas-ia/noticias/claude-dictado-quick-write). Si el encargo es un texto con datos que tú pegas, la [comparativa general](/herramientas-ia/comparar/chatgpt-vs-gemini) sigue en el directorio. El golpe que nadie vio sigue en la [guía de latonería](/herramientas-ia/para/latoneria-y-enderezado). El taller no da el carro por listo desde un video: está en la [guía de talleres](/herramientas-ia/para/talleres-de-carros).

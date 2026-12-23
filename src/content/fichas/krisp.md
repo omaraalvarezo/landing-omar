@@ -21,8 +21,8 @@ alternatives:
     when: "si el encargo es el acta de una reunión en Meet o Teams y ya leíste el plan gratis de tl;dv."
   - tool: fathom
     when: "si ya usas Fathom para las notas y no necesitas la cancelación de ruido de Krisp."
-  - tool: otter-ai
-    when: "si solo quieres transcribir y avisar que se graba, sin otra app de voz."
+  - tool: chatbase
+    when: "si el encargo es contestar el horario del sitio y no oír mejor una llamada que una persona ya tomó."
 beforePaying:
   - "Anota las dos cifras de Core. El 21 dic 2026 la página mostraba 16 y 8 dólares por usuario al mes. No pagues una creyendo que es la otra."
   - "Haz la prueba de 7 días con una llamada real. Si el otro lado deja de oírte, el plan no lo arregla solo."

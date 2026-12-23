@@ -1,7 +1,8 @@
 ---
-title: "IA para vinilo automotriz"
-description: "En vinilo, el panel y el color los anota quien midió el carro. El chat no cubre un techo, no inventa el rollo y no da el carro por listo. WhatsApp pide el vehículo y la zona, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para vinilo: medir y cotizar"
+description: "Cotizar vinilo con IA pide las zonas que una persona ya midió. El chat no cubre un techo, no inventa el rollo y no da el carro por listo. WhatsApp pide el vehículo y la zona, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-21
+updated: 2026-12-23
 tools:
   - whatsapp-business
   - chatgpt
@@ -63,6 +64,8 @@ related:
   - rotulacion-de-vehiculos
   - detailing
   - pintura-automotriz
+  - latoneria-y-enderezado
+  - responder-whatsapp
 ---
 
 El vinilo se traba cuando el primer mensaje ya cubre el techo. El cliente dijo el modelo y el chat completó un wrap, un color y una duración que nadie midió.
@@ -77,4 +80,4 @@ Photoroom solo limpia el fondo de un rollo que sí vendes. Un color cambiado no 
 
 ## Lo que no hace esta página
 
-No elige el rollo, no mide un panel y no da el carro por listo. El editor de una foto no cubre un techo que nadie midió. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
+No elige el rollo, no mide un panel y no da el carro por listo. El editor de una foto no cubre un techo que nadie midió. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Si el trabajo es el golpe y no el vinilo, sigue en la [guía de latonería](/herramientas-ia/para/latoneria-y-enderezado). La estética completa está en la [guía de detailing](/herramientas-ia/para/detailing).

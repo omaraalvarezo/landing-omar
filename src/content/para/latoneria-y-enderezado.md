@@ -1,7 +1,8 @@
 ---
-title: "IA para latonería y enderezado"
-description: "En latonería, el golpe lo anota quien vio el panel. El chat no endereza una pieza, no inventa el color y no da el carro por listo. WhatsApp pide fotos del daño, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para latonería: fotos del golpe"
+description: "Cotizar latonería con IA pide el golpe que una persona ya vio. El chat no endereza una pieza, no inventa el color y no da el carro por listo. WhatsApp pide fotos del daño, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-21
+updated: 2026-12-23
 tools:
   - whatsapp-business
   - chatgpt
@@ -62,6 +63,7 @@ related:
   - detailing
   - talleres-de-carros
   - pelicula-de-proteccion
+  - vinilo-automotriz
   - responder-whatsapp
 ---
 
@@ -77,4 +79,4 @@ Photoroom solo limpia el fondo de un trabajo que sí hiciste. Un color cambiado 
 
 ## Lo que no hace esta página
 
-No endereza una pieza, no lee un código de color y no da el carro por listo. El video de ChatGPT de esta semana, en la [nota de Live 1.2](/herramientas-ia/noticias/chatgpt-live-1-2), tampoco. Si el modelo se salta un paso, esa lectura no cierra la orden. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
+No endereza una pieza, no lee un código de color y no da el carro por listo. Las fotos pueden dejar un borrador de valoración; el jefe de taller revisa el golpe antes de enviar el monto. El video de ChatGPT de esta semana, en la [nota de Live 1.2](/herramientas-ia/noticias/chatgpt-live-1-2) y en la [comparativa en vivo](/herramientas-ia/comparar/chatgpt-vs-gemini-en-vivo), tampoco cierra la orden. Si el modelo se salta un paso, esa lectura no cotiza. El aviso de recibido o listo, con las manos ocupadas, está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Si el trabajo es el vinilo y no el golpe, sigue en la [guía de vinilo](/herramientas-ia/para/vinilo-automotriz). El chat del sitio, si ya tienes el horario escrito, está en [Chatbase](/herramientas-ia/chatbase).

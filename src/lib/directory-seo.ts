@@ -223,12 +223,12 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
   voz: {
     title: 'IA de voz para pymes: locución y audio',
     lead:
-      'La voz con IA, en esta lista, es para locutar un texto que ya escribiste. Sirve si un audio o un video necesita voz y no hay quién grabe. Hoy la ficha es ElevenLabs. El video completo está en video; el chat, en atención.',
+      'La voz con IA, en esta lista, locuta un texto que ya escribiste o deja oír mejor una llamada. ElevenLabs locuta un guion. Krisp cancela el ruido y deja notas. El video completo está en video; el chat, en atención.',
     related: ['video', 'atencion-al-cliente'],
     faqs: [
       {
         q: '¿Qué herramienta de voz hay en el directorio?',
-        a: 'ElevenLabs. Sirve para locutar un guion que ya escribiste. No es un contestador del negocio ni un editor de video.',
+        a: 'ElevenLabs locuta un guion que ya escribiste. Krisp cancela el ruido de la llamada y deja notas sin meter un bot a la reunión. Ninguna de las dos confirma una cita ni un precio.',
       },
       {
         q: '¿Puedo usar la voz de un cliente o de alguien del equipo?',
@@ -237,6 +237,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿La voz reemplaza la atención por WhatsApp?',
         a: 'No: la atención escrita está en atención al cliente y la voz sirve para un audio o un video con guion. Quien escribe sigue necesitando una respuesta, no una locución.',
+      },
+      {
+        q: '¿Un agente de voz IA atiende las llamadas de un taller fuera de horario?',
+        a: 'Fuera de horario, WhatsApp Business puede dejar el saludo y la ausencia con el horario y la dirección que ya escribiste. Chatbase, en la ficha del 21 dic 2026, describe voz y telefonía en Basic; eso no diagnostica una urgencia ni confirma un precio, y la llamada la cierra una persona. Krisp cancela el ruido de una llamada que alguien del taller ya tomó, y no es un contestador.',
       },
     ],
   },
@@ -274,12 +278,16 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Hay ayudas públicas para digitalizar una pyme con IA?',
         a: KIT_DIGITAL_ANSWER,
       },
+      {
+        q: '¿Cómo paso una pyme que vive en Excel a flujos por WhatsApp?',
+        a: 'Empieza por una fila que ya existe: el horario, el pedido o el aviso de listo, escrito en la hoja. WhatsApp Business, Wati o Respond.io envían ese dato si ya está escrito, y Zapier o Make pasan la fila cuando el paso se hace a mano. El precio y la excepción siguen con una persona.',
+      },
     ],
   },
   'atencion-al-cliente': {
     title: 'IA para atención al cliente en pymes',
     lead:
-      'La atención con IA sirve para contestar lo que ya está escrito: horario, dirección, estado. Es para el negocio cuyo chat repite la misma pregunta. En el sitio, Tidio o Intercom Fin; en WhatsApp, ManyChat, Respond.io, WhatsApp Business o Treble.',
+      'La atención con IA sirve para contestar lo que ya está escrito: horario, dirección, estado. Es para el negocio cuyo chat repite la misma pregunta. En el sitio, Tidio, Intercom Fin o Chatbase; en WhatsApp, ManyChat, Respond.io, WhatsApp Business, Wati o Treble.',
     related: ['ventas-y-crm', 'automatizacion'],
     faqs: [
       {
@@ -310,6 +318,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Un agente de IA contesta el WhatsApp mientras el mecánico tiene las manos ocupadas?',
         a: 'WhatsApp Business, ManyChat o Respond.io pueden enviar el horario, la dirección y el estado que ya escribiste, mientras nadie puede soltar la herramienta. No diagnostican el carro ni confirman la hora: eso lo cierra quien ve la bahía. La guía está en [talleres de carros](https://omaralvarezo.co/herramientas-ia/para/talleres-de-carros).',
       },
+      {
+        q: '¿Cómo automatizo la atención de un taller de celulares con IA?',
+        a: 'WhatsApp Business puede pedir el modelo y el daño, y Notion guarda el estado cuando alguien abrió el equipo. El chat no cambia una pantalla, no pide la clave en el primer mensaje y no da el celular por listo. La guía está en [talleres de celulares](https://omaralvarezo.co/herramientas-ia/para/talleres-de-celulares).',
+      },
     ],
   },
   'ventas-y-crm': {
@@ -337,6 +349,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿Cómo le doy a ChatGPT o a Claude el contexto de mi negocio?',
         a: 'No conocen tu lista de precios ni tu cartera: el contexto es el texto, la hoja o el archivo que tú pegas, y un precio que no está ahí no se queda. HubSpot o Notion guardan el siguiente paso y [armar una propuesta](https://omaralvarezo.co/herramientas-ia/para/armar-una-propuesta) usa esas notas; el chat no cierra la venta. Antes de conectar el CRM o el correo, mira las comprobaciones de la [infografía de Acelera pyme](https://www.acelerapyme.gob.es/recursos/infografia/conectar-los-datos-de-tu-empresa-una-ia-los-riesgos-que-asumes-sin-saberlo-y).',
+      },
+      {
+        q: '¿Puedo valorar un golpe de latonería con fotos e IA?',
+        a: 'Las fotos sirven para un borrador: ChatGPT redacta con los paneles que una persona ya anotó y el precio de tu lista. El jefe de taller revisa el golpe antes de enviar el monto, y una foto oscura o de lejos no cierra la valoración. La guía está en [latonería y enderezado](https://omaralvarezo.co/herramientas-ia/para/latoneria-y-enderezado).',
       },
     ],
   },
@@ -652,6 +668,10 @@ const CITABLE_SOURCES: { href: string; q: string }[] = [
   { href: categoryPath('atencion-al-cliente'), q: '¿Un agente de IA contesta el WhatsApp mientras el mecánico tiene las manos ocupadas?' },
   { href: categoryPath('ventas-y-crm'), q: '¿Cómo le doy a ChatGPT o a Claude el contexto de mi negocio?' },
   { href: categoryPath('automatizacion'), q: '¿Qué riesgo hay si conecto una IA a los datos de mi pyme?' },
+  { href: categoryPath('voz'), q: '¿Un agente de voz IA atiende las llamadas de un taller fuera de horario?' },
+  { href: categoryPath('ventas-y-crm'), q: '¿Puedo valorar un golpe de latonería con fotos e IA?' },
+  { href: categoryPath('automatizacion'), q: '¿Cómo paso una pyme que vive en Excel a flujos por WhatsApp?' },
+  { href: categoryPath('atencion-al-cliente'), q: '¿Cómo automatizo la atención de un taller de celulares con IA?' },
 ];
 
 function faqAnswer(href: string, q: string): string {
@@ -687,11 +707,19 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
     add('/herramientas-ia/kit', 'Kit para talleres');
   } else if (categoria === 'atencion-al-cliente' || slug === 'kommo') {
     add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
-    if (slug === 'whatsapp-business' || slug === 'respond-io') {
+    if (slug === 'whatsapp-business' || slug === 'respond-io' || slug === 'chatbase' || slug === 'wati') {
       add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
     } else {
       add('/herramientas-ia/prompts-gratis', 'PDF de prompts');
     }
+  }
+  if (slug === 'chatbase' || slug === 'wati') {
+    add('/herramientas-ia/para/talleres-de-celulares', 'Taller de celulares');
+  }
+  if (slug === 'krisp') {
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+    add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
+    add('/herramientas-ia/para/responder-whatsapp', 'Responder WhatsApp');
   }
   if (categoria === 'ventas-y-crm' && slug !== 'kommo') {
     add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
@@ -716,6 +744,7 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
   if (slug === 'siigo' || slug === 'alegra') {
     add('/herramientas-ia/para/cobrar', 'Cobrar lo ya escrito');
     add('/herramientas-ia/para/cafeterias', 'Carta de una cafetería');
+    add('/herramientas-ia/para/droguerias', 'Lista de una droguería');
   }
   if (slug === 'claude' || slug === 'tldv') {
     add('/herramientas-ia/para/armar-una-propuesta', 'Armar una propuesta');
@@ -733,6 +762,9 @@ export function toolPageTitle(slug: string, nombre: string, categoriaLabel: stri
     siigo: 'Siigo: facturar lo que ya cobraste',
     krea: 'Krea: imagen y video en un sitio',
     tldv: 'tl;dv: notas de la reunión',
+    chatbase: 'Chatbase: el horario, no el precio',
+    wati: 'Wati: el mismo chat del equipo',
+    krisp: 'Krisp: la llamada sin el ruido',
   };
   const fallback = `${nombre}: IA para ${categoriaLabel.toLowerCase()} en pymes`;
   const title = specific[slug] ?? fallback;
