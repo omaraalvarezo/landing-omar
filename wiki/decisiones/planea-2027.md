@@ -6,8 +6,9 @@ tags: [planea-2027, pdf, prompts, campaña, tiktok, link-corto]
 fuentes:
   - "[[wiki/decisiones/ofertas-directorio-herramientas-ia]]"
   - "[[wiki/decisiones/sistema-vivo-control-room]]"
+  - "[[src/data/planea-2027/modelos.json]]"
 creado: 2026-12-18
-actualizado: 2026-12-21
+actualizado: 2026-12-23
 ---
 
 # Planea tu 2027 con IA
@@ -54,6 +55,25 @@ Campaña gratis de diciembre 2026. El video de TikTok pide escribir «2027»; Om
 - **PDF con Chrome headless** (`scripts/planea-2027/build.mjs`): HTML + CSS propios, fuentes
   self-hosted de Fontsource, PDF etiquetado con marcadores, texto seleccionable, índice en dos
   pasadas con `pdftotext`. No usa dependencias nuevas.
+
+## Qué IA usar (23 dic 2026)
+
+La página y el paso 3 de la guía leen los planes, precios y ajustes de `src/data/planea-2027/modelos.json`.
+Para actualizar, verifica la tarifa y el selector en los enlaces oficiales de cada fila, cambia la
+fecha de consulta y regenera la guía. La fecha de las cifras económicas es independiente.
+
+Recomiendo un mes de una sola herramienta. [Google AI Pro en Colombia](https://gemini.google/co/subscriptions/?hl=es-419)
+incluye [Gemini 4 Neon](https://support.google.com/gemini/answer/18648722?hl=es-419).
+[ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) permite
+[elegir GPT-6.3 Astra](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt).
+[Claude Pro](https://claude.com/pricing) incluye [Opus 5.6](https://www.anthropic.com/claude/opus)
+con [esfuerzo configurable](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings).
+
+El nivel es una recomendación según la carga del prompt. Medio sirve para ordenar archivos y resumir.
+Alto permite dedicar más razonamiento a cruzar costos, precios, tres escenarios de presupuesto, caja
+y pruebas de estrés. Si Astra en Plus solo muestra Ligero y Medio, usa Medio por etapas.
+El ejemplo A permite comprobar la respuesta con los mismos supuestos. Solo lavado y cerámico
+requieren un precio superior al de la competencia para alcanzar el margen objetivo.
 
 ## Prueba del prompt maestro
 

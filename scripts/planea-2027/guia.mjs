@@ -3,6 +3,7 @@
 // Los ejemplos son empresas ficticias calculadas por código (src/lib/planea-2027/), no negocios reales.
 import { esc, num, cop, pct, mill, COLOR, columnas, lineas } from './ui.mjs';
 import { caja, portada, documento } from './comun.mjs';
+import modelos from '../../src/data/planea-2027/modelos.json' with { type: 'json' };
 import { costoUnitario } from '../../src/lib/planea-2027/empresa.mjs';
 
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -22,6 +23,7 @@ export const PASOS = [
 ];
 
 export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
+  const consulta = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(modelos.consulta));
   const ej = calc.ejemplos;
   const F = ej.ferreteria, D = ej.detailing, ESC = ej.escenarios;
   const pag = (k) => paginas[k] ?? '–';
@@ -59,7 +61,7 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
       <li>Un Excel con fórmulas para seguirlo cada mes.</li>
     </ul>
   </div>
-  <p><strong>Qué necesitas:</strong> dos o tres horas, tus números de 2025 y 2026 y una cuenta en ChatGPT, Claude o Gemini. Funciona con las versiones gratuitas, pero las de pago aceptan archivos más grandes y conversaciones más largas.</p>
+  <p>Reserva dos o tres horas y reúne tus números de 2025 y 2026. Los PDF y el prompt son gratis. En el paso 3 te cuento qué plan de IA recomiendo y cómo configurarlo.</p>
   <p><strong>Cómo usar esta guía:</strong> el camino corto es el paso 3: adjuntas tus archivos, pegas el prompt maestro y la IA te lleva por todo. Los pasos 4 a 9 traen un prompt por etapa, por si prefieres ir por partes o la conversación se vuelve muy larga.</p>
   <ol class="indice">
     ${PASOS.map(([n, t]) => `<li><span class="l">${n}</span><a href="#paso-${n}">${esc(t)}</a><span class="p">${pag(`paso${n}`)}</span></li>`).join('')}
@@ -108,16 +110,22 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
   <p class="pequeno">Ni esta guía ni omaralvarezo.co reciben tus archivos: todo pasa entre tú y la herramienta de IA que elijas.</p>`)}</div>
 </section>
 <section style="margin-top:14pt">${paso(3, `
+  <p>${esc(modelos.recomendacion)}</p>
+  <table>
+    <thead><tr><th>Plan</th><th>Precio al mes</th><th>Modelo</th><th>Ajuste recomendado</th></tr></thead>
+    <tbody>${modelos.opciones.map(opcion => `<tr>
+      <td><a href="${esc(opcion.tarifa)}">${esc(opcion.plan)}</a></td><td>${esc(opcion.precio)}</td>
+      <td><a href="${esc(opcion.ayuda)}">${esc(opcion.modelo)}</a></td><td><strong>${esc(opcion.ajuste)}</strong></td>
+    </tr>`).join('')}</tbody>
+  </table>
+  <p class="pequeno">Consulta del ${esc(consulta)}. Confirma el precio en tu cuenta. <a href="https://omaralvarezo.co/herramientas-ia/recursos/planea-2027#configurar-ia">Cómo elegir el modelo y el nivel en cada app</a>.</p>
   <ol>
-    <li>Abre una conversación nueva en ChatGPT, Claude o Gemini.</li>
-    <li>Adjunta el PDF «Colombia 2027» y tus archivos. Sirven Excel, CSV o PDF exportados de tu software contable. Si son muchos, empieza por el estado de resultados y la lista de precios.</li>
-    <li>Pega el prompt maestro completo (anexo de esta guía). Para copiarlo sin saltos de página, cópialo desde <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>, donde tiene botón de copiar.</li>
-    <li>Responde las preguntas. Son máximo cinco por bloque. Si no sabes algo, di «no sé» y la IA te propone cómo estimarlo.</li>
-    <li>Avanza etapa por etapa. La IA no debe seguir sin tu confirmación.</li>
+    <li>Abre un chat nuevo y elige el modelo. Usa Medio para ordenar archivos y Alto para calcular precios, presupuesto y caja. En ChatGPT, si Astra solo ofrece Ligero y Medio, usa Medio y pide una etapa a la vez.</li>
+    <li>Adjunta el PDF «Colombia 2027» y tus archivos sin datos personales. Empieza por el estado de resultados y la lista de precios en Excel, CSV o PDF. Si la IA no abre un archivo, pega la tabla.</li>
+    <li>Copia el prompt maestro del anexo o de <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>. Confirma qué archivos leyó y responde sus preguntas. Si te falta un dato, di «no sé». Revisa cada etapa antes de avanzar.</li>
   </ol>
-  ${caja('ejemplo', 'Así arranca la conversación', `<p><strong>Tú:</strong> [adjuntas 3 archivos y pegas el prompt maestro]</p>
-  <p><strong>IA:</strong> Recibí tu estado de resultados 2025–2026, tu lista de precios y el PDF de contexto. No tengo navegación: trabajo con el PDF. Antes de empezar: 1) ¿vendes al detal, a empresas o ambas? 2) ¿cuántas personas tienes en nómina? …</p>`)}
-  <p><strong>Si la conversación se pone larga:</strong> pide «Resume en una tabla lo que ya validamos y los supuestos que aprobé». Abre un chat nuevo con los mismos archivos y ese resumen, y pega el prompt del paso donde ibas. Si la IA no puede abrir un archivo, conviértelo a CSV o pega la tabla en el chat.</p>`)}
+  <p><strong>Ejemplo de primera respuesta</strong> · «Recibí los resultados de 2025 y 2026, la lista de precios y el PDF de contexto. ¿Los precios incluyen IVA? ¿Cuántas personas tienes en nómina?»</p>
+  <p>Si el chat se alarga, pide «Resume en una tabla lo que validamos y los supuestos que aprobé». En un chat nuevo, adjunta el resumen y los archivos y pega el prompt del paso donde ibas.</p>`)}
   ${paso(4, `
   <p>Antes de proyectar, la IA tiene que entender tus números y avisarte si algo no cuadra: totales que no suman, gastos duplicados, retiros mezclados con gastos.</p>
   ${promptBloque('Prompt · paso 4', prompts.paso4)}

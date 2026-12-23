@@ -7,6 +7,7 @@ import Layout from '../../../layouts/Layout.astro';
 import DirectoryChrome from '../../../components/directory/DirectoryChrome.astro';
 import JsonLd from '../../../components/directory/JsonLd.astro';
 import maestro from '../../../data/planea-2027/prompts/maestro.md?raw';
+import modelos from '../../../data/planea-2027/modelos.json';
 import publicacion from '../../../data/planea-2027/publicacion.json';
 import { breadcrumb, faqNode, SITE } from '../../../lib/editorial';
 import { formatDirectoryDate } from '../../../lib/directory';
@@ -72,14 +73,14 @@ const pasos = [
   {
     titulo: 'Pega el prompt maestro',
     texto:
-      'En ChatGPT, Claude o Gemini: adjunta el PDF de contexto y tus archivos, pega el prompt de abajo y envía. Te hace unas preguntas; responde y avanza etapa por etapa.',
+      'Elige el modelo y el nivel de esfuerzo. Adjunta el PDF de contexto y tus archivos sin datos personales. Pega el prompt y avanza etapa por etapa.',
   },
 ];
 
 const faqs = [
   {
     q: '¿Cuesta algo o tengo que dejar el correo?',
-    a: 'No. Los dos PDF y el prompt se descargan directo. No hay registro, correo, WhatsApp ni tarjeta.',
+    a: 'Los dos PDF y el prompt son gratis y se descargan sin registro. La suscripción a la IA es opcional y se paga directamente al proveedor.',
   },
   {
     q: '¿Esta página guarda mis números?',
@@ -95,7 +96,7 @@ const faqs = [
   },
   {
     q: '¿Con qué IA funciona?',
-    a: 'Con ChatGPT, Claude o Gemini. Si tu herramienta crea archivos, pídele un Excel con fórmulas; si no, tablas separadas por tabulaciones que pegas en Excel o Google Sheets.',
+    a: 'Con ChatGPT, Claude o Gemini. Pídele un Excel con fórmulas. Si no puede crear archivos, pídele tablas separadas por tabulaciones para pegarlas en Excel o Google Sheets.',
   },
   {
     q: '¿Esto reemplaza a mi contador?',
@@ -156,6 +157,7 @@ const jsonLd = {
           </li>
         ))}
         <li><a href="#prompt-maestro"><span aria-hidden="true">→</span> Copiar el prompt</a></li>
+        <li><a href="#configurar-ia">Qué IA usar</a></li>
       </ul>
       <p class="pl-note pl-hero__nota">
         ¿No descarga dentro de TikTok o Instagram? Abre el menú de los tres puntos y elige abrir en el navegador.
@@ -202,17 +204,45 @@ const jsonLd = {
         <strong>«Haz las etapas 0 a 3 seguidas y deja pendiente lo que falte»</strong>.
       </p>
       <p class="pl-note">
-        ¿Quieres probar antes de subir tus números? Descarga los
-        <a class="source-link" href={`${BASE}/datos-de-practica.txt`} download data-track="planea_descarga" data-track-id="practica" data-track-placement="txt">datos de práctica</a>:
-        una empresa inventada, la misma del ejemplo A de la guía. Compara la respuesta de la IA con la página 9.
+        Antes de subir tus números, prueba con los
+        <a class="source-link" href={`${BASE}/datos-de-practica.txt`} download data-track="planea_descarga" data-track-id="practica" data-track-placement="txt">datos de práctica</a> de la empresa ficticia del ejemplo A. Con los mismos supuestos de la página 9, el lavado y el cerámico
+        quedan por debajo del margen objetivo al precio de la competencia. Si te sale otra cosa, revisa las horas y las comisiones.
+      </p>
+    </section>
+
+    <section class="pl-ia" id="configurar-ia" aria-labelledby="pl-ia-titulo">
+      <h2 class="block-title" id="pl-ia-titulo">Qué IA usar y cómo configurarla</h2>
+      <p class="pl-note">{modelos.recomendacion}</p>
+      <dl>
+        {modelos.opciones.map((opcion) => (
+          <div>
+            <dt>
+              <a class="source-link" href={opcion.tarifa}>{opcion.plan}</a>
+              <span>{opcion.precio} al mes</span>
+            </dt>
+            <dd>
+              <a class="source-link" href={opcion.ayuda}>{opcion.modelo}</a>
+              <strong>{opcion.ajuste}</strong>
+            </dd>
+            <dd>{opcion.instruccion}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="pl-ia__fecha">
+        Precios y opciones consultados el {formatDirectoryDate(modelos.consulta)}. Confirma el valor final en tu cuenta.
+      </p>
+      <p class="pl-note">
+        Usa <strong>Medio</strong> para ordenar archivos o resumir lo que ya aprobaste.
+        Pasa a <strong>Alto</strong> para cruzar nómina y costos, calcular precios, armar el presupuesto y probar qué pasa con la caja si te pagan tarde.
+        Pide las fórmulas y comprueba que el saldo final de cada mes sea el inicial del siguiente.
       </p>
     </section>
 
     <section class="pl-prompt" aria-labelledby="pl-prompt-titulo" id="prompt-maestro">
       <h2 class="block-title" id="pl-prompt-titulo">El prompt maestro</h2>
       <p class="pl-note">
-        {new Intl.NumberFormat('es-CO').format(publicacion.prompt.palabras)} palabras. Cópialo entero: si lo cortas, la IA
-        pierde las reglas que le impiden inventar cifras. Es el mismo que viene en el anexo de la guía.
+        Antes de pegarlo, <a class="source-link" href="#configurar-ia">revisa el modelo y el esfuerzo</a>.
+        El prompt tiene {new Intl.NumberFormat('es-CO').format(publicacion.prompt.palabras)} palabras. Cópialo completo para incluir las reglas de cálculo y verificación del anexo.
       </p>
       <article class="prompt pl-prompt__card" data-prompt>
         <header>
@@ -426,6 +456,22 @@ const jsonLd = {
   .pl-steps h3 { margin: 6px 0 6px; font-size: 18px; }
   .pl-steps p { margin: 0; }
 
+  .pl-ia, .pl-prompt { scroll-margin-top: 94px; }
+  .pl-ia dl { margin: 20px 0 0; border-top: 2px solid var(--ink); }
+  .pl-ia dl > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(19, 17, 24, 0.18);
+  }
+  .pl-ia dd { margin: 0; }
+  .pl-ia a, .pl-prompt .source-link { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+  .pl-ia a { font-weight: 650; }
+  .pl-ia dl span, .pl-ia dl strong { display: block; font-size: 15px; }
+  .pl-ia dl strong { width: fit-content; background: var(--lime); padding: 0 3px; }
+  .pl-ia__fecha { margin: 10px 0 18px; font-size: 14px; color: #514b43; }
+
   .pl-prompt { margin-top: 12px; }
   .pl-note { max-width: 68ch; margin: 10px 0 0; }
   .pl-steps .pl-note { margin-top: 18px; }
@@ -488,6 +534,8 @@ const jsonLd = {
 
   @media (max-width: 760px) {
     .pl-doc { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 18px; }
+    .pl-ia dl > div { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pl-ia dd:last-child { grid-column: 1 / -1; }
     .pl-steps ol,
     .pl-legal { grid-template-columns: 1fr; }
     .pl-prompt__card pre { max-height: 360px; font-size: 12px; }

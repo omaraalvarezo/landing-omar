@@ -1,0 +1,33 @@
+{
+  "consulta": "2026-12-23",
+  "recomendacion": "Para hacer el plan completo, te recomiendo pagar un mes de una sola herramienta (unos USD 20). Si ya tienes uno de estos planes, usa ese.",
+  "opciones": [
+    {
+      "plan": "Google AI Pro",
+      "precio": "$79.000 COP",
+      "modelo": "Gemini 4 Neon",
+      "ajuste": "Razonamiento alto",
+      "instruccion": "Cambia Automático por Neon y selecciona Alto.",
+      "tarifa": "https://gemini.google/co/subscriptions/?hl=es-419",
+      "ayuda": "https://support.google.com/gemini/answer/18648722?hl=es-419"
+    },
+    {
+      "plan": "ChatGPT Plus",
+      "precio": "USD 20",
+      "modelo": "GPT-6.3 Astra",
+      "ajuste": "Razonamiento alto",
+      "instruccion": "Si ves dos pestañas, abre Work. Elige Astra por nombre y busca Alto (High). Si solo ves Ligero y Medio, usa Medio y pide una etapa a la vez.",
+      "tarifa": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+      "ayuda": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt"
+    },
+    {
+      "plan": "Claude Pro",
+      "precio": "USD 20",
+      "modelo": "Claude Opus 5.6",
+      "ajuste": "Esfuerzo alto",
+      "instruccion": "Toca el nombre del modelo y elige Alto (High) en Esfuerzo (Effort).",
+      "tarifa": "https://claude.com/pricing",
+      "ayuda": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings"
+    }
+  ]
+}
