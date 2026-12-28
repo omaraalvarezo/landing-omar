@@ -61,14 +61,14 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
     <tbody>
       <tr><td>${estado('observado')}</td><td>Dato publicado por la entidad oficial.</td><td>Úsala como punto de partida.</td></tr>
       <tr><td>${estado('preliminar')}</td><td>Dato oficial que la entidad todavía puede revisar.</td><td>Úsala, pero espera cambios pequeños.</td></tr>
-      <tr><td>${estado('norma vigente')}</td><td>Ley, decreto o resolución que rige hoy.</td><td>Obligatoria. Confirma detalles con tu contador o abogado.</td></tr>
+      <tr><td>${estado('norma vigente')}</td><td>Ley, decreto o resolución ya publicada. Algunas reglas empiezan a regir en 2027.</td><td>Obligatoria. Confirma detalles con tu contador o abogado.</td></tr>
       <tr><td>${estado('anuncio pendiente de formalización')}</td><td>Anunciado o aprobado a medias; falta decreto, sanción o resolución.</td><td>Presupuesta con ella y vuelve a revisarla antes de liquidar.</td></tr>
       <tr><td>${estado('proyección institucional')}</td><td>Pronóstico de BanRep, FMI, OCDE, una calificadora o una encuesta.</td><td>Úsala para armar escenarios, no como promesa.</td></tr>
       <tr><td>${estado('supuesto propio')}</td><td>Cálculo o supuesto mío, explicado en el texto.</td><td>Cámbialo si tus datos dicen otra cosa.</td></tr>
       <tr><td>${estado('pendiente')}</td><td>No estaba publicado al corte.</td><td>Búscalo en la fuente antes de decidir.</td></tr>
     </tbody>
   </table>
-  ${caja('alerta', 'Corte de información', `<p>Las cifras tienen corte al ${esc(corte)}. Ese día seguían pendientes el decreto del salario mínimo 2027, la sanción de la Ley de Rescate, la resolución de la UVT 2027 y el calendario tributario 2027. Antes de liquidar la nómina de enero o de firmar un contrato, revisa la versión más reciente en <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>.</p><p>Esto es información general para planear. No reemplaza a tu contador, tu abogado ni tu banco.</p>`)}
+  ${caja('alerta', 'Corte de información', `<p>Las cifras tienen corte al ${esc(corte)}. Ya incluyen los decretos del salario mínimo y del auxilio 2027, la UVT 2027 y la Ley 2646 de 2026 (Ley de Rescate). Ese día faltaban el IPC de diciembre y el calendario tributario completo de 2027. Antes de liquidar la nómina de enero o de firmar un contrato, revisa la versión más reciente en <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>.</p><p>Esto es información general para planear. No reemplaza a tu contador, tu abogado ni tu banco.</p>`)}
 
 </section>`;
 
@@ -80,7 +80,7 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
   <div class="cifras">
     ${tile('c1', `${R.v('ipc_anual')}%`, 'Inflación anual a noviembre. Hace un año era 5,30%.', 'DANE · observado')}
     ${tile('c2', `${R.v('pib_anual')}%`, 'Crecimiento del PIB en el III trimestre de 2026. En el II fue 3,6%.', 'DANE · preliminar')}
-    ${tile('c3', `+${num(L.smmlv[2027] / L.smmlv[2026] * 100 - 100, 1)}%`, `Salario mínimo 2027: ${cop(L.smmlv[2027])}. Costo total de un trabajador: +${pct(p0.deltaPct)}.`, 'Presidencia · anuncio')}
+    ${tile('c3', `+${num(L.smmlv[2027] / L.smmlv[2026] * 100 - 100, 1)}%`, `Salario mínimo 2027: ${cop(L.smmlv[2027])}. Costo total de un trabajador: +${pct(p0.deltaPct)}.`, 'Decreto 1985 · norma')}
     ${tile('c4', `${R.v('tpm')}%`, 'Tasa del Banco de la República desde el 21 de diciembre. Subió 3,25 puntos en 2026.', 'BanRep · observado')}
     ${tile('c1', `$${R.v('trm')}`, 'Dólar (TRM) del 21 de diciembre. Bajó 8,3% en el año.', 'Superfinanciera · observado')}
     ${tile('c2', '1,5–2,6%', 'Rango de pronósticos de PIB 2027. El centro está cerca de 1,7–1,8%.', 'Varias fuentes · proyección')}
@@ -91,13 +91,13 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
     <li><strong>Calcula tus costos rubro por rubro.</strong> La inflación total es ${R.v('ipc_anual')}%, pero los servicios suben ${R.v('inf_servicios')}%, la electricidad ${R.v('ipc_electricidad')}% y los bienes apenas ${R.v('inf_bienes')}%. Tu inflación no es la del país: es la de tu mezcla de costos.</li>
     <li><strong>No subas todo con el mismo porcentaje.</strong> Subir todo 10,1% porque subió el mínimo te puede dejar caro en lo que compite por precio y barato en lo que se come tu mano de obra. Calcula por producto o servicio (sección G y la guía).</li>
     <li><strong>Cuida la caja antes que la utilidad.</strong> Con crédito comercial a ${R.v('comercial_ordinario')}% E.A. y productivo a ${R.v('productivo')}%, financiar cartera o inventario de más sale caro. Una empresa puede ganar plata en el papel y quedarse sin efectivo en mayo.</li>
-    <li><strong>Separa lo que es norma de lo que es anuncio.</strong> El mínimo 2027 no tenía decreto al corte; la Ley de Rescate estaba aprobada por el Congreso, pero sin sanción; la UVT 2027 era un proyecto. Presupuesta con esas cifras, pero no liquides con ellas hasta verlas publicadas.</li>
+    <li><strong>Ajusta la nómina a las reglas nuevas.</strong> El mínimo 2027 ya salió por decreto y la Ley 2646 cambia desde enero quién está exonerado y cuánto se paga sobre salarios de más de 3 SMMLV. La inflación, el dólar y las tasas de 2027 siguen siendo pronósticos.</li>
     <li><strong>Ten un plan para el dólar.</strong> El peso se fortaleció en 2026, pero el déficit externo llegó a ${R.v('cuenta_corriente').replace('−', '')}% del PIB. Si importas, presupuesta un escenario con el dólar 15% más caro.</li>
   </ol>
   ${caja('decision', 'Qué hacer esta semana', `<ul class="checklist">
     <li>Saca tu estado de resultados de 2026 por mes, aunque diciembre sea estimado.</li>
     <li>Lista tus 10 costos más grandes y busca en este documento cuánto suben.</li>
-    <li>Calcula tu nómina de enero con el mínimo anunciado y vuelve a revisarla cuando salga el decreto.</li>
+    <li>Liquida la nómina de enero con el mínimo del decreto y revisa si pagas salarios de más de 3 SMMLV.</li>
     <li>Abre la guía «Planea tu negocio para 2027 con IA» y sigue el paso 1.</li>
   </ul>`)}`);
 
@@ -222,11 +222,11 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
       <tr><td>${R.fuente('integral27', 'Salario integral mínimo (13 SMMLV)')}</td><td class="n">${cop(13 * L.smmlv[2026])}</td><td class="n">${cop(13 * L.smmlv[2027])}</td><td class="n"></td><td>${R.est('integral27')}</td></tr>
     </tbody>
   </table>
-  ${caja('alerta', 'Dos cosas que no estaban en firme al corte', `<p><strong>1. El decreto del mínimo.</strong> El 15 de diciembre se anunció el acuerdo de ${cop(L.smmlv[2027])} y ${cop(L.auxilio[2027])} (${R.fuente('smmlv27', 'Presidencia')}), pero el decreto no estaba publicado. Presupuesta con esa cifra y confírmala en el Diario Oficial antes de liquidar enero.</p>
-  <p><strong>2. La Ley de Rescate.</strong> El Congreso la aprobó el 21 de diciembre y falta la sanción del presidente. Deja la exoneración de salud, ICBF y SENA solo para quien gana hasta 3 SMMLV (${cop(L.tresSmmlv2027)} en 2027) y cobra sobre el exceso salud ${num(legal.rescate.saludExceso * 100)}%, ICBF ${num(legal.rescate.icbfExceso * 100)}% y SENA ${num(legal.rescate.senaExceso * 100)}% (${R.fuente('rescate_aportes', 'texto conciliado, art. 23')}). Si eres persona natural, la exoneración quedaría solo para quien tiene de 2 a 5 trabajadores. Abajo te muestro cuánto pesaría.</p>`)}
+  ${caja('alerta', 'Dos cambios que entran el 1 de enero', `<p><strong>1. El mínimo y el auxilio.</strong> Los ${R.fuente('smmlv27', 'Decretos 1985')} y ${R.fuente('aux27', '1986')} del 23 de diciembre fijan ${cop(L.smmlv[2027])} y ${cop(L.auxilio[2027])}.</p>
+  <p><strong>2. La exoneración de aportes.</strong> La ${R.fuente('rescate_aportes', 'Ley 2646 de 2026, art. 23')}, deja la exoneración de salud, ICBF y SENA solo para quien gana hasta 3 SMMLV (${cop(L.tresSmmlv2027)} en 2027). Sobre el exceso se paga salud ${num(legal[2027].exoneracion.saludExceso * 100)}%, ICBF ${num(legal[2027].exoneracion.icbfExceso * 100)}% y SENA ${num(legal[2027].exoneracion.senaExceso * 100)}%. Si eres persona natural, solo la tienes con 2 a 5 trabajadores. Abajo te muestro cuánto pesa.</p>`)}
 
   <h3>Cuánto cuesta un trabajador de salario mínimo</h3>
-  <p>Empresa exonerada por el artículo 114-1 del Estatuto Tributario (sociedad declarante de renta o persona natural con dos o más empleados), ARL clase I, sin horas extra ni dotación. Cifras mensuales.</p>
+  <p>Empresa exonerada por el artículo 114-1 del Estatuto Tributario (sociedad declarante de renta, o persona natural con dos o más trabajadores en 2026 y de dos a cinco en 2027), ARL clase I, sin horas extra ni dotación. Cifras mensuales.</p>
   <table>
     <thead><tr><th>Concepto</th><th class="n">2026</th><th class="n">2027</th><th class="n">Diferencia</th></tr></thead>
     <tbody>
@@ -261,19 +261,19 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
     <thead><tr><th class="n">Personas</th><th class="n">Costo mensual 2026</th><th class="n">Costo mensual 2027</th><th class="n">Más al mes</th><th class="n">Costo anual 2027</th><th class="n">Más al año</th></tr></thead>
     <tbody>${L.nominas.map((n) => `<tr><td class="n">${n.n}</td><td class="n">${cop(n.mes2026)}</td><td class="n">${cop(n.mes2027)}</td><td class="n">${cop(n.deltaMes)}</td><td class="n">${cop(n.anio2027)}</td><td class="n">${cop(n.deltaAnio)}</td></tr>`).join('')}</tbody>
   </table>
-  <p class="pequeno">ARL clase I, empresa exonerada, sin horas extra, recargos ni dotación. Supuesto propio sobre el salario anunciado.</p>
+  <p class="pequeno">ARL clase I, empresa exonerada, sin horas extra, recargos ni dotación. Cálculo propio sobre el salario del decreto.</p>
 
   <h3>Cuándo sale la plata: el calendario de caja de la nómina</h3>
   ${fig('Desembolso mensual de 2027 para 10 personas de salario mínimo (millones de pesos)', columnas(L.calendario10.map((m, i) => ({ etiqueta: MES[i], valor: m.total / 1e6, color: [0, 1, 5, 11].includes(i) ? COLOR.coral : COLOR.cobalt })), { titulo: 'Calendario de caja de la nómina', formato: (x) => num(x, 1), alto: 200 }), 'Enero: salarios + PILA de diciembre + intereses de cesantías. Febrero: cesantías de 2026 al fondo (antes del 15). Junio y diciembre: prima. Cálculo propio.')}
   <p>Un mes normal sale ${cop(L.calendario10[2].total)}. Febrero sale ${cop(L.calendario10[1].total)}: ${pct(L.calendario10[1].total / L.calendario10[2].total - 1, 0)} más. Si tu presupuesto reparte las prestaciones en doce cuotas iguales, tu utilidad mensual está bien pero tu caja de febrero no.</p>
 
-  <h3>Salarios por encima del mínimo y el riesgo de la Ley de Rescate</h3>
+  <h3>Salarios por encima del mínimo y la Ley de Rescate</h3>
   <table>
-    <thead><tr><th class="n">Salario 2027</th><th>Auxilio</th><th class="n">Costo mensual con la norma vigente</th><th class="n">Factor</th><th class="n">Más al mes si se sanciona la ley</th></tr></thead>
-    <tbody>${L.otrosSalarios.map((o) => `<tr><td class="n">${cop(o.salario)}</td><td>${o.recibeAuxilio ? 'sí' : 'no'}</td><td class="n">${cop(o.c.costoMensual)}</td><td class="n">${num(o.c.factorSobreSalario, 2)}</td><td class="n">${o.rescate ? cop(o.rescate) : '—'}</td></tr>`).join('')}</tbody>
+    <thead><tr><th class="n">Salario 2027</th><th>Auxilio</th><th class="n">Costo mensual 2027</th><th class="n">Factor</th><th class="n">De eso, lo que suma la Ley 2646</th></tr></thead>
+    <tbody>${L.otrosSalarios.map((o) => `<tr><td class="n">${cop(o.salario)}</td><td>${o.recibeAuxilio ? 'sí' : 'no'}</td><td class="n">${cop(o.c.costoMensual)}</td><td class="n">${num(o.c.factorSobreSalario, 2)}</td><td class="n">${o.sumaLey ? cop(o.sumaLey) : '—'}</td></tr>`).join('')}</tbody>
   </table>
-  <p class="pequeno">Norma vigente: exoneración de salud, ICBF y SENA por debajo de 10 SMMLV. Última columna: aportes sobre el exceso de 3 SMMLV (${cop(L.tresSmmlv2027)}) con salud ${num(legal.rescate.saludExceso * 100)}%, ICBF ${num(legal.rescate.icbfExceso * 100)}% y SENA ${num(legal.rescate.senaExceso * 100)}%, según el texto que aprobó el Congreso. Es un escenario hasta que se sancione.</p>
-  <p><strong>Si eres persona natural con 6 o más empleados,</strong> con ese texto perderías la exoneración: cada trabajador de mínimo te costaría ${cop(L.sinExoneracion)} más al mes (salud 8,5%, ICBF 3% y SENA 2%). Revísalo con tu contador antes de enero.</p>
+  <p class="pequeno">Desde el 1 de enero de 2027: exoneración de salud, ICBF y SENA hasta 3 SMMLV (${cop(L.tresSmmlv2027)}); sobre el exceso, salud ${num(legal[2027].exoneracion.saludExceso * 100)}%, ICBF ${num(legal[2027].exoneracion.icbfExceso * 100)}% y SENA ${num(legal[2027].exoneracion.senaExceso * 100)}% (Ley 2646, art. 23). La última columna compara con la regla de 2026, que exoneraba el salario completo por debajo de 10 SMMLV.</p>
+  <p><strong>Si eres persona natural con 6 o más trabajadores,</strong> desde 2027 pierdes la exoneración: cada trabajador de mínimo te cuesta ${cop(L.sinExoneracion)} más al mes (salud 8,5%, ICBF 3% y SENA 2%). Revísalo con tu contador antes de enero.</p>
 
   <h3>Horas extra, recargos y festivos</h3>
   <table>
@@ -286,8 +286,9 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
   <h3>Aportes y prestaciones: la tabla de referencia</h3>
   ${tablaDatos(['salud_emp', 'pension_emp', 'arl', 'caja', 'sena_icbf', 'exoneracion', 'exoneracion_rescate', 'prima', 'cesantias', 'intereses_ces', 'dotacion', 'pila_plazo', 'reforma_pensional', 'nocturno', 'dominical90', 'dominical100', 'ugpp_indep'])}
   ${caja('decision', 'Antes de la nómina de enero', `<ul class="checklist">
-    <li>Confirma el decreto del mínimo y del auxilio en el Diario Oficial.</li>
-    <li>Revisa con tu contador si tu empresa está exonerada y si la Ley de Rescate quedó sancionada.</li>
+    <li>Liquida con el mínimo y el auxilio de los Decretos 1985 y 1986 de 2026.</li>
+    <li>Revisa con tu contador si sigues exonerado y cuánto pagas sobre salarios de más de 3 SMMLV.</li>
+    <li>Si contratas por prestación de servicios, prepara la retención de aportes desde el 1 de abril.</li>
     <li>Revisa la clase de riesgo de cada cargo en tu ARL.</li>
     <li>Ajusta turnos que pasen de las 7:00 p. m. y domingos del segundo semestre.</li>
     <li>Prepara el software de nómina para la reforma pensional (pagos desde abril de 2027).</li>
@@ -298,9 +299,9 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
   <h2>Impuestos y obligaciones: lo que cambia y lo que hay que validar</h2>
   <p class="lead">Aquí no te voy a decir cuánto vas a pagar: eso depende de tu régimen, tu actividad y tu municipio. Te digo qué revisar y con qué cifras arrancar.</p>
   ${tablaDatos(['uvt26', 'uvt27', 'calendario', 'renta_pj', 'iva', 'consumo', 'tope_iva', 'gmf', 'simple', 'retencion_bases', 'pos', 'nomina_e', 'ica_cucuta'])}
-  ${caja('nota', 'UVT: no mezcles años', `<p>Las declaraciones que presentas en 2027 sobre el año 2026 (como la renta) usan la UVT 2026 de ${cop(52374)}. Las retenciones, topes y sanciones de operaciones de 2027 usan la UVT 2027, que al corte era un proyecto de ${cop(55673)} (+6,30%).</p>`)}
+  ${caja('nota', 'UVT: no mezcles años', `<p>Las declaraciones que presentas en 2027 sobre el año 2026 (como la renta) usan la UVT 2026 de ${cop(52374)}. Las retenciones, topes y sanciones de operaciones de 2027 usan la UVT 2027, que es de ${cop(55673)} (+6,30%, Resolución DIAN 000045 de 2026).</p>`)}
   <h3>Cuándo sale la plata para impuestos</h3>
-  <p>El ${R.fuente('calendario', 'Decreto 2229 de 2023')} fija la estructura de plazos desde 2024. Lo que falta es la tabla de fechas de 2027 que publica la DIAN, normalmente a fines de diciembre. Para tu flujo de caja:</p>
+  <p>El ${R.fuente('calendario', 'Decreto 2229 de 2023')} fija la estructura de plazos desde 2024. La DIAN ya publicó los vencimientos de enero de 2027; el calendario del año completo no había salido al corte. Para tu flujo de caja:</p>
   <ul>
     <li><strong>Renta de sociedades que no son grandes contribuyentes:</strong> declaración y primera cuota en mayo; segunda cuota en julio.</li>
     <li><strong>IVA bimestral</strong> (ingresos de 92.000 UVT o más): el mes siguiente a cada bimestre. <strong>Cuatrimestral:</strong> mayo, septiembre y enero.</li>
@@ -308,19 +309,19 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
     <li><strong>SIMPLE:</strong> anticipos bimestrales y declaración anual en abril.</li>
     <li><strong>ICA:</strong> según el calendario de tu municipio. El de Cúcuta para 2027 no estaba publicado.</li>
   </ul>
-  <h3>Ley de Rescate: lo que aprobó el Congreso</h3>
+  <h3>Ley 2646 de 2026 (Ley de Rescate): lo que toca a tu empresa</h3>
   ${tablaDatos(['ley_rescate', 'rescate_aportes', 'rescate_natural', 'rescate_contratistas', 'rescate_sobretasa', 'rescate_simple', 'rescate_licores'])}
-  ${caja('alerta', 'Todavía no la trates como ley', `<p>Senado y Cámara aprobaron el texto conciliado el 21 de diciembre. Al corte faltaban la sanción presidencial y la publicación en el Diario Oficial. Además, para que los impuestos de periodo apliquen en el año gravable 2027 normalmente debe quedar sancionada antes de que empiece el año. Arma un escenario con ella; no cambies precios ni contratos por ella hasta verla publicada.</p>`)}
+  ${caja('alerta', 'Ya es ley, pero no todo empieza el mismo día', `<p>Se sancionó y publicó el 24 de diciembre de 2026 (Diario Oficial 53.733). La exoneración y el SIMPLE nuevos rigen desde el 1 de enero de 2027, la retención de aportes a contratistas desde el 1 de abril y el IVA de 19% a licores cuatro meses después de publicada. En renta, los cambios aplican desde el año gravable 2027. Como cualquier ley, puede ser demandada ante la Corte Constitucional.</p>`)}
   <h3>Qué validar con tu contador según tu caso</h3>
   <table>
     <thead><tr><th>Si eres…</th><th>Revisa</th></tr></thead>
     <tbody>
-      <tr><td><strong>Sociedad en régimen ordinario</strong></td><td>Si tu nómina tiene salarios de más de 3 SMMLV. Si tu renta líquida se acerca a 38.000 UVT. Periodicidad del IVA y fechas de las cuotas de renta. Si se sanciona la ley: descuento del 50% del ICA y del 4 por mil en la renta.</td></tr>
-      <tr><td><strong>Empresa en el SIMPLE</strong></td><td>Tu tarifa vigente frente a la propuesta para tu grupo de actividad. Fechas de anticipos. Si te conviene seguir o volver al ordinario.</td></tr>
+      <tr><td><strong>Sociedad en régimen ordinario</strong></td><td>Si tu nómina tiene salarios de más de 3 SMMLV. Si tu renta líquida llega a 38.000 UVT (sobretasa de 5 puntos). Periodicidad del IVA y fechas de las cuotas de renta. Desde 2027: descontar de la renta el 50% del ICA y del 4 por mil, en vez de restarlos como gasto.</td></tr>
+      <tr><td><strong>Empresa en el SIMPLE</strong></td><td>Tu tarifa nueva para tu grupo de actividad; el tope sube a 130.000 UVT. Fechas de anticipos. Si te conviene seguir o volver al ordinario.</td></tr>
       <tr><td><strong>Persona natural comerciante</strong></td><td>Tus ingresos frente a 3.500 UVT para seguir como no responsable de IVA. La obligación de facturar o expedir POS electrónico. El régimen preferencial de ICA si aplica en tu municipio.</td></tr>
-      <tr><td><strong>Restaurante o bar</strong></td><td>Consumo del 8% frente al SIMPLE. El IVA de 19% a licores, cuatro meses después de que rija la ley. El tope de 5 UVT del POS.</td></tr>
+      <tr><td><strong>Restaurante o bar</strong></td><td>Consumo del 8% frente al SIMPLE. El IVA de 19% a licores, cuatro meses después del 24 de diciembre. El tope de 5 UVT del POS.</td></tr>
       <tr><td><strong>Agente retenedor</strong></td><td>Bases de 2 y 10 UVT (Decreto 572 de 2025) y el fallo pendiente del Consejo de Estado. Las bases del ICA de tu municipio.</td></tr>
-      <tr><td><strong>Empleador</strong></td><td>Nómina electrónica mensual. Si se sanciona la ley: más descuento de salud a quien gane más de 3 SMMLV y pago de los aportes de tus contratistas desde abril. Reforma pensional desde abril.</td></tr>
+      <tr><td><strong>Empleador</strong></td><td>Nómina electrónica mensual. Desde 2027: aportes sobre salarios de más de 3 SMMLV y más descuento de salud a esos trabajadores. Desde abril: aportes de tus contratistas y reforma pensional.</td></tr>
     </tbody>
   </table>`);
 
@@ -339,9 +340,9 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
       ${fila('Tasa de política, promedio de 2027', '≈ 11,00%', '≈ 12,50%', '≈ 14,50%', 'Recortes desde el primer semestre / sin cambio desde el 12,50% de diciembre / dos alzas más')}
       ${fila('Dólar frente al promedio de 2026 (3.461)', pct(ESC.favorable.fx, 0), 'sin cambio', '+' + pct(ESC.adverso.fx, 0), 'EME dic 2026 (3.300) / EME 2027 (3.445) / choque externo')}
       ${fila('Energía eléctrica', '+' + pct(ESC.favorable.energia, 0), '+' + pct(ESC.base.energia, 0), '+' + pct(ESC.adverso.energia, 0), 'Supuesto propio con el IPC de electricidad (11,15%) y la bolsa')}
-      ${fila('Salario mínimo', '+10,1%', '+10,1%', '+10,1%', 'Anuncio del 15 de diciembre: igual en los tres')}
+      ${fila('Salario mínimo', '+10,1%', '+10,1%', '+10,1%', 'Decreto 1985 de 2026: igual en los tres')}
       ${fila('Volumen de ventas de una pyme típica', '+' + pct(ESC.favorable.volumen - 1, 0), '+' + pct(ESC.base.volumen - 1, 0), pct(ESC.adverso.volumen - 1, 0), 'Supuesto propio: ajústalo a tu historia')}
-      ${fila('Ley de Rescate', 'no cambia tu nómina', 'texto conciliado', 'texto conciliado + más impuestos', 'Depende de la sanción presidencial')}
+      ${fila('Aportes sobre más de 3 SMMLV', 'aplican', 'aplican', 'aplican', 'Ley 2646 de 2026: igual en los tres')}
     </tbody>
   </table>
   <h3>Cómo los armé</h3>
@@ -396,7 +397,7 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
       <tr><td>Energía eléctrica</td><td class="n">${pct(ESC.favorable.energia, 0)}</td><td class="n">${pct(ESC.base.energia, 0)}</td><td class="n">${pct(ESC.adverso.energia, 0)}</td><td>supuesto propio</td></tr>
       <tr><td>Dólar frente al promedio de 2026</td><td class="n">${pct(ESC.favorable.fx, 0)}</td><td class="n">${pct(ESC.base.fx, 0)}</td><td class="n">${pct(ESC.adverso.fx, 0)}</td><td>supuesto propio</td></tr>
       <tr><td>Tasa de los créditos variables (puntos frente a hoy)</td><td class="n">${num(ESC.favorable.tasaDelta * 100, 1)}</td><td class="n">${num(ESC.base.tasaDelta * 100, 1)}</td><td class="n">+${num(ESC.adverso.tasaDelta * 100, 1)}</td><td>supuesto propio</td></tr>
-      <tr><td>Costo de un trabajador de salario mínimo</td><td class="n">+${pct(p0.deltaPct)}</td><td class="n">+${pct(p0.deltaPct)}</td><td class="n">+${pct(p0.deltaPct)}</td><td>cálculo sobre anuncio</td></tr>
+      <tr><td>Costo de un trabajador de salario mínimo</td><td class="n">+${pct(p0.deltaPct)}</td><td class="n">+${pct(p0.deltaPct)}</td><td class="n">+${pct(p0.deltaPct)}</td><td>cálculo sobre el decreto</td></tr>
     </tbody>
   </table>`);
 
@@ -413,13 +414,14 @@ export function htmlContexto({ datos, calc, legal, paginas = {}, css, corte }) {
   <h3>Método</h3>
   <ul>
     <li>Fuentes primarias primero: DANE, Banco de la República, Superintendencia Financiera, Presidencia, Congreso, DIAN, CREG, MinTrabajo, MinSalud, CARF, Fedesarrollo, FMI, Banco Mundial, OCDE, Reserva Federal y las tres calificadoras. La prensa solo aparece cuando la fuente original no estaba disponible y está marcada así.</li>
-    <li>Las consultas se hicieron entre el 18 y el 21 de diciembre de 2026, hora de Colombia. El registro completo trae la fecha de cada una.</li>
+    <li>Las consultas se hicieron entre el 18 y el 28 de diciembre de 2026, hora de Colombia. El registro completo trae la fecha de cada una.</li>
     <li>Los cálculos (costo laboral, horas, escenarios, estructuras de precio) los hice con un programa que se puede volver a correr. Si cambia una cifra, se regenera el documento completo.</li>
     <li>banrep.gov.co bloquea la consulta automática; sus datos se tomaron de las series estadísticas oficiales y de su repositorio institucional.</li>
   </ul>
   <h3>Límites</h3>
   <ul>
-    <li>No incluye el IPC de diciembre de 2026, el decreto del mínimo 2027, la resolución de la UVT 2027, el calendario DIAN 2027 ni la Ley de Rescate sancionada: no existían al corte.</li>
+    <li>No incluye el IPC de diciembre de 2026 ni el calendario DIAN 2027 completo (solo estaba enero): no existían al corte.</li>
+    <li>La Ley 2646 todavía puede tener reglamentos o demandas que cambien cómo se aplica.</li>
     <li>El DANE no publica un índice de arriendos comerciales; el dato de arriendo es de vivienda.</li>
     <li>Las tarifas del ICA por actividad deben confirmarse en el acuerdo de cada municipio.</li>
     <li>Las estructuras de costo y los escenarios son supuestos propios para ilustrar el método. Tu negocio tiene los suyos.</li>

@@ -7,7 +7,7 @@ fuentes:
   - "[[wiki/decisiones/ofertas-directorio-herramientas-ia]]"
   - "[[wiki/decisiones/sistema-vivo-control-room]]"
 creado: 2026-12-18
-actualizado: 2026-12-21
+actualizado: 2026-12-28
 ---
 
 # Planea tu 2027 con IA
@@ -21,7 +21,7 @@ Campaña gratis de diciembre 2026. El video de TikTok pide escribir «2027»; Om
 |---|---|---|
 | PDF 1 · «Colombia 2027» | `public/resources/planea-2027/colombia-2027-contexto-economico.pdf` | 24 págs. Secciones A–I: resumen, macro, sector y costos, costo laboral (capítulo central), impuestos, escenarios, precios, ficha para IA, referencias. |
 | PDF 2 · «Planea tu negocio para 2027 con IA» | `public/resources/planea-2027/planea-tu-negocio-2027-con-ia.pdf` | 14 págs. 9 pasos con prompt, ejemplo A (detailing), ejemplo B (ferretería con utilidad y déficit de caja), errores de la IA y anexo con el prompt maestro. |
-| Prompt maestro | `src/data/planea-2027/prompts/maestro.md` → `prompt-maestro-planea-2027.txt` | v1.1, 2.446 palabras, autocontenido. |
+| Prompt maestro | `src/data/planea-2027/prompts/maestro.md` → `prompt-maestro-planea-2027.txt` | v1.2, 2.508 palabras, autocontenido. |
 | Registro de datos | `src/data/planea-2027/datos.json` → `datos-colombia-2027.txt` | 157 filas con indicador, valor, unidad, periodo, publicación, consulta, institución, enlace, estado y aplicación. |
 | Datos de práctica | `src/data/planea-2027/practica.txt` → `datos-de-practica.txt` | Empresa ficticia (ejemplo A) para probar el prompt sin datos propios. |
 | Página | `src/pages/herramientas-ia/recursos/planea-2027.astro` | Sin formulario, sin correo, sin `fetch`. |
@@ -38,9 +38,12 @@ Campaña gratis de diciembre 2026. El video de TikTok pide escribir «2027»; Om
   y `/lista`). La página dice que hoy no hay cupos. El clic se mide con `escalon_click`
   (`id` = lista, `placement` = planea-2027). Descargar sigue sin pedir correo.
 - **Cada cifra trae estado.** Observado, preliminar, norma vigente, anuncio pendiente de
-  formalización, proyección institucional, supuesto propio, ejemplo hipotético o pendiente. El
-  mínimo 2027, la UVT 2027 y la Ley de Rescate figuran como anuncio. La Ley de Rescate solo entra
-  como escenario (`laboral.json → rescate`).
+  formalización, proyección institucional, supuesto propio, ejemplo hipotético o pendiente. Desde
+  el 28 dic el mínimo y el auxilio 2027 (Decretos 1985 y 1986), la UVT 2027 (Resolución DIAN 000045)
+  y la Ley 2646 de 2026 figuran como norma vigente.
+- **La exoneración va por año** (`laboral.json → <año>.exoneracion`). 2026: sin salud, ICBF ni SENA
+  por debajo de 10 SMMLV. Desde 2027 (Ley 2646, art. 23): hasta 3 SMMLV, y sobre el exceso salud
+  15%, ICBF 5% y SENA 3%.
 - **Costo laboral sin doble conteo.** Costo = salario + auxilio (hasta 2 SMMLV) + aportes del
   empleador + prima + cesantías + intereses. La provisión de vacaciones se muestra aparte (ya está
   pagada dentro de los 12 salarios). Los descuentos del trabajador no son costo de la empresa. Hora
@@ -100,6 +103,12 @@ Descargas. Se cambió:
 Edición del 19 dic 2026: entra la decisión de BanRep del 18 dic (tasa a 12,50% desde el 21 dic, votación 4-2-1),
 contrastada con el comunicado oficial; el resto de cifras conserva la consulta del 18 dic.
 
-Pendientes al corte: IPC de diciembre
-(enero), decreto del mínimo 2027, resolución de la UVT 2027, calendario tributario DIAN 2027, sanción de
-la Ley de Rescate y tarifas ICA de Cúcuta confirmadas en el acuerdo.
+Edición del 28 dic 2026: entran los Decretos 1985 y 1986 del 23 dic, la Resolución DIAN 000045
+(UVT 2027 = $55.673, verificada en el facsímil del Diario Oficial 53.733 que aloja un tercero) y la Ley
+2646 del 24 dic, verificada en el PDF firmado de Presidencia. Se volvieron a consultar esas filas y el
+calendario; TRM, tasas y DANE conservan su consulta anterior, con su fecha en cada fila. No se
+verificó la tabla de salud del trabajador sobre 3 SMMLV (art. 25): los textos dicen que sube, sin cifras.
+
+Pendientes al corte: IPC de diciembre (enero), calendario tributario DIAN 2027 completo (solo estaba
+enero), posibles demandas y reglamentos de la Ley 2646 y tarifas ICA de Cúcuta confirmadas en el
+acuerdo.

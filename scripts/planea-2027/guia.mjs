@@ -278,7 +278,7 @@ export function htmlGuia({ prompts, calc, legal, paginas = {}, css, corte }) {
   <p class="kicker">Anexo</p>
   <h2>Prompt maestro completo</h2>
   <p>Si al copiarlo se cuelan números de página, cópialo desde <a href="https://omaralvarezo.co/2027">omaralvarezo.co/2027</a>. Corte: ${esc(corte)}. Ejemplos ficticios. Información general, no asesoría contable, tributaria, laboral ni financiera personalizada.</p>
-  ${promptBloque('Prompt maestro · versión 1.1', prompts.maestro, { corto: false, anexo: true })}
+  ${promptBloque('Prompt maestro · versión 1.2', prompts.maestro, { corto: false, anexo: true })}
 </section>`;
 
   // El aviso legal va en la entrada del anexo: la guía no lleva contraportada para quedar en 14 páginas o menos.

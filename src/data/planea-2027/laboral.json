@@ -1,16 +1,25 @@
 {
-  "_nota": "Valores laborales del registro (consulta 2026-12-18). 2027 es ANUNCIO de Presidencia del 15 dic 2026, sin decreto publicado a esa fecha. Ver datos.json para fuentes.",
+  "_nota": "Valores laborales del registro (consulta 2026-12-28). 2027: Decretos 1985 y 1986 de 2026 y Ley 2646 de 2026, art. 23. Ver datos.json para fuentes.",
   "2025": {
     "smmlv": 1423500,
     "auxilio": 200000
   },
   "2026": {
     "smmlv": 1750905,
-    "auxilio": 249095
+    "auxilio": 249095,
+    "exoneracion": {
+      "menosDeSmmlv": 10
+    }
   },
   "2027": {
     "smmlv": 1927746,
-    "auxilio": 294254
+    "auxilio": 294254,
+    "exoneracion": {
+      "hastaSmmlv": 3,
+      "saludExceso": 0.15,
+      "icbfExceso": 0.05,
+      "senaExceso": 0.03
+    }
   },
   "jornada": {
     "2025": [
@@ -56,12 +65,5 @@
     "interesesCesantias": 0.12,
     "saludTrabajador": 0.04,
     "pensionTrabajador": 0.04
-  },
-  "rescate": {
-    "_nota": "Texto conciliado que el Congreso aprobó el 21 dic 2026 (art. 23). NO es ley al corte: falta la sanción presidencial. Solo se usa como escenario.",
-    "exoneracionHastaSmmlv": 3,
-    "saludExceso": 0.15,
-    "icbfExceso": 0.05,
-    "senaExceso": 0.03
   }
 }

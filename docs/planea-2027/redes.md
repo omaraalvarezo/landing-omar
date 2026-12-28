@@ -3,21 +3,21 @@
 Borradores para que Omar los grabe y publique. **Nada de esto está publicado ni programado.** Antes de
 publicar, confirma que `https://omaralvarezo.co/2027` abre la página y que los dos PDF se descargan.
 
-Cifras que se dicen en voz alta (todas salen de los PDF, corte del 21 dic 2026):
+Cifras que se dicen en voz alta (todas salen de los PDF, corte del 28 dic 2026):
 
 | Dato | Valor | Estado al corte |
 |---|---|---|
-| Salario mínimo 2027 | $1.927.746 (+10,1%) | anunciado, sin decreto |
-| Costo mensual de un trabajador de mínimo (ARL I, empresa exonerada) | $2.642.619 → $2.933.057 (+10,99%) | cálculo propio sobre el anuncio |
+| Salario mínimo 2027 | $1.927.746 (+10,1%) | norma vigente (Decreto 1985 de 2026) |
+| Costo mensual de un trabajador de mínimo (ARL I, empresa exonerada) | $2.642.619 → $2.933.057 (+10,99%) | cálculo propio sobre el decreto |
 | Inflación anual a noviembre 2026 | 6,62% | observado (DANE) |
 | Tasa de BanRep desde el 21 dic 2026 | 12,50% (subió 25 pb el 18 dic) | observado (comunicado de la Junta) |
 | Inflación de servicios sin alimentos ni regulados | 7,28% | observado (BanRep con datos DANE) |
 | Alza de precio para conservar el margen, escenario base | servicio con mucha mano de obra 8,3% · comercio 4,6% · restaurante 7,8% | supuesto propio (estructuras típicas) |
-| Persona natural con 6 o más empleados: pierde la exoneración si se sanciona la Ley de Rescate | $260.245 más al mes por cada trabajador de mínimo | aprobado por el Congreso el 21 dic, sin sanción |
+| Persona natural con 6 o más empleados: desde 2027 pierde la exoneración | $260.245 más al mes por cada trabajador de mínimo | norma vigente (Ley 2646 de 2026, art. 23) |
 | Ferretería que gana ~$101,8 millones en 2027 y queda en caja negativa desde marzo | ejemplo B de la guía | ejemplo hipotético: dilo como ejemplo |
 
-Si sale el decreto del mínimo o la sanción de la Ley de Rescate antes de grabar, revisa esas filas y regenera los PDF
-(`npm run planea:pdf`).
+El decreto del mínimo (23 dic) y la Ley 2646 (24 dic) ya están incluidos. Si cambia una cifra, edita el registro y regenera los
+PDF (`npm run planea:pdf`).
 
 ---
 
@@ -47,11 +47,11 @@ tres seguidas.
 **[Pantalla: la tabla de precios]** Este es un taller inventado. La limpieza interior tiene que subir casi
 19%. La pulida, menos de 6. Mismo taller, mismo mínimo.
 
-**[A cámara]** Ojo con esto: el mínimo todavía no tiene decreto. Confírmalo antes de pagar enero. Comenta
-2027 y te paso todo.
+**[A cámara]** Ojo con esto: el mínimo ya salió por decreto y la Ley de Rescate cambió los aportes. Revísalo
+antes de pagar enero. Comenta 2027 y te paso todo.
 
 Los porcentajes son los de la página 9 de la guía. Si tu chat da otros, di los de tu pantalla o muestra
-esa página. Si ya salió el decreto, cambia el cierre por la cifra del decreto.
+esa página.
 
 ## Guion corto (unos 25 s)
 
@@ -92,14 +92,14 @@ Sin correo, sin registro, sin tarjeta.
 Escribe 2027 en los comentarios y te envío gratis los dos documentos para que puedas planear tu negocio
 con inteligencia artificial.
 
-Información general, no asesoría contable ni tributaria. Las cifras tienen corte al 21 de diciembre de
+Información general, no asesoría contable ni tributaria. Las cifras tienen corte al 28 de diciembre de
 2026.
 
 ## Comentario fijado
 
 Los dos PDF y el prompt están aquí, gratis y sin registro: omaralvarezo.co/2027
-Cifras con corte al 21 de diciembre. El mínimo 2027 es el anunciado: confírmalo con el decreto antes de
-liquidar enero.
+Cifras con corte al 28 de diciembre: ya incluyen el decreto del mínimo y la Ley de Rescate. Confirma con tu
+contador cómo te aplican antes de liquidar enero.
 
 ## Respuesta pública a quien comenta «2027»
 
@@ -128,6 +128,6 @@ Sin registro: omaralvarezo.co/2027
 - [ ] La PR está fusionada y Vercel desplegó producción.
 - [ ] `https://omaralvarezo.co/2027` y `/2027/` redirigen a la página.
 - [ ] Los dos PDF se descargan desde un celular con datos móviles.
-- [ ] Si ya salió el decreto del mínimo o el IPC de diciembre, se actualizaron cifras y PDF.
+- [ ] Si ya salió el IPC de diciembre o el calendario DIAN completo, se actualizaron cifras y PDF.
 - [ ] La respuesta automática a «2027» (si se usa) la configuró Omar a mano. Este repositorio no activa
   automatizaciones de redes.

@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: '¿Las cifras están confirmadas?',
-    a: `Cada cifra trae su estado: observado, preliminar, norma vigente, anuncio pendiente o proyección. El corte es el ${publicacion.corte}. Lo que al corte era anuncio, como el salario mínimo 2027 o la UVT 2027, confírmalo antes de liquidar nómina o impuestos.`,
+    a: `Cada cifra trae su estado: observado, preliminar, norma vigente, anuncio pendiente o proyección. El corte es el ${publicacion.corte}. El salario mínimo y la UVT 2027 ya están en norma y la Ley de Rescate es ley; aun así, confirma con tu contador cómo te aplican antes de liquidar nómina o impuestos.`,
   },
   {
     q: '¿Sirve si no tengo contador ni estados financieros?',
@@ -216,7 +216,7 @@ const jsonLd = {
       </p>
       <article class="prompt pl-prompt__card" data-prompt>
         <header>
-          <h3>Planea tu 2027 · versión 1.1</h3>
+          <h3>Planea tu 2027 · versión 1.2</h3>
           <button type="button" data-copy data-planea-copy>Copiar prompt</button>
         </header>
         <p class="pl-prompt__status" data-copy-status role="status" aria-live="polite"></p>
@@ -271,8 +271,8 @@ const jsonLd = {
       <div>
         <h2>Actualización</h2>
         <p>
-          Cifras con corte al {publicacion.corte}. El IPC de diciembre, el decreto del salario mínimo 2027, la UVT 2027 y
-          la sanción de la Ley de Rescate faltaban ese día: antes de decidir, revisa la fecha de corte y la fuente de cada cifra.
+          Cifras con corte al {publicacion.corte}. Ya incluyen el decreto del salario mínimo 2027, la UVT 2027 y la Ley de
+          Rescate. Faltaban el IPC de diciembre y el calendario tributario completo: antes de decidir, revisa la fuente de cada cifra.
         </p>
       </div>
       <div>

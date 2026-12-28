@@ -8,8 +8,8 @@ import { pruebasEstres, palancasCaja, flujo13Semanas, estimarDiciembre, capacida
 const r = Math.round;
 
 function trabajador(legal, anio, { salario = 'smmlv', claseArl = 'I', exonerado = true } = {}) {
-  const { smmlv, auxilio } = legal[anio];
-  return costoMensual({ salario: salario === 'smmlv' ? smmlv : salario, smmlv, auxilio, tasas: legal.tasas, claseArl, exonerado });
+  const { smmlv, auxilio, exoneracion } = legal[anio];
+  return costoMensual({ salario: salario === 'smmlv' ? smmlv : salario, smmlv, auxilio, tasas: legal.tasas, claseArl, exonerado, regimen: exoneracion });
 }
 
 export function calcularLaboral(legal, { ocupacion = 0.8 } = {}) {
@@ -51,19 +51,14 @@ export function calcularLaboral(legal, { ocupacion = 0.8 } = {}) {
     cesantias: m.cesantias * 10, intereses: m.intereses * 10, total: m.total * 10,
   }));
 
-  // Salarios por encima del mínimo (2027, ARL I, exonerada) y techo del cambio propuesto a la exoneración.
+  // Salarios por encima del mínimo (2027, ARL I, exonerada) y lo que suma la Ley 2646 frente a la
+  // regla de 2026 (art. 23: sobre el exceso de 3 SMMLV, salud 15%, ICBF 5% y SENA 3%).
   const smmlv27 = legal[2027].smmlv;
-  // Texto conciliado del Congreso (21 dic 2026, art. 23): sobre el exceso de 3 SMMLV, salud 15%, ICBF 5% y
-  // SENA 3%. Está pendiente de sanción: la guía lo muestra como escenario, no como norma.
-  const tasasRescate = legal.rescate.saludExceso + legal.rescate.icbfExceso + legal.rescate.senaExceso;
+  const conReglaAnterior = { ...legal, 2027: { ...legal[2027], exoneracion: legal[2026].exoneracion } };
   const otrosSalarios = [2500000, 4500000, 8000000, 15000000].map((salario) => {
     const c = trabajador(legal, 2027, { salario });
-    const excedente = Math.max(0, salario - 3 * smmlv27);
-    return {
-      salario, c,
-      recibeAuxilio: c.auxilio > 0,
-      rescate: c.exonerado ? r(excedente * tasasRescate) : 0,
-    };
+    const antes = trabajador(conReglaAnterior, 2027, { salario });
+    return { salario, c, recibeAuxilio: c.auxilio > 0, sumaLey: c.costoMensual - antes.costoMensual };
   });
 
   const horaOrdinaria2027 = smmlv27 / 210;
@@ -83,7 +78,6 @@ export function calcularLaboral(legal, { ocupacion = 0.8 } = {}) {
     festivos2027: festivosColombia(2027),
     perfiles, nominas, calendario10: cal, otrosSalarios, recargos, horaOrdinaria2027,
     tresSmmlv2027: 3 * smmlv27,
-    tasasRescate,
     // Lo que sube un trabajador de mínimo si el empleador pierde la exoneración (salud, ICBF y SENA).
     sinExoneracion: trabajador(legal, 2027, { exonerado: false }).costoMensual - trabajador(legal, 2027).costoMensual,
   };

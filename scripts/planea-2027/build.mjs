@@ -93,7 +93,7 @@ try {
     ...Object.fromEntries(PASOS.map(([n]) => [`paso${n}`, `Paso ${n} de 9`])),
     ejA: 'Ejemplo A · empresa ficticia',
     ejB: 'Ejemplo B · empresa ficticia',
-    maestro: 'Prompt maestro · versión 1.1',
+    maestro: 'Prompt maestro · versión 1.2',
   };
   let pdf2 = await imprimir(chrome, htmlGuia({ prompts, calc, legal, css, corte }), 'guia');
   const pag2 = ubicar(pdf2, marcas2);
