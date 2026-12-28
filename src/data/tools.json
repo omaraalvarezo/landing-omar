@@ -76,7 +76,7 @@
     "nombre": "Canva",
     "url": "https://www.canva.com",
     "categoria": "diseno",
-    "desc": "Arma la pieza del día. El 9 dic 2026, Canva Pro describe quitar el fondo y un PNG transparente, y Vectorify pasa un JPG o PNG a SVG. Aquí no hay precio.",
+    "desc": "Arma la pieza del día. El 28 dic 2026, la página de Canva IA abre Cora, que reemplaza a Canva IA. Cora está en Gratis, Pro y Negocios. Aquí no hay precio.",
     "featured": false,
     "featuredUntil": null,
     "sponsor": false,
@@ -694,5 +694,41 @@
     "sponsor": false,
     "sponsorUntil": null,
     "added": "2026-12-21"
+  },
+  {
+    "slug": "calendly",
+    "nombre": "Calendly",
+    "url": "https://calendly.com/",
+    "categoria": "productividad",
+    "desc": "Deja que el cliente elija una hora en tu calendario. El 28 dic 2026 el plan Free deja un tipo de evento. No confirma un precio ni un diagnóstico.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "quillbot",
+    "nombre": "Quillbot",
+    "url": "https://quillbot.com/es",
+    "categoria": "escritura",
+    "desc": "Reescribe y corrige un texto que tú ya escribiste. El 28 dic 2026 Premium sale a 8,33 dólares al mes, facturado al año. No cambia un precio.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-28"
+  },
+  {
+    "slug": "mailchimp",
+    "nombre": "Mailchimp",
+    "url": "https://mailchimp.com/",
+    "categoria": "ventas-y-crm",
+    "desc": "Manda un correo a quien ya dejó su dirección. El 28 dic 2026 Free llega a 250 contactos. El aviso lo revisa una persona.",
+    "featured": false,
+    "featuredUntil": null,
+    "sponsor": false,
+    "sponsorUntil": null,
+    "added": "2026-12-28"
   }
 ]

@@ -6,7 +6,7 @@ tags: [directorio, contenido, newsletter, seo]
 fuentes:
   - "[[wiki/decisiones/directorio-herramientas-ia]]"
 creado: 2026-10-16
-actualizado: 2026-12-21
+actualizado: 2026-12-28
 ---
 
 # Rutina editorial del directorio de IA
@@ -38,6 +38,34 @@ el cuerpo y pasar `npm run content:check`.
 - Una noticia enlaza la guía “para” que le corresponde. La ficha de la herramienta muestra esas notas al revés.
 - Precios de un tercero se fechan. Si la fuente no trae el precio, el campo dice que no está publicado.
 - No se publica en TikTok, Instagram, X ni LinkedIn de Omar sin un pedido explícito de esa pieza.
+
+## Fuentes de la edición del 28 dic 2026
+
+Esas notas están en el repositorio. La siguiente edición vuelve a abrir la página, no el resumen:
+
+- Anthropic, 21 dic 2026: `https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6`
+- OpenAI, notas de lanzamiento abiertas el 28 dic 2026, entradas del 22 y del 23 dic: `https://help.openai.com/en/articles/6825453-chatgpt-release-notes`
+- OpenAI, ChatGPT para Word, ayuda abierta el 28 dic 2026: `https://help.openai.com/en/articles/20001526-chatgpt-for-word`
+- OpenAI, ChatGPT para Excel, ayuda abierta el 28 dic 2026: `https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets`
+- OpenAI, ChatGPT para PowerPoint, ayuda abierta el 28 dic 2026: `https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint`
+- OpenAI, generación de sonido, ayuda abierta el 28 dic 2026: `https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex`
+- OpenAI, el dot y las reuniones, ayuda abierta el 28 dic 2026: `https://help.openai.com/en/articles/20001530-getting-started-with-your-dot`
+- Meta, 21 dic 2026: `https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/`
+- Meta LatAm, 22 dic 2026: `https://about.fb.com/ltam/news/2026/12/muse-network-conecta-tus-muses-y-hagan-mas-juntos/`
+- Meta LatAm, actualización del 5 nov 2026 sobre Muse en México: `https://about.fb.com/ltam/news/2026/09/presentamos-muse-el-primer-agente-de-ia-personal-del-mundo-creado-para-todos/`
+- Canva, Cora, página abierta el 28 dic 2026: `https://www.canva.com/es_co/canva-ia/`
+- Canva, anuncio de Cora del 8 dic 2026, reabierto el 28 dic: `https://www.canva.com/newsroom/news/cora-ai-creative-partner/`
+- Calendly, portada y precios en español abiertos el 28 dic 2026: `https://calendly.com/` y `https://calendly.com/es/pricing`
+- Quillbot, portada y Premium en español abiertos el 28 dic 2026: `https://quillbot.com/es` y `https://quillbot.com/es/premium`
+- Quillbot, Premium en inglés abierto el 28 dic 2026: `https://quillbot.com/premium`
+- Mailchimp, portada y precios abiertos el 28 dic 2026: `https://mailchimp.com/` y `https://mailchimp.com/pricing/marketing/`
+- WhatsApp Business, portada abierta el 28 dic 2026: `https://whatsappbusiness.com/`
+
+En las apps de Claude, Opus 5.6 y Sonnet 5.6 están en todos los planes de pago. El plan gratis tiene Sonnet 5.6 por defecto. Los dólares del anuncio son de la API. El complemento de Office está en todos los planes, incluido Free, y el despliegue es gradual. Google Sheets no entra en el historial compartido. El sonido pide un plan de pago, web o escritorio, y razonamiento alto en Work. El dot en reuniones sale en Business y Enterprise, en macOS. Muse Network llega donde Muse ya está. La nota de LatAm no nombra a Colombia. La actualización del 5 nov dice que Muse ya está en México.
+
+Se abrieron y no se usaron como nota de pyme: ChatGPT for Financial Services del 22 dic, porque es para instituciones financieras; Claude Projects del 22 dic, porque el changelog deja un párrafo corto de beta en Pro, Max y Ultra; Connected Apps de Gemini en India del 22 dic, porque el despliegue es de India; SynthID en el blog de Japón del 23 dic, porque la verificación en la app de Gemini ya existía; Voyager y GPT-Ada del 21 dic, porque el acceso es de un programa para socios; el Q&A de post-entrenamiento de Gemini del 22 dic, porque no cambia la app del local; Microsoft Copilot con Opus 5.6 del 22 dic, porque la disponibilidad cambia por región y organización; Holded, porque la página de precios habla de Verifactu y de modelos de la AEAT; Typeform, porque la misma página de precios muestra dos juegos de dólares; Kling, Leonardo, Magnific y Suno, que en ediciones anteriores no dejaron un plan claro o no coincidieron.
+
+`https://www.canva.com/es_co/precios/` respondió 403. No hay un precio nuevo de Canva. `https://www.canva.com/es_co/canva-ia/` también respondió 403 a curl y abrió Cora en el lector. `https://quillbot.com/es` respondió 403 a curl y abrió en el lector. `https://www.remove.bg/` redirige a Canva y respondió 403. `https://www.siigo.com/precios/` sigue en 404. Los pesos de Siigo siguen en `https://www.siigo.com/precios-siigo/`. `https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages` respondió 400 a un cliente automático y abrió con la nota del 25 nov todavía publicada. No se cambió la URL. De los enlaces https revisados, ninguno respondió 404 salvo esa URL vieja de precios de Siigo, que el directorio no usa. Los 403 se trataron como bloqueo de bot.
 
 ## Fuentes de la edición del 21 dic 2026
 
