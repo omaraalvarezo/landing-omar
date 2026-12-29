@@ -487,6 +487,11 @@ moderados y svgo 4.1.0 (vía astro) pide `css-what ^7.0.0`. Va en el primer nive
 deja una copia 7.0.0 para css-select. Quitarlo cuando svgo pida css-what ≥ 8.1.0 (revisar con
 `npm view svgo dependencies`).
 
+El override `"css-select": "7.0.0"` existe desde el 2026-12-28 porque domutils ≤ 4.0.2 tiene avisos
+altos, no hay versión 3 corregida y svgo 4.1.0 (vía astro) pide `css-select ^6`, que usa domutils 3. La
+7.0.0 usa domutils 4 y pide Node ≥ 20.19. Quitarlo cuando svgo pida css-select ≥ 7 (revisar con
+`npm view svgo dependencies`).
+
 ## Comandos
 
 ```bash
