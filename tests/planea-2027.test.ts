@@ -91,10 +91,21 @@ describe('costo laboral 2026 → 2027', () => {
     expect(totales[11]).toBeGreaterThan(normal);
   });
 
-  it('la Ley de Rescate solo aplica como escenario y desde 3 mínimos', () => {
-    expect(laboral.rescate._nota).toMatch(/NO es ley/);
+  it('desde 2027 la exoneración llega a 3 mínimos y sobre el exceso paga tarifas marginales', () => {
     expect(L.tresSmmlv2027).toBe(3 * 1927746);
-    // Persona natural con 6 o más empleados: 13,5% del mínimo por trabajador.
+    const caro = L.otrosSalarios.find((o: { salario: number }) => o.salario === 8000000)!;
+    const exceso = 8000000 - 3 * 1927746;
+    expect(caro.c.aportes.salud).toBe(Math.round(exceso * 0.15));
+    expect(caro.c.aportes.icbf).toBe(Math.round(exceso * 0.05));
+    expect(caro.c.aportes.sena).toBe(Math.round(exceso * 0.03));
+    // Con la regla de 2026 no pagaba nada de eso: toda la diferencia es la ley.
+    expect(caro.sumaLey).toBeGreaterThan(0);
+    const bajo = L.otrosSalarios.find((o: { salario: number }) => o.salario === 4500000)!;
+    expect(bajo.sumaLey).toBe(0);
+  });
+
+  it('un empleador no exonerado paga 13,5% más por un trabajador de mínimo', () => {
+    // Persona natural con 6 o más trabajadores.
     expect(Math.abs(L.sinExoneracion - 1927746 * 0.135)).toBeLessThanOrEqual(1);
   });
 });
@@ -175,9 +186,9 @@ describe('registro de datos', () => {
   });
 
   it('cada fila dice cuándo se consultó, y lo pendiente se revisó el día del corte', () => {
-    expect(datos.corte).toBe('21 de diciembre de 2026');
-    for (const d of filas) expect(['2026-12-18', '2026-12-19', '2026-12-21'], d.id).toContain(d.consultado);
-    const revisadas = ['trm', 'tpm', 'smmlv27', 'decreto27', 'uvt27', 'calendario', 'ley_rescate', 'rescate_aportes', 'rescate_natural', 'rescate_contratistas'];
+    expect(datos.corte).toBe('28 de diciembre de 2026');
+    for (const d of filas) expect(['2026-12-18', '2026-12-19', '2026-12-21', '2026-12-28'], d.id).toContain(d.consultado);
+    const revisadas = ['smmlv27', 'aux27', 'decreto27', 'uvt27', 'calendario', 'ley_rescate', 'rescate_aportes', 'rescate_natural', 'rescate_contratistas'];
     for (const id of revisadas) expect(filas.find((d) => d.id === id)?.consultado, id).toBe(datos.version);
   });
 
@@ -188,10 +199,12 @@ describe('registro de datos', () => {
     expect(porId.tpm_decision_dic.enlace).toMatch(/^https:\/\/www\.banrep\.gov\.co\//);
   });
 
-  it('lo que no estaba firme al corte no aparece como norma', () => {
+  it('el mínimo, el auxilio, la UVT y la Ley 2646 aparecen como norma, con su acto', () => {
     const porId = Object.fromEntries(filas.map((d) => [d.id, d]));
-    expect(porId.smmlv27.estado).toBe('anuncio pendiente de formalización');
-    expect(porId.uvt27.estado).toBe('anuncio pendiente de formalización');
+    for (const id of ['smmlv27', 'aux27', 'uvt27', 'ley_rescate', 'rescate_aportes']) expect(porId[id].estado, id).toBe('norma vigente');
+    expect(porId.smmlv27.institucion).toContain('Decreto 1985');
+    expect(porId.aux27.institucion).toContain('Decreto 1986');
+    expect(porId.calendario.estado).toBe('pendiente');
   });
 
   it('habla de tú, no de usted', () => {

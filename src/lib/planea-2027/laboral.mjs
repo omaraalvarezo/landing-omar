@@ -97,22 +97,32 @@ export function horasAnio(year, cronograma, diasVacaciones = 15) {
  * @param {number} p.auxilio         auxilio de transporte del año
  * @param {object} p.tasas           tasas del registro (salud, pension, caja, icbf, sena, arl{I..V}, interesesCesantias)
  * @param {string} [p.claseArl='I']
- * @param {boolean} [p.exonerado=true] art. 114-1 E.T.: sin salud, ICBF ni SENA del empleador (< 10 SMMLV)
+ * @param {boolean} [p.exonerado=true] empleador con exoneración del art. 114-1 E.T.
+ * @param {object} [p.regimen]       exoneración del año (laboral.json). Con `hastaSmmlv` (desde 2027,
+ *                                   Ley 2646 art. 23) no paga salud, ICBF ni SENA hasta ese tope y
+ *                                   sobre el exceso paga tarifas marginales. Sin él: exonerado
+ *                                   por debajo de 10 SMMLV.
  */
-export function costoMensual({ salario, smmlv, auxilio, tasas, claseArl = 'I', exonerado = true }) {
+export function costoMensual({ salario, smmlv, auxilio, tasas, claseArl = 'I', exonerado = true, regimen }) {
   const recibeAuxilio = salario <= 2 * smmlv;
   const aux = recibeAuxilio ? auxilio : 0;
   const baseAportes = salario; // el auxilio no es base de aportes
   const basePrestaciones = salario + aux; // el auxilio sí es base de prima y cesantías
-  const exo = exonerado && salario < 10 * smmlv;
+  const marginal = exonerado && regimen?.hastaSmmlv ? regimen : null;
+  const exo = marginal ? true : exonerado && salario < 10 * smmlv;
+  const exceso = marginal ? Math.max(0, salario - marginal.hastaSmmlv * smmlv) : 0;
+  const aporte = (tasa, tasaExceso) => {
+    if (marginal) return peso(exceso * tasaExceso);
+    return exo ? 0 : peso(baseAportes * tasa);
+  };
 
   const aportes = {
-    salud: exo ? 0 : peso(baseAportes * tasas.salud),
+    salud: aporte(tasas.salud, marginal?.saludExceso),
     pension: peso(baseAportes * tasas.pension),
     arl: peso(baseAportes * tasas.arl[claseArl]),
     caja: peso(baseAportes * tasas.caja),
-    icbf: exo ? 0 : peso(baseAportes * tasas.icbf),
-    sena: exo ? 0 : peso(baseAportes * tasas.sena),
+    icbf: aporte(tasas.icbf, marginal?.icbfExceso),
+    sena: aporte(tasas.sena, marginal?.senaExceso),
   };
   const prestaciones = {
     prima: peso(basePrestaciones / 12),
@@ -139,7 +149,8 @@ export function costoMensual({ salario, smmlv, auxilio, tasas, claseArl = 'I', e
     /** Salario + auxilio + aportes + prima + cesantías + intereses. Sin dotación. */
     costoMensual: costoMensualCaja,
     costoAnual: costoMensualCaja * 12,
-    /** Lo que se le descuenta al trabajador: NO es costo adicional del empleador. */
+    /** Lo que se le descuenta al trabajador: NO es costo adicional del empleador.
+     *  Vale hasta 3 SMMLV: desde 2027 la salud del trabajador sube por encima de ese tope. */
     descuentoTrabajador: peso(salario * tasas.saludTrabajador) + peso(salario * tasas.pensionTrabajador),
     factorSobreSalario: costoMensualCaja / salario,
   };

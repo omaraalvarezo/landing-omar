@@ -36,6 +36,7 @@ export function nominaAnio(config, anio, legal) {
       tasas: legal.tasas,
       claseArl: t.arl,
       exonerado: config.exonerado,
+      regimen: L.exoneracion,
     }),
   );
   const s = (f) => suma(items.map(f));

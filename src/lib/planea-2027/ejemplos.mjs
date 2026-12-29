@@ -197,7 +197,7 @@ export function preciosDetailing(cfg, legal, { margenObjetivo = 0.55, ocupacion 
   const horas = horasAnio(2027, legal.jornada[2027]);
   const detailers = cfg.nomina.filter((t) => t.cargo.startsWith('Detailer'));
   const costoAnualDetailers = detailers.reduce(
-    (s, t) => s + costoMensual({ salario: legal[2027].smmlv, smmlv: legal[2027].smmlv, auxilio: legal[2027].auxilio, tasas: legal.tasas, claseArl: t.arl, exonerado: cfg.exonerado }).costoAnual,
+    (s, t) => s + costoMensual({ salario: legal[2027].smmlv, smmlv: legal[2027].smmlv, auxilio: legal[2027].auxilio, tasas: legal.tasas, claseArl: t.arl, exonerado: cfg.exonerado, regimen: legal[2027].exoneracion }).costoAnual,
     0,
   );
   const horasProductivas = detailers.length * horas.disponibles * ocupacion;
