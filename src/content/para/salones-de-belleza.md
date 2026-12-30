@@ -1,7 +1,8 @@
 ---
-title: "IA para un salón de belleza"
-description: "Atender un salón de belleza con IA pide el servicio y el precio de la lista de hoy. El chat no inventa un tinte, no promete un resultado y no publica un rostro sin permiso. WhatsApp responde horario y cita, ChatGPT redacta con esa lista y Notion anota el turno."
+title: "IA para un salón: cita y precio"
+description: "Atender un salón de belleza con IA pide el servicio y el precio de hoy. El chat no inventa un tinte ni promete un resultado. WhatsApp responde horario y cita, ChatGPT redacta con esa lista y Notion anota el turno."
 published: 2026-12-28
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -57,6 +58,8 @@ faqs:
     a: "No. El horario, la dirección y el teléfono se revisan en el perfil. El estado de la cita vive en la ficha, no en la reseña."
   - q: ¿Puedo publicar la foto del trabajo?
     a: "Solo si es la foto del servicio que sí hiciste y la clienta autorizó mostrarla. Si no autorizó el rostro, no se publica."
+  - q: ¿Puedo pegar el teléfono de la clienta en el chat?
+    a: "No hace falta. Pega el servicio, la hora y el precio de tu lista. El nombre y el teléfono no entran en el borrador."
 related:
   - barberias
   - contenido-para-redes

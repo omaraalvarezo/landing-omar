@@ -90,6 +90,8 @@ const jsonLd = {
         <a href="/herramientas-ia/para/barberias">Barberías</a>
         <a href="/herramientas-ia/kit">Kit para talleres</a>
         <a href="/sistemas/detailing">Sistema de detailing</a>
+        {category.slug === 'ventas-y-crm' && <a href="/herramientas-ia/mailchimp">Mailchimp</a>}
+        {category.slug === 'ventas-y-crm' && <a href="/herramientas-ia/para/detailing">Detailing</a>}
       </nav>
     )}
     {category.slug === 'diseno' && (
@@ -107,6 +109,7 @@ const jsonLd = {
         <a href="/herramientas-ia/chatgpt">ChatGPT</a>
         <a href="/herramientas-ia/claude">Claude</a>
         <a href="/herramientas-ia/para/talleres-de-carros">Talleres</a>
+        <a href="/herramientas-ia/para/detailing">Detailing</a>
         <a href="/herramientas-ia/comparar/chatgpt-vs-gemini-en-vivo">ChatGPT o Gemini en vivo</a>
       </nav>
     )}
@@ -116,6 +119,7 @@ const jsonLd = {
         <a href="/herramientas-ia/elevenlabs">ElevenLabs</a>
         <a href="/herramientas-ia/para/talleres-de-carros">Talleres</a>
         <a href="/herramientas-ia/para/atender-clientes">Atender clientes</a>
+        <a href="/herramientas-ia/para/responder-whatsapp">Responder WhatsApp</a>
       </nav>
     )}
     {category.slug === 'automatizacion' && (
@@ -135,6 +139,17 @@ const jsonLd = {
         <a href="/herramientas-ia/comparar/siigo-vs-alegra">Siigo o Alegra</a>
         <a href="/herramientas-ia/para/droguerias">Droguerías</a>
         <a href="/herramientas-ia/para/armar-una-propuesta">Armar una propuesta</a>
+        <a href="/herramientas-ia/calendly">Calendly</a>
+        <a href="/herramientas-ia/comparar/calendly-vs-whatsapp">Calendly o WhatsApp</a>
+        <a href="/herramientas-ia/para/consultorios-odontologicos">Consultorio dental</a>
+      </nav>
+    )}
+    {category.slug === 'escritura' && (
+      <nav class="offer-links" aria-label="Para llevar">
+        <a href="/herramientas-ia/quillbot">Quillbot</a>
+        <a href="/herramientas-ia/languagetool">LanguageTool</a>
+        <a href="/herramientas-ia/para/atender-clientes">Atender clientes</a>
+        <a href="/herramientas-ia/para/talleres-de-carros">Talleres</a>
       </nav>
     )}
     {guides.length > 0 && (

@@ -899,3 +899,13 @@ Edición semanal de `/herramientas-ia`. Cinco noticias (Opus 5.6 y Sonnet 5.6 de
 ## 2026-12-28 — Planea 2027: decretos del mínimo y Ley 2646
 
 Los Decretos 1985 y 1986 (23 dic) fijan el mínimo 2027 en $1.927.746 y el auxilio en $294.254; la Resolución DIAN 000045 fija la UVT 2027 en $55.673; la Ley de Rescate es la Ley 2646 (24 dic). Todo pasa de «anuncio» a «norma vigente». La nómina 2027 calcula la exoneración nueva: hasta 3 SMMLV, y sobre el exceso salud 15%, ICBF 5% y SENA 3%. Para un trabajador de mínimo no cambia nada ($2.933.057 al mes). PDF regenerados (24 y 14 págs.), prompt v1.2 y borradores de redes al día. Decisión: [[wiki/decisiones/planea-2027]].
+
+---
+
+## 2026-12-30 — SEO y respuestas citables del directorio
+
+Títulos de ficha para Calendly (el cupo que una persona confirma), Quillbot (reescribe sin tocar el precio) y Mailchimp (correo a quien ya aceptó). Las guías del 28 dic (luces, salón, cajas, consultorio dental y embrague), las cinco notas, los prompts, la semana de Claude y la comparativa Calendly frente a WhatsApp dejan en la meta la tarea y el límite.
+
+Preguntas nuevas, con FAQPage: qué no pegar en ChatGPT o Claude, cómo empieza una pyme que anota en papel o en Excel, llamadas de voz las 24 horas (este directorio no lista una recepcionista que confirme un precio), aviso por correo a clientes de un taller o un detailing, Calendly para que el cliente elija la hora, y Quillbot sin datos del cliente. En las guías dental y de salón, no se pega la historia ni el teléfono. No se inventó un contestador 24/7.
+
+Enlaces entre talleres, luces, cajas, embrague, electricidad, diagnóstico, aceite y frenos; entre barberías, salones, atención, WhatsApp, droguerías, veterinarias y el consultorio; y desde Calendly, Quillbot y Mailchimp hacia esas guías. `llms.txt` lista la tanda del 28 dic y esas respuestas. `robots.txt` ya apunta a `/sitemap.xml`. No se tocó Wompi, `/pedido`, Upstash ni la consultoría.

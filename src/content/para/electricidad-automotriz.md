@@ -2,6 +2,7 @@
 title: "Mejor IA para electricidad del carro"
 description: "En la electricidad del carro, el fallo lo confirma quien midió en el banco, no un audio. Esta guía usa WhatsApp, ChatGPT, Notion, LanguageTool y el perfil de Google. No nombra una pieza que no está en tu lista ni publica un diagnóstico que no hiciste."
 published: 2026-11-23
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -62,6 +63,7 @@ related:
   - talleres-de-carros
   - venta-de-repuestos
   - llanterias
+  - luces-automotrices
 ---
 
 La electricidad se traba en la causa. Si el audio del cliente se vuelve un repuesto, se pide la pieza que no es. Si el precio de la reparación sale en el mismo mensaje que la revisión, el gasto queda autorizado sin que nadie lo haya dicho.
@@ -80,4 +82,4 @@ Notion separa la revisión del gasto. El mensaje de listo sale cuando el estado 
 
 ## Lo que no hace esta página
 
-No mide voltaje, no cambia una batería y no autoriza el gasto. Si el trabajo es el motor y no el cable, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si vendes la pieza en el mostrador, sigue en la [guía de repuestos](/herramientas-ia/para/venta-de-repuestos).
+No mide voltaje, no cambia una batería y no autoriza el gasto. Si el trabajo es la farola y no el cable, sigue en la [guía de luces](/herramientas-ia/para/luces-automotrices). Si el trabajo es el motor y no el cable, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si vendes la pieza en el mostrador, sigue en la [guía de repuestos](/herramientas-ia/para/venta-de-repuestos).

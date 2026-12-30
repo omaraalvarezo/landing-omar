@@ -2,7 +2,7 @@
 title: "IA para detailing: cotizar y entregar"
 description: "En detailing, la cita, la cotización del paquete y la foto de antes y después son el trabajo que el cliente ve. Esta guía usa CapCut, Canva, ChatGPT, ManyChat, Notion y n8n. No inventa reseñas ni publica un antes que no fotografiaste."
 published: "2026-10-16"
-updated: 2026-12-23
+updated: 2026-12-30
 priority: 1
 tools:
   - capcut
@@ -26,7 +26,7 @@ guides:
       - "Exporta el tamaño de la red donde lo vas a publicar. No rediseñes la marca del cliente."
   - tool: chatgpt
     steps:
-      - "Ten escritos los paquetes con lo que incluyen y lo que no. Pega esa lista antes de pedir una cotización."
+      - "Ten escritos los paquetes con lo que incluyen y lo que no. Pega esa lista antes de pedir una cotización. No pegues el nombre, el teléfono ni la placa."
       - "Si el cliente pide algo que no está en la lista, la respuesta es que el taller lo confirma. El chat no arma un paquete nuevo."
       - "Pide por separado el mensaje de WhatsApp, el texto de la pieza y el pedido de reseña."
       - "El precio sale de tu lista. Si no lo pegaste, el borrador tiene que decir que está por definir."
@@ -91,7 +91,7 @@ El día se llena de audios. ManyChat puede preguntar vehículo, paquete y día. 
 
 ## Cotización
 
-Los paquetes se escriben antes, con lo que incluyen y lo que no. ChatGPT solo reordena esa lista frente al pedido del cliente. Un precio que no esté en la lista no se publica.
+Los paquetes se escriben antes, con lo que incluyen y lo que no. ChatGPT solo reordena esa lista frente al pedido del cliente. Un precio que no esté en la lista no se publica. No pegues el nombre, el teléfono ni la placa del cliente: el borrador usa el paquete y el precio de hoy.
 
 ## Seguimiento por WhatsApp
 
@@ -115,4 +115,4 @@ La lista es el producto, cuántas unidades hay y el mínimo para comprar. Notion
 
 ## Lo que no hace esta página
 
-No elige química, no mide pintura y no llena la agenda por arte de magia. Si el trabajo es desarmar y volver a tapizar, sigue en la [guía de tapicería](/herramientas-ia/para/tapiceria-automotriz). Si es cubrir el carro con vinilo, sigue en la [guía de vinilo](/herramientas-ia/para/vinilo-automotriz). Si es el golpe y la latonería, sigue en la [guía de latonería](/herramientas-ia/para/latoneria-y-enderezado). Si el negocio es un taller mecánico y el cuello de botella es el repuesto o la bahía, sigue en la [guía de talleres de carros](/herramientas-ia/para/talleres-de-carros). Si es un lavadero y el cuello de botella es la fila, sigue en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros). Si el trabajo es la llanta, sigue en la [guía de llanterías](/herramientas-ia/para/llanterias). Los textos para copiar están en el [PDF de prompts](/herramientas-ia/prompts-gratis) y los mensajes de WhatsApp, en el [kit](/herramientas-ia/kit). Las cuatro piezas de la entrega están en [el sistema de Enzo · detailing](/sistemas/detailing).
+No elige química, no mide pintura y no llena la agenda por arte de magia. Si el trabajo es desarmar y volver a tapizar, sigue en la [guía de tapicería](/herramientas-ia/para/tapiceria-automotriz). Si es cubrir el carro con vinilo, sigue en la [guía de vinilo](/herramientas-ia/para/vinilo-automotriz). Si es el golpe y la latonería, sigue en la [guía de latonería](/herramientas-ia/para/latoneria-y-enderezado). Si el negocio es un taller mecánico y el cuello de botella es el repuesto o la bahía, sigue en la [guía de talleres de carros](/herramientas-ia/para/talleres-de-carros). El aviso por correo a quien ya dejó su dirección está en [Mailchimp](/herramientas-ia/mailchimp). Si es un lavadero y el cuello de botella es la fila, sigue en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros). Si el trabajo es la llanta, sigue en la [guía de llanterías](/herramientas-ia/para/llanterias). Los textos para copiar están en el [PDF de prompts](/herramientas-ia/prompts-gratis) y los mensajes de WhatsApp, en el [kit](/herramientas-ia/kit). Las cuatro piezas de la entrega están en [el sistema de Enzo · detailing](/sistemas/detailing).

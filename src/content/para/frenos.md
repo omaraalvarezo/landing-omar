@@ -2,7 +2,7 @@
 title: "IA para cotizar frenos de un taller"
 description: "En frenos, el desgaste lo mide quien tuvo el calibrador en la mano, no el chat. WhatsApp pide el síntoma y el vehículo, ChatGPT redacta la revisión con el dato que ya anotaste y Notion guarda la autorización. No dice que hay que cambiar discos, no nombra una pastilla y no inventa el precio."
 published: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -64,6 +64,7 @@ related:
   - alineacion-y-balanceo
   - cambio-de-aceite
   - radiadores
+  - embrague-automotriz
 ---
 
 Los frenos se traban cuando el primer mensaje ya trae la causa. El cliente dijo que rechina y el chat nombró una pastilla, un disco o un milímetro que nadie midió.
@@ -78,4 +79,4 @@ Photoroom solo limpia el fondo de una pieza real. Una marca cambiada no se publi
 
 ## Lo que no hace esta página
 
-No mide, no cambia pastillas y no autoriza el gasto. Si el trabajo es el motor y no el freno, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). La voz de Gemini no reemplaza el calibrador: está en la [nota de Gemini 4 Live](/herramientas-ia/noticias/gemini-4-live).
+No mide, no cambia pastillas y no autoriza el gasto. Si el trabajo es el embrague y no el freno, sigue en la [guía del embrague](/herramientas-ia/para/embrague-automotriz). Si el trabajo es el motor y no el freno, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). La voz de Gemini no reemplaza el calibrador: está en la [nota de Gemini 4 Live](/herramientas-ia/noticias/gemini-4-live).

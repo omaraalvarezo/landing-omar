@@ -2,6 +2,7 @@
 title: "Mejor IA para una veterinaria chica"
 description: "En una veterinaria chica, la cita y el recordatorio de la vacuna salen de la ficha, no de un chat. Esta guía usa WhatsApp, ChatGPT, Notion, LanguageTool y el perfil de Google. No diagnostica, no receta y no publica la cara de un animal sin permiso."
 published: 2026-11-23
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -62,6 +63,7 @@ related:
   - responder-whatsapp
   - cobrar
   - panaderias
+  - consultorios-odontologicos
 ---
 
 Una veterinaria chica se traba en la cita y en el dato clínico. Si el chat nombra una enfermedad, el tutor llega con un diagnóstico que nadie dio. Si el recordatorio calcula la siguiente dosis, se cita una fecha que la ficha no tiene.
@@ -80,4 +82,4 @@ Va en otro mensaje, con el enlace del perfil de Google, y sin el motivo de la co
 
 ## Lo que no hace esta página
 
-No diagnostica, no receta y no calcula una dosis. Si el negocio es un local de comida y no una clínica, sigue en la [guía de restaurantes](/herramientas-ia/para/restaurantes) o en la [guía de panaderías](/herramientas-ia/para/panaderias).
+No diagnostica, no receta y no calcula una dosis. Si el local es un consultorio dental, la cita sin tratamiento está en la [guía dental](/herramientas-ia/para/consultorios-odontologicos). Si el negocio es un local de comida y no una clínica, sigue en la [guía de restaurantes](/herramientas-ia/para/restaurantes) o en la [guía de panaderías](/herramientas-ia/para/panaderias).

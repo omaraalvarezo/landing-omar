@@ -1,7 +1,8 @@
 ---
-title: "IA para un consultorio dental"
-description: "Atender un consultorio dental con IA pide el horario y el servicio de la lista de hoy. El chat no diagnostica, no receta y no confirma un tratamiento. WhatsApp responde la cita, ChatGPT redacta con lo que tú escribiste y Notion anota el turno."
+title: "IA dental: la cita no diagnostica"
+description: "Atender un consultorio dental con IA pide el horario y el servicio de hoy. El chat no diagnostica, no receta y no confirma un tratamiento. WhatsApp responde la cita, ChatGPT redacta con lo que tú escribiste y Notion anota el turno."
 published: 2026-12-28
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -57,6 +58,8 @@ faqs:
     a: "Puede tomar la hora de una valoración si ya conectaste el calendario. El servicio y el precio los confirma una persona. El plan gratis, el 28 dic 2026, deja un tipo de evento."
   - q: ¿El perfil de Google confirma que la cita ya quedó?
     a: "No. El horario, la dirección y el teléfono se revisan en el perfil. El estado de la cita vive en la ficha, no en la reseña."
+  - q: ¿Puedo pegar la historia del paciente en ChatGPT?
+    a: "No. Pega el horario, el servicio y el precio de tu lista. El nombre, el teléfono y el síntoma no hacen falta para el borrador de la cita."
 related:
   - atender-clientes
   - responder-whatsapp

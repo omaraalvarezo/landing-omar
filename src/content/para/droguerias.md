@@ -2,7 +2,7 @@
 title: "IA para atender una droguería"
 description: "Atender una droguería con IA pide el producto y el precio de la lista de hoy. El chat no receta, no inventa una existencia y no cambia un medicamento. WhatsApp responde horario y lo que sí hay, ChatGPT redacta con esa lista y Notion anota el pedido."
 published: 2026-12-21
-updated: 2026-12-23
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -64,6 +64,7 @@ related:
   - cobrar
   - cafeterias
   - ferreterias
+  - consultorios-odontologicos
 ---
 
 La droguería se traba cuando el primer mensaje ya recomienda un producto. El cliente preguntó por un síntoma y el chat completó un medicamento, una existencia y un precio que nadie miró.
@@ -78,4 +79,4 @@ Una pregunta de salud pasa a una persona. Un genérico no entra porque el texto 
 
 ## Lo que no hace esta página
 
-No receta, no inventa una existencia y no da el pedido por listo. Alegra, si facturas en Colombia, registra lo que ya cobraste. La [comparativa con Siigo](/herramientas-ia/comparar/siigo-vs-alegra) separa las dos cuentas. Las fichas de [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) guardan el corte de cada una. El aviso de recibido o listo está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Si la operación todavía vive en una hoja, el dato que sí se puede mandar por WhatsApp está en [automatización](/herramientas-ia/categoria/automatizacion).
+No receta, no inventa una existencia y no da el pedido por listo. Si el local es un consultorio dental y no una droguería, la cita sin diagnóstico está en la [guía dental](/herramientas-ia/para/consultorios-odontologicos). Alegra, si facturas en Colombia, registra lo que ya cobraste. La [comparativa con Siigo](/herramientas-ia/comparar/siigo-vs-alegra) separa las dos cuentas. Las fichas de [Siigo](/herramientas-ia/siigo) y [Alegra](/herramientas-ia/alegra) guardan el corte de cada una. El aviso de recibido o listo está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp). Si la operación todavía vive en una hoja, el dato que sí se puede mandar por WhatsApp está en [automatización](/herramientas-ia/categoria/automatizacion).

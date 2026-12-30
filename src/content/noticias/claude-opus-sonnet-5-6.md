@@ -1,6 +1,6 @@
 ---
 title: "Claude estrena Opus y Sonnet 5.6"
-description: "Anthropic publicó el 21 dic 2026 Claude Opus 5.6 y Claude Sonnet 5.6. En las apps de Claude, los dos modelos están en todos los planes de pago. Quien usa el plan gratis recibe Sonnet 5.6 por defecto."
+description: "Claude Opus 5.6 y Sonnet 5.6 salieron el 21 dic 2026. En las apps, los dos están en los planes de pago. El plan gratis recibe Sonnet 5.6 por defecto."
 published: 2026-12-28
 edition: 2026-12-28
 sourceDate: 2026-12-21

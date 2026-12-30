@@ -1,7 +1,8 @@
 ---
-title: "IA para cajas de cambio"
-description: "Cotizar una caja de cambios con IA pide el síntoma que una persona ya anotó. El chat no diagnostica un ruido, no elige el aceite y no da el carro por listo. WhatsApp pide el vehículo y lo que el cliente siente, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para cajas: el ruido no cotiza"
+description: "Cotizar una caja de cambios con IA pide el síntoma que una persona ya anotó. El chat no diagnostica un ruido ni elige el aceite. WhatsApp pide el vehículo y lo que el cliente siente, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-28
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt

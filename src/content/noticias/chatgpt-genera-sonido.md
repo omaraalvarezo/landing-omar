@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT genera sonido en Work"
-description: "El 23 dic 2026 OpenAI dejó generar efectos, ambiente, música instrumental y voz a partir de un texto, en Codex y en Work de ChatGPT. Sale en todos los planes de pago, en la web y el escritorio. En ChatGPT pide razonamiento alto. No está en Instant ni en la API."
+description: "ChatGPT genera sonido en Work a partir de un texto, el 23 dic 2026. Sale en planes de pago, en web y escritorio. Pide razonamiento alto. No está en Instant ni en la API."
 published: 2026-12-28
 edition: 2026-12-28
 sourceDate: 2026-12-23

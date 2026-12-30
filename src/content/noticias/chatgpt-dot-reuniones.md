@@ -1,6 +1,6 @@
 ---
 title: "El dot anota una reunión"
-description: "El 22 dic 2026 OpenAI dejó que el dot de ChatGPT escuche una reunión, con permiso de todos, y deje notas y pendientes. Usa el audio del computador y no entra a la llamada. Sale en Business y Enterprise, en la app de macOS. En Enterprise lo prende un administrador."
+description: "El dot de ChatGPT anota una reunión, con permiso de todos, el 22 dic 2026. Usa el audio del computador y no entra a la llamada. Sale en Business y Enterprise, en macOS."
 published: 2026-12-28
 edition: 2026-12-28
 sourceDate: 2026-12-22

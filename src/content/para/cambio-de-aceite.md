@@ -1,6 +1,6 @@
 ---
 title: "IA para cotizar un cambio de aceite"
-updated: 2026-12-09
+updated: 2026-12-30
 description: "En un lubricentro, el aceite y el filtro los anota quien leyó la etiqueta o la orden, no el chat. WhatsApp pide el vehículo y el kilometraje, ChatGPT redacta con el precio de tu lista y Notion guarda la orden. No nombra una viscosidad, no inventa el filtro y no da el carro por listo."
 published: 2026-12-07
 tools:
@@ -64,6 +64,8 @@ related:
   - baterias-automotrices
   - frenos
   - radiadores
+  - embrague-automotriz
+  - transmisiones-automotrices
 ---
 
 El cambio de aceite se traba cuando el primer mensaje ya nombra una viscosidad. El cliente dijo el modelo y el chat completó un 5W-30, un filtro y un intervalo que nadie leyó.
@@ -78,4 +80,4 @@ Photoroom solo limpia el fondo de un envase que sí vendes. Una etiqueta cambiad
 
 ## Lo que no hace esta página
 
-No cambia el aceite, no tira el usado y no autoriza un aditivo. Hablarle a Gemini en el carro, si tu Android Auto ya lo muestra, no lee la tapa. Eso está en la [nota del 1 dic](/herramientas-ia/noticias/gemini-en-android-auto). Un dot que redacte el seguimiento no manda el WhatsApp: la [nota del 2 dic](/herramientas-ia/noticias/chatgpt-dots-en-plus) dice que el envío sigue en tus manos.
+No cambia el aceite, no tira el usado y no autoriza un aditivo. Si el trabajo es el embrague, sigue en la [guía del embrague](/herramientas-ia/para/embrague-automotriz). Si es la caja, sigue en la [guía de cajas](/herramientas-ia/para/transmisiones-automotrices). Hablarle a Gemini en el carro, si tu Android Auto ya lo muestra, no lee la tapa. Eso está en la [nota del 1 dic](/herramientas-ia/noticias/gemini-en-android-auto). Un dot que redacte el seguimiento no manda el WhatsApp: la [nota del 2 dic](/herramientas-ia/noticias/chatgpt-dots-en-plus) dice que el envío sigue en tus manos.

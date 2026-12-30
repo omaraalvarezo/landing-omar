@@ -1,6 +1,6 @@
 ---
 title: "Muse Network junta dos agentes"
-description: "Meta presentó Muse Network el 21 dic 2026, y la nota en español para LatAm el 22 dic. Un Muse puede coordinar con el Muse de otra persona: calendarios, recados y seguimientos. Llega donde Muse ya está. La nota no nombra a Colombia."
+description: "Meta presentó Muse Network el 21 dic 2026 para LatAm. Un Muse coordina calendarios y recados con el de otra persona. Llega donde Muse ya está. La nota no nombra a Colombia."
 published: 2026-12-28
 edition: 2026-12-28
 sourceDate: 2026-12-22

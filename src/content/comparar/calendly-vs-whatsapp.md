@@ -1,6 +1,6 @@
 ---
 title: "Calendly o WhatsApp para la cita"
-description: "Elegir Calendly o WhatsApp Business para agendar sirve si la hora la confirma una persona. Calendly toma el cupo en una página. WhatsApp responde en el chat. Ninguno diagnostica ni cierra un precio. Al 28 dic 2026 el plan gratis de Calendly deja un tipo de evento."
+description: "Elegir Calendly o WhatsApp para la cita sirve si una persona confirma la hora. Calendly toma el cupo en una página. WhatsApp responde en el chat. Ninguno diagnostica ni cierra un precio."
 published: 2026-12-28
 checked: 2026-12-28
 left: calendly
