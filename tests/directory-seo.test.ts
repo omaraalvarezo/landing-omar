@@ -141,6 +141,8 @@ describe('SEO del directorio', () => {
     expect(seen.has('/herramientas-ia/para/talleres-de-celulares')).toBe(true);
     expect(seen.has('/herramientas-ia/para/droguerias')).toBe(true);
     expect(seen.has('/herramientas-ia/para/atender-clientes')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/consultorios-odontologicos')).toBe(true);
+    expect(seen.has('/herramientas-ia/para/salones-de-belleza')).toBe(true);
     expect(seen.has('/sistemas/detailing')).toBe(true);
     expect(seen.has('/herramientas-ia/kit')).toBe(true);
     for (const tool of getTools()) {
@@ -227,7 +229,7 @@ describe('SEO del directorio', () => {
 
   it('las respuestas citables salen de las preguntas del índice y de las categorías', () => {
     expect(CITABLE_ANSWERS.length).toBeGreaterThanOrEqual(4);
-    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(23);
+    expect(CITABLE_ANSWERS.length).toBeLessThanOrEqual(29);
     expect(new Set(CITABLE_ANSWERS.map((item) => item.q)).size).toBe(CITABLE_ANSWERS.length);
     for (const item of CITABLE_ANSWERS) {
       expect(item.href.startsWith('/herramientas-ia')).toBe(true);
@@ -259,6 +261,14 @@ describe('SEO del directorio', () => {
     expect(CITABLE_ANSWERS.some((item) => item.q.includes('taller de celulares'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/latoneria-y-enderezado'))).toBe(true);
     expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/talleres-de-celulares'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('datos de clientes'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('papel o en Excel'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('llamadas de voz las 24 horas'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('taller o un detailing'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('elija la hora de la cita'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.q.includes('Quillbot'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/para/detailing'))).toBe(true);
+    expect(CITABLE_ANSWERS.some((item) => item.a.includes('/herramientas-ia/comparar/calendly-vs-whatsapp'))).toBe(true);
   });
 
   it('una URL suelta no se lleva la puntuación final ni un paréntesis de cierre sin pareja', () => {

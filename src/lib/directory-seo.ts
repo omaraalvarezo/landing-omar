@@ -146,6 +146,14 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Crear agentes de IA es un oficio que una pyme debe contratar?',
         a: 'Hay pymes que buscan a alguien para armar un agente de una tarea repetida. Aquí un agente es una herramienta del directorio con reglas que tú escribiste. No cierra el precio ni la queja, y no sustituye leer la ficha.',
       },
+      {
+        q: '¿Qué datos de clientes no debo pegar en ChatGPT o Claude?',
+        a: 'No pegues nombres, teléfonos, placas, historias clínicas ni claves. El borrador usa la lista de servicios y los precios que tú escribiste, sin el dato de la persona. Notion o el CRM guardan el siguiente paso, y el chat no lo recuerda solo.',
+      },
+      {
+        q: '¿Cómo empieza con IA una pyme que todavía anota en papel o en Excel?',
+        a: 'Empieza por una tarea que ya está escrita: el horario, el precio de hoy o el aviso de listo. ChatGPT o Claude redactan con ese dato, y la hoja o Notion guardan el estado. No abras varias cuentas ni pegues la cartera completa.',
+      },
     ],
   },
   investigacion: {
@@ -241,6 +249,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿Un agente de voz IA atiende las llamadas de un taller fuera de horario?',
         a: 'Fuera de horario, WhatsApp Business puede dejar el saludo y la ausencia con el horario y la dirección que ya escribiste. Chatbase, en la ficha del 21 dic 2026, describe voz y telefonía en Basic; eso no diagnostica una urgencia ni confirma un precio, y la llamada la cierra una persona. Krisp cancela el ruido de una llamada que alguien del taller ya tomó, y no es un contestador.',
+      },
+      {
+        q: '¿Qué herramienta de IA sirve para que un taller reciba llamadas de voz las 24 horas?',
+        a: 'En este directorio no hay una recepcionista de voz que diagnostique o confirme un precio a cualquier hora. WhatsApp Business deja el horario y la dirección que ya escribiste, y Chatbase, en la ficha del 21 dic 2026, describe voz en Basic. Krisp solo limpia una llamada que alguien ya tomó, y la llamada la cierra una persona.',
       },
     ],
   },
@@ -354,6 +366,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
         q: '¿Puedo valorar un golpe de latonería con fotos e IA?',
         a: 'Las fotos sirven para un borrador: ChatGPT redacta con los paneles que una persona ya anotó y el precio de tu lista. El jefe de taller revisa el golpe antes de enviar el monto, y una foto oscura o de lejos no cierra la valoración. La guía está en [latonería y enderezado](https://omaralvarezo.co/herramientas-ia/para/latoneria-y-enderezado).',
       },
+      {
+        q: '¿Qué herramienta sirve para avisar por correo a clientes de un taller o un detailing?',
+        a: 'Mailchimp manda un correo a quien ya dejó su dirección, y el 28 dic 2026 Free llega a 250 contactos. El aviso lo revisa una persona y no inventa un paquete ni un precio. El seguimiento del carro sigue en [detailing](https://omaralvarezo.co/herramientas-ia/para/detailing).',
+      },
     ],
   },
   productividad: {
@@ -377,6 +393,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿Qué herramienta de IA sirve para la contabilidad de una pyme?',
         a: 'Este directorio no ficha un programa de contabilidad: la guía para cobrar deja el monto y la marca de pagada en una persona, y un chat solo ordena cifras que tú pegas. Las notas de ChatGPT del 18 nov 2026 describen un plugin que concilia movimientos y redacta asientos desde tus registros, en la app de escritorio, y en Enterprise lo aprueba un administrador, según las [notas de publicación de ChatGPT](https://help.openai.com/en/articles/6825453-chatgpt-release-notes).',
+      },
+      {
+        q: '¿Qué herramienta sirve para que el cliente elija la hora de la cita?',
+        a: 'Calendly deja que el cliente elija un cupo en una página, y el 28 dic 2026 el plan Free deja un tipo de evento. La hora no confirma un diagnóstico ni un precio: eso lo cierra una persona. Si la cita se cierra en el chat, mira [WhatsApp Business](https://omaralvarezo.co/herramientas-ia/whatsapp-business) y [Calendly o WhatsApp](https://omaralvarezo.co/herramientas-ia/comparar/calendly-vs-whatsapp).',
       },
     ],
   },
@@ -421,6 +441,10 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       {
         q: '¿Cuál es la mejor herramienta de IA gratis para corregir un mensaje en español?',
         a: 'La mejor herramienta de IA gratis para corregir un mensaje que ya escribiste en español es LanguageTool, porque la versión gratis marca ortografía y puntuación simple y no arma la lista de precios. Si una sugerencia cambia un número, un material o una hora, no la aceptes.',
+      },
+      {
+        q: '¿Puedo pasar por Quillbot un mensaje con datos de un cliente?',
+        a: 'Pega el servicio, la hora y el precio, no el teléfono ni la placa. Quillbot reescribe un texto que tú ya escribiste y no cambia un monto. Si una sugerencia mueve un número, no la aceptes.',
       },
     ],
   },
@@ -552,6 +576,11 @@ export const TASK_LINKS: TaskLink[] = [
     note: 'Guía para cotizar con lo que el taller ya revisó. El chat redacta y no diagnostica el carro.',
   },
   {
+    href: '/herramientas-ia/para/detailing',
+    label: 'Detailing',
+    note: 'Guía para la cita, el paquete y la foto de antes y después. El chat no inventa una reseña.',
+  },
+  {
     href: '/herramientas-ia/para/barberias',
     label: 'Barberías',
     note: 'Guía para la cita y el mensaje de ausencia. La hora la confirma quien ve la silla.',
@@ -672,6 +701,12 @@ const CITABLE_SOURCES: { href: string; q: string }[] = [
   { href: categoryPath('ventas-y-crm'), q: '¿Puedo valorar un golpe de latonería con fotos e IA?' },
   { href: categoryPath('automatizacion'), q: '¿Cómo paso una pyme que vive en Excel a flujos por WhatsApp?' },
   { href: categoryPath('atencion-al-cliente'), q: '¿Cómo automatizo la atención de un taller de celulares con IA?' },
+  { href: categoryPath('asistentes'), q: '¿Qué datos de clientes no debo pegar en ChatGPT o Claude?' },
+  { href: categoryPath('asistentes'), q: '¿Cómo empieza con IA una pyme que todavía anota en papel o en Excel?' },
+  { href: categoryPath('voz'), q: '¿Qué herramienta de IA sirve para que un taller reciba llamadas de voz las 24 horas?' },
+  { href: categoryPath('ventas-y-crm'), q: '¿Qué herramienta sirve para avisar por correo a clientes de un taller o un detailing?' },
+  { href: categoryPath('productividad'), q: '¿Qué herramienta sirve para que el cliente elija la hora de la cita?' },
+  { href: categoryPath('escritura'), q: '¿Puedo pasar por Quillbot un mensaje con datos de un cliente?' },
 ];
 
 function faqAnswer(href: string, q: string): string {
@@ -750,6 +785,23 @@ export function toolNextLinks(slug: string, categoria: string): { href: string; 
     add('/herramientas-ia/para/armar-una-propuesta', 'Armar una propuesta');
     add('/herramientas-ia/para/investigar-antes-de-vender', 'Investigar antes de vender');
   }
+  if (slug === 'calendly') {
+    add('/herramientas-ia/para/consultorios-odontologicos', 'Cita del consultorio');
+    add('/herramientas-ia/para/salones-de-belleza', 'Cita del salón');
+    add('/herramientas-ia/para/responder-whatsapp', 'Responder WhatsApp');
+    add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
+  }
+  if (slug === 'quillbot') {
+    add('/herramientas-ia/para/atender-clientes', 'Atender clientes');
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+    add('/herramientas-ia/para/contenido-para-redes', 'Contenido para redes');
+    add('/herramientas-ia/prompts-gratis', 'PDF de prompts');
+  }
+  if (slug === 'mailchimp') {
+    add('/herramientas-ia/para/detailing', 'Guía de detailing');
+    add('/herramientas-ia/para/cobrar', 'Cobrar lo ya escrito');
+    add('/herramientas-ia/para/talleres-de-carros', 'Guía de talleres');
+  }
   return links;
 }
 
@@ -765,6 +817,9 @@ export function toolPageTitle(slug: string, nombre: string, categoriaLabel: stri
     chatbase: 'Chatbase: el horario, no el precio',
     wati: 'Wati: el mismo chat del equipo',
     krisp: 'Krisp: la llamada sin el ruido',
+    calendly: 'Calendly: el cupo que una persona confirma',
+    quillbot: 'Quillbot: reescribe sin tocar el precio',
+    mailchimp: 'Mailchimp: correo a quien ya aceptó',
   };
   const fallback = `${nombre}: IA para ${categoriaLabel.toLowerCase()} en pymes`;
   const title = specific[slug] ?? fallback;

@@ -1,7 +1,8 @@
 ---
-title: "IA para luces del carro"
-description: "Cotizar luces de un carro con IA pide la lámpara que una persona ya vio. El chat no diagnostica un corto, no inventa una referencia y no da el carro por listo. WhatsApp pide el vehículo y qué luz falla, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para luces: cotizar la farola"
+description: "Cotizar las luces de un carro con IA pide la lámpara que una persona ya vio. El chat no diagnostica un corto ni inventa una referencia. WhatsApp pide el vehículo y qué luz falla, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-28
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt

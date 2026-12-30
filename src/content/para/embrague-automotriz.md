@@ -1,7 +1,8 @@
 ---
-title: "IA para el embrague"
-description: "Cotizar un embrague con IA pide el síntoma que una persona ya anotó. El chat no mide un disco, no inventa un kit y no da el carro por listo. WhatsApp pide el vehículo y lo que el cliente siente, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
+title: "IA para el embrague: el kit no se adivina"
+description: "Cotizar el embrague de un carro con IA pide el síntoma que una persona ya anotó. El chat no mide un disco ni inventa un kit. WhatsApp pide el vehículo y lo que el cliente siente, ChatGPT redacta con el precio de tu lista y Notion guarda la orden."
 published: 2026-12-28
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt

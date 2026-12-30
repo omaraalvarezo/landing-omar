@@ -2,6 +2,7 @@
 title: "IA para un diagnóstico con escáner"
 description: "En un diagnóstico, el código lo anota quien lo leyó en el escáner. El chat no nombra la pieza, no borra la falla y no da el carro por listo. WhatsApp pide el síntoma y el vehículo, ChatGPT redacta con ese código y Notion guarda la orden."
 published: 2026-12-14
+updated: 2026-12-30
 tools:
   - whatsapp-business
   - chatgpt
@@ -63,6 +64,7 @@ related:
   - baterias-automotrices
   - frenos
   - responder-whatsapp
+  - luces-automotrices
 ---
 
 El diagnóstico se traba cuando el primer mensaje ya nombra el sensor. El cliente dijo que se prendió una luz y el chat completó un código, una pieza y un precio que nadie leyó.
@@ -77,4 +79,4 @@ Gemini puede editar una imagen del local. No lee el escáner. Si el editor cambi
 
 ## Lo que no hace esta página
 
-No nombra la pieza, no borra una falla y no da el carro por listo. Si el trabajo es el cable y no el código, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz). Si es el taller completo, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si nadie puede abrir el chat porque tiene las manos en el carro, el aviso que ya escribiste está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).
+No nombra la pieza, no borra una falla y no da el carro por listo. Si el trabajo es la farola y no el código, sigue en la [guía de luces](/herramientas-ia/para/luces-automotrices). Si el trabajo es el cable y no el código, sigue en la [guía de electricidad](/herramientas-ia/para/electricidad-automotriz). Si es el taller completo, sigue en la [guía de talleres](/herramientas-ia/para/talleres-de-carros). Si nadie puede abrir el chat porque tiene las manos en el carro, el aviso que ya escribiste está en [responder WhatsApp](/herramientas-ia/para/responder-whatsapp).

@@ -2,7 +2,7 @@
 title: "IA para barberías: citas y WhatsApp"
 description: "En una barbería, la cita, el recordatorio y la foto del corte son lo que el cliente vuelve a pedir. Esta guía usa ManyChat, WhatsApp Business, ChatGPT, Canva, CapCut y el perfil de Google. No publica un rostro sin permiso."
 published: 2026-10-19
-updated: 2026-12-09
+updated: 2026-12-30
 tools:
   - manychat
   - whatsapp-business
@@ -71,6 +71,7 @@ related:
   - lavaderos-de-carros
   - lavanderias
   - veterinarias
+  - salones-de-belleza
 ---
 
 La barbería se parece al lavadero en una cosa: la hora es el producto. Se diferencia en otra: la foto muestra a una persona. Por eso el permiso va antes que la pieza.
@@ -89,4 +90,4 @@ Se pide al salir, con el enlace del perfil de Google. El cliente la escribe. Un 
 
 ## Lo que no hace esta página
 
-No enseña a cortar ni arma la nómina. Si el negocio es un lavadero de carros, la fila y el aviso de listo están en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros).
+No enseña a cortar ni arma la nómina. Si el negocio es un lavadero de carros, la fila y el aviso de listo están en la [guía de lavaderos](/herramientas-ia/para/lavaderos-de-carros). Si el local es un salón de belleza, la cita y el tinte están en la [guía de salones](/herramientas-ia/para/salones-de-belleza).

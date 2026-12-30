@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT sigue el chat en Office"
-description: "OpenAI actualiza los complementos de Word, Excel y PowerPoint para que un chat empezado en ChatGPT se pueda seguir dentro de Office. El complemento está en todos los planes, incluido Free. El despliegue es gradual. Google Sheets no entra en este cambio."
+description: "ChatGPT sigue en Word, Excel y PowerPoint un chat que ya empezaste. El complemento está en todos los planes, incluido Free. El despliegue es gradual. Google Sheets no entra en este cambio."
 published: 2026-12-28
 edition: 2026-12-28
 sourceDate: 2026-12-22
